@@ -55,12 +55,19 @@ test.describe("WebGL player", () => {
         if (response.status() >= 400 && response.url().includes("/arcade/"))
           errors.push(response.url());
       });
-      await page.goto(playPath(game), { waitUntil: "domcontentloaded" });
+      if (game === webGames[0]) {
+        await page.goto("/");
+        await page.locator(".spot-actions .play-now").click();
+        await expect(page).toHaveURL(playPath(game));
+      } else {
+        await page.goto(playPath(game), { waitUntil: "domcontentloaded" });
+      }
       const frame = page.frameLocator("iframe");
       await expect(page.locator("iframe")).toHaveAttribute("tabindex", "0", {
         timeout: 40000,
       });
       const start = frame.locator(game.start);
+      await expect(page.locator("iframe")).toBeInViewport({ ratio: 0.8 });
       await expect(start).toBeVisible();
       if (testInfo.project.name === "mobile") await start.tap();
       else await start.click();

@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useRef, useState } from "react";
 import {
   CaretLeftIcon,
@@ -106,10 +105,11 @@ export function Spotlight() {
             </div>
           </div>
           <div className="spot-actions">
-            <Link href={playPath(game)} className="play-now">
+            {/* A fresh document resets the scroll position and releases the studio WebGL context. */}
+            <a href={playPath(game)} className="play-now">
               <PlayIcon weight="fill" size={22} />
               Play Now
-            </Link>
+            </a>
             <button
               className="guide-open"
               onClick={() => guide.current?.showModal()}
@@ -169,14 +169,14 @@ export function Spotlight() {
             </button>
           </div>
           <GameGuide game={game} />
-          <Link
+          <a
             href={playPath(game)}
             onClick={() => guide.current?.close()}
             className="play-now"
           >
             <PlayIcon weight="fill" size={22} />
             Play Now
-          </Link>
+          </a>
         </div>
       </dialog>
     </section>
@@ -230,7 +230,7 @@ export function GameShelf({ exclude }: { exclude?: string }) {
         <div className={exclude ? "web-cards more" : "web-cards"}>
           {list.map((game) => (
             <article className="web-game" key={game.slug}>
-              <Link href={playPath(game)} aria-label={`Play ${game.name}`}>
+              <a href={playPath(game)} aria-label={`Play ${game.name}`}>
                 <div className="cover">
                   <Image
                     src={cover(game)}
@@ -245,7 +245,7 @@ export function GameShelf({ exclude }: { exclude?: string }) {
                 </div>
                 <h3>{game.name}</h3>
                 <p>{game.genre}</p>
-              </Link>
+              </a>
               <Favorite game={game} />
             </article>
           ))}

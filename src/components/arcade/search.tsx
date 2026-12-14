@@ -1,6 +1,5 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import {
   AndroidLogoIcon,
@@ -108,10 +107,9 @@ export function SearchGames({ android }: { android: StoreEntry[] }) {
               results.map((item) => {
                 const playable = item.href.startsWith("/play/");
                 return (
-                  <Link
+                  <a
                     href={item.href}
                     key={item.href}
-                    prefetch={false}
                     onClick={() => dialog.current?.close()}
                   >
                     <Image src={item.image} alt="" width={62} height={48} />
@@ -127,7 +125,7 @@ export function SearchGames({ android }: { android: StoreEntry[] }) {
                     ) : (
                       <AndroidLogoIcon size={20} />
                     )}
-                  </Link>
+                  </a>
                 );
               })}
           </div>
