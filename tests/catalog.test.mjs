@@ -16,7 +16,7 @@ const entries = [
     description: "An RPG adventure",
   },
   {
-    name: "Vocatim",
+    name: "NarraNote",
     category: "Apps",
     genre: "Productivity",
     description: "Private voice to text",
@@ -28,7 +28,7 @@ test("search and category filters work together and ignore case or whitespace", 
     filterCatalog(entries, "Games", "  RPG ").map((p) => p.name),
     ["Aeonfall"],
   );
-  assert.equal(filterCatalog(entries, "All", "PRIVATE")[0].name, "Vocatim");
+  assert.equal(filterCatalog(entries, "All", "PRIVATE")[0].name, "NarraNote");
   assert.deepEqual(filterCatalog(entries, "Apps", "Shardfall"), []);
   assert.equal(filterCatalog(entries, "All", "").length, 3);
 });

@@ -11,6 +11,7 @@ import { SocialLinks } from "@/components/social-links";
 import { ContactBanner, PageIntro } from "@/components/ui";
 import { Reveal } from "@/components/reveal";
 import { pageMetadata } from "@/lib/seo";
+import { games, apps } from "@/lib/data";
 
 export const metadata = pageMetadata(
   "Studio",
@@ -96,13 +97,15 @@ export default function StudioPage() {
       <section className="section container studio-numbers">
         <div>
           <strong>
-            05<span>Original games</span>
+            {games.length.toString().padStart(2, "0")}
+            <span>Original games</span>
           </strong>
           <p>Strategy, roguelikes, puzzles, and RPG adventures.</p>
         </div>
         <div>
           <strong>
-            08<span>Android apps</span>
+            {apps.length.toString().padStart(2, "0")}
+            <span>Android apps</span>
           </strong>
           <p>Practical ideas for work, learning, and daily life.</p>
         </div>

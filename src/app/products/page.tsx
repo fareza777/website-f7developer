@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "Products",
-  "Browse F7 Developer's original games, eight Android apps, and web projects. Find useful tools for work, creativity, learning, and everyday life.",
+  "Browse F7 Developer's original games, Android apps, and web projects. Find useful tools for work, creativity, learning, and everyday life.",
   "/products/",
 );
 export default function ProductsPage() {

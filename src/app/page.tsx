@@ -93,14 +93,16 @@ export default function Home() {
           <Link href="/games/">
             <GameControllerIcon size={25} />
             <span>
-              <strong>05</strong> Original games
+              <strong>{games.length.toString().padStart(2, "0")}</strong>{" "}
+              Original games
             </span>
             <ArrowUpRightIcon size={16} />
           </Link>
           <Link href="/products/?category=Apps">
             <AndroidLogoIcon size={25} />
             <span>
-              <strong>08</strong> Android apps
+              <strong>{apps.length.toString().padStart(2, "0")}</strong> Android
+              apps
             </span>
             <ArrowUpRightIcon size={16} />
           </Link>
@@ -140,7 +142,10 @@ export default function Home() {
           </Link>
         </div>
       </section>
-      <section className="pixelpicked-launch" aria-labelledby="dawnbound-launch-title">
+      <section
+        className="pixelpicked-launch"
+        aria-labelledby="dawnbound-launch-title"
+      >
         <div className="container pixelpicked-launch-inner">
           <div className="pixelpicked-launch-copy">
             <span className="eyebrow">Now live on Android</span>
@@ -150,9 +155,9 @@ export default function Home() {
               Wake the dawn<span>.</span>
             </h2>
             <p>
-              Dawnbound is a portrait action roguelite built for one-thumb
-              play. Shape each run through branching paths, spirit Boons, and
-              boss fights, then bring the light home to Emberhollow.
+              Dawnbound is a portrait action roguelite built for one-thumb play.
+              Shape each run through branching paths, spirit Boons, and boss
+              fights, then bring the light home to Emberhollow.
             </p>
             <div className="pixelpicked-launch-actions">
               <a

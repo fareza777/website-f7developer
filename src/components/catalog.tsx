@@ -38,7 +38,16 @@ export function Catalog({ mode }: { mode: "games" | "products" | "updates" }) {
   const [query, setQuery] = useState("");
   const categories =
     mode === "games"
-      ? ["All", "Roguelike RPG", "Card strategy", "Puzzle RPG", "Action RPG"]
+      ? [
+          "All",
+          ...Array.from(
+            new Set(
+              products
+                .filter((product) => product.category === "Games")
+                .map((product) => product.genre),
+            ),
+          ).sort((a, b) => a.localeCompare(b)),
+        ]
       : mode === "updates"
         ? ["All", "Game updates", "App updates"]
         : ["All", "Games", "Apps", "Web"];

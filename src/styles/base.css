@@ -695,8 +695,7 @@ button:active {
 /* PixelPicked launch proof */
 .pixelpicked-launch {
   background:
-    radial-gradient(ellipse at 85% 20%, #5b702b1f, transparent 48%),
-    #171b12;
+    radial-gradient(ellipse at 85% 20%, #5b702b1f, transparent 48%), #171b12;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -1539,7 +1538,9 @@ body:has(.gallery-dialog[open]) {
 }
 .gallery-full-image {
   max-height: 76dvh;
+  max-width: 100%;
   width: auto;
+  height: auto;
   object-fit: contain;
   margin-inline: auto;
 }

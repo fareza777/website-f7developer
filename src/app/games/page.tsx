@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "Games",
-  "Explore five original Android games from F7 Developer, from dark fantasy card strategy to roguelike and puzzle RPG adventures.",
+  "Explore original Android games from F7 Developer, from dark fantasy card strategy to roguelike, idle, survival, and puzzle adventures.",
   "/games/",
 );
 export default function GamesPage() {

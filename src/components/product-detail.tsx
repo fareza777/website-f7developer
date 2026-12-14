@@ -156,6 +156,8 @@ export function ProductDetail({ product }: { product: Product }) {
           slug={product.slug}
           name={product.name}
           count={product.screenshots}
+          width={product.screenshotWidth}
+          height={product.screenshotHeight}
         />
       </section>
       <section className="section container related-section">

@@ -13,10 +13,14 @@ export function Gallery({
   slug,
   name,
   count,
+  width = 720,
+  height = 1280,
 }: {
   slug: string;
   name: string;
   count: number;
+  width?: number;
+  height?: number;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [current, setCurrent] = useState(0);
@@ -39,8 +43,8 @@ export function Gallery({
             <Image
               src={`/images/products/${slug}-${i + 1}.webp`}
               alt={`${name} official Google Play screenshot ${i + 1}`}
-              width={720}
-              height={1280}
+              width={width}
+              height={height}
               sizes="(max-width: 767px) 70vw, 33vw"
             />
             <span>
@@ -75,8 +79,8 @@ export function Gallery({
         <Image
           src={`/images/products/${slug}-${current + 1}.webp`}
           alt={`${name} screenshot ${current + 1}`}
-          width={720}
-          height={1280}
+          width={width}
+          height={height}
           className="gallery-full-image"
         />
         <div className="gallery-controls">
