@@ -2,3 +2,5 @@
 public/arcade/** -text linguist-vendored
 public/arcade/**/assets/*.js -diff
 public/arcade/**/assets/*.css -diff
+public/arcade/cinderline/rive.js -diff
+public/arcade/sky-paws/index.html -diff

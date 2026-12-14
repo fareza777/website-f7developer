@@ -396,8 +396,19 @@ html:has(#web-games:target) {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(14px, 1.55vw, 26px);
 }
-.web-cards.more {
+.web-cards {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.desktop-badge {
+  position: absolute;
+  left: 10px;
+  top: 10px;
+  padding: 5px 9px;
+  border-radius: 6px;
+  background: #070a12dc;
+  color: white;
+  font-weight: 650;
+  font-size: 12px;
 }
 .web-game {
   container-type: inline-size;
@@ -727,6 +738,7 @@ html:has(#web-games:target) {
 }
 .game-window {
   position: relative;
+  overflow: hidden;
   width: 100%;
   height: clamp(460px, min(50vw, 100dvh - 215px), 850px);
   background: #06080b;
@@ -739,6 +751,11 @@ html:has(#web-games:target) {
   width: 100%;
   height: 100%;
   display: block;
+}
+.game-window .desktop-frame {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 .loading-game {
   display: grid;
@@ -983,6 +1000,7 @@ html:has(#web-games:target) {
   .spot-controls {
     position: static;
     align-self: center;
+    width: min(100%, 470px);
     margin-top: 16px;
     gap: 10px;
     font-size: 12px;
@@ -997,8 +1015,12 @@ html:has(#web-games:target) {
   .spot-controls .round-control {
     height: 44px;
   }
+  .slide-markers,
   .slide-markers button {
-    width: clamp(20px, 7vw, 36px);
+    flex: 1;
+    min-width: 0;
+  }
+  .slide-markers button {
     height: 44px;
   }
   .arcade {
@@ -1168,6 +1190,11 @@ html:has(#web-games:target) {
   }
   .spot-content p {
     font-size: 14px;
+  }
+}
+@media (max-width: 400px) {
+  .spot-controls span {
+    display: none;
   }
 }
 @media (pointer: coarse) {

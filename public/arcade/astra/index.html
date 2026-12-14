@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#101217">
+  <title>ASTRA — Tactical Tower Defense</title>
+  <link rel="icon" href="/arcade/astra/astra.svg">
+  <script type="module" crossorigin src="/arcade/astra/assets/index-B5aQY8qF.js"></script>
+  <link rel="stylesheet" crossorigin href="/arcade/astra/assets/index-BO28NYx8.css">
+</head>
+<body>
+  <canvas id="field" aria-label="Astra 3D battlefield"></canvas>
+  <div id="shade"></div>
+  <div id="home" class="layer">
+    <div class="topRight">
+      <div class="scrap" title="Scrap credits"><i data-icon="scrap"></i><b id="scrap">0</b></div>
+      <button class="square" aria-label="Mute audio" data-act="mute"><i data-icon="sound"></i></button>
+      <button class="square" aria-label="Toggle fullscreen" data-act="full"><i data-icon="full"></i></button>
+    </div>
+    <main>
+      <div class="eyebrow"><span></span>Tactical Tower Defense</div>
+      <svg id="title" viewBox="0 0 651 110" role="img" aria-label="Astra">
+        <g fill="currentColor" transform="translate(23,2) skewX(-10)">
+          <path d="M-4 106 46 0H85L136 106H99L65 30 45 73H70L82 97H34L30 106Z"/>
+          <path transform="translate(5 0)" d="M137 0H239L227 26H156V40H210L226 56V89L209 106H139L127 80H195V65H142L125 48V13Z"/>
+          <path transform="translate(6 0)" d="M248 0H358V27H318V106H285V27H236Z"/>
+          <path fill-rule="evenodd" transform="translate(6 0)" d="M367 0H461L479 18V57L463 73 489 106H447L416 62V52H446V27H399V106H367Z"/>
+          <path transform="translate(16 0)" d="M482 106 532 0H571L622 106H585L551 30 531 73H556L568 97H520L516 106Z"/>
+        </g>
+      </svg>
+      <div id="menu">
+        <button class="play accent" data-act="play"><i data-icon="play"></i><span>Play</span><em></em></button>
+        <button data-act="lab"><i data-icon="lab"></i>Tech Lab<span id="alert"></span></button>
+        <button data-act="settings"><i data-icon="settings"></i>Settings</button>
+      </div>
+    </main>
+    <div class="version"><span></span>V 1.0.0</div>
+    <div class="selectMap">
+      <button aria-label="Previous map" data-act="prev"><i data-icon="left"></i></button>
+      <button data-act="maps"><i data-icon="map"></i><span><small id="sector">Sector 01</small><b id="mapName">Canyon Pass</b></span></button>
+      <button aria-label="Next map" data-act="next"><i data-icon="right"></i></button>
+    </div>
+  </div>
+  <div id="hud" class="layer" hidden></div>
+  <div id="modal" class="layer" hidden></div>
+  <div id="toast" role="status"></div>
+</body>
+</html>

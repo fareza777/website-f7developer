@@ -11,7 +11,7 @@ import {
   CheckIcon,
 } from "@/components/icons";
 import { type WebGame, panorama, playPath } from "@/lib/arcade";
-import { Favorite, recordPlay } from "./library";
+import { Favorite, recordPlay, useLibraryReady } from "./library";
 
 export function Player({ game }: { game: WebGame }) {
   const player = useRef<HTMLDivElement>(null);
@@ -23,42 +23,70 @@ export function Player({ game }: { game: WebGame }) {
   const [retry, setRetry] = useState(0);
   const [feedback, setFeedback] = useState("");
   const [shareUrl, setShareUrl] = useState("");
+  const [progress, setProgress] = useState("");
+  const [confirmed, setConfirmed] = useState(false);
+  const hydrated = useLibraryReady();
+  // Avoid downloading large desktop games on a phone without explicit intent.
+  const launch =
+    !!game.touch ||
+    confirmed ||
+    (hydrated && !window.matchMedia("(pointer: coarse)").matches);
 
   useEffect(() => {
     const el = frame.current;
-    if (!el) return;
-    // The document load event can arrive before hydration or before the game boots.
-    // Wait for this game's real start control and the canvas initialized by Three.js.
+    const container = el?.parentElement;
+    if (!el || !container || !game.desktop || !launch) return;
+    // Desktop builds use fixed-width sidebars. Preserve their layout on small screens.
+    const observer = new ResizeObserver(
+      ([
+        {
+          contentRect: { width, height },
+        },
+      ]) => {
+        if (!width || !height) return;
+        const scale = Math.min(1, width / 1152, height / 600);
+        el.style.width = `${width / scale}px`;
+        el.style.height = `${Math.min(height / scale, Math.max(900, height))}px`;
+        el.style.transform = `translate(-50%, -50%) scale(${scale})`;
+      },
+    );
+    observer.observe(container);
+    return () => observer.disconnect();
+  }, [game.desktop, launch, retry]);
+
+  useEffect(() => {
+    const el = frame.current;
+    if (!el || !launch) return;
     const startedAt = Date.now();
+    const events = new AbortController();
     function played() {
       recordPlay(game.slug);
+      events.abort();
     }
-    let startButton: HTMLElement | null = null;
     const interval = window.setInterval(() => {
       const current = el.contentDocument;
       const button = current?.querySelector<HTMLElement>(game.start);
       const canvas = current?.querySelector<HTMLCanvasElement>(
         "canvas[data-engine]",
       );
-      if (
-        current &&
-        button?.getClientRects().length &&
-        canvas?.width &&
-        canvas.height
-      ) {
-        startButton = button;
-        button.addEventListener("pointerdown", played, {
-          once: true,
-          capture: true,
-        });
-        button.addEventListener("click", played, {
-          once: true,
-          capture: true,
-        });
+      const ready = game.ready
+        ? current?.querySelector(game.ready)?.getClientRects().length
+        : button?.getClientRects().length && canvas?.width && canvas.height;
+      const message = current?.getElementById("bootStatus")?.textContent;
+      if (message) setProgress(message);
+      if (current && button && ready) {
+        const target = game.directInput ? current : button;
+        const options = { capture: true, signal: events.signal };
+        target.addEventListener("pointerdown", played, options);
+        target.addEventListener("click", played, options);
+        if (game.directInput) {
+          current.addEventListener("keydown", played, options);
+        }
         setStatus("ready");
         window.clearInterval(interval);
       } else if (
-        Date.now() - startedAt > 30000 ||
+        Date.now() - startedAt > (game.ready ? 120000 : 30000) ||
+        current?.body?.classList.contains("error") ||
         current?.title.includes("404")
       ) {
         setStatus("failed");
@@ -67,10 +95,9 @@ export function Player({ game }: { game: WebGame }) {
     }, 150);
     return () => {
       window.clearInterval(interval);
-      startButton?.removeEventListener("pointerdown", played, true);
-      startButton?.removeEventListener("click", played, true);
+      events.abort();
     };
-  }, [game.slug, game.start, retry]);
+  }, [game.slug, game.start, game.ready, game.directInput, launch, retry]);
 
   useEffect(() => {
     function changed() {
@@ -124,21 +151,32 @@ export function Player({ game }: { game: WebGame }) {
   return (
     <div ref={player} className={`player${expanded ? " expanded" : ""}`}>
       <div className="game-window">
-        <iframe
-          key={retry}
-          ref={frame}
-          src={`/arcade/${game.slug}/`}
-          title={game.name}
-          allow="fullscreen; autoplay; gamepad"
-          allowFullScreen
-          tabIndex={status === "ready" ? 0 : -1}
-          onError={() => setStatus("failed")}
-        />
+        {launch && (
+          <iframe
+            key={retry}
+            className={game.desktop ? "desktop-frame" : undefined}
+            ref={frame}
+            src={`/arcade/${game.slug}/`}
+            title={game.name}
+            allow="fullscreen; autoplay; gamepad"
+            allowFullScreen
+            tabIndex={status === "ready" ? 0 : -1}
+            onError={() => setStatus("failed")}
+          />
+        )}
         {status !== "ready" && (
           <div className="loading-game" role="status">
             <Image src={panorama(game)} fill sizes="100vw" alt="" priority />
-            {status === "loading" ? (
-              <strong>Loading {game.name}…</strong>
+            {!launch && hydrated ? (
+              <div>
+                <strong>Best on desktop</strong>
+                <p>{game.desktop}</p>
+                <button className="play-now" onClick={() => setConfirmed(true)}>
+                  Open anyway
+                </button>
+              </div>
+            ) : status === "loading" ? (
+              <strong>{progress || `Loading ${game.name}…`}</strong>
             ) : (
               <div>
                 <strong>Game couldn’t start</strong>
@@ -148,6 +186,7 @@ export function Player({ game }: { game: WebGame }) {
                 <button
                   className="play-now"
                   onClick={() => {
+                    setProgress("");
                     setStatus("loading");
                     setRetry((r) => r + 1);
                   }}

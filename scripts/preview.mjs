@@ -16,6 +16,12 @@ const mime = {
   ".png": "image/png",
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
+  ".woff": "font/woff",
+  ".wasm": "application/wasm",
+  ".mp3": "audio/mpeg",
+  ".webm": "audio/webm",
+  ".mp4": "video/mp4",
+  ".glb": "model/gltf-binary",
   ".xml": "application/xml",
 };
 try {

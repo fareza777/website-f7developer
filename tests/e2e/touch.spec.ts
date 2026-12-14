@@ -122,7 +122,7 @@ async function checkControls(page: Page, ids: string[]) {
 
 test.describe("touch player", () => {
   test.use({ deviceScaleFactor: 1 });
-  for (const game of webGames) {
+  for (const game of webGames.filter((item) => item.slug in controls)) {
     test(
       game.name + " keeps controls usable during fullscreen and rotation",
       async ({ page }, info) => {
@@ -174,13 +174,11 @@ test.describe("touch player", () => {
         await page.setViewportSize({ width: 320, height: 568 });
         await shot("narrow");
         // A browser without the native fullscreen API still has a reachable exit.
-        await page
-          .locator(".player")
-          .evaluate((el) =>
-            Object.defineProperty(el, "requestFullscreen", {
-              value: undefined,
-            }),
-          );
+        await page.locator(".player").evaluate((el) =>
+          Object.defineProperty(el, "requestFullscreen", {
+            value: undefined,
+          }),
+        );
         await page.locator(".fullscreen-toggle").tap();
         await expect(page.locator(".player")).toHaveClass(/expanded/);
         await checkControls(page, ids);

@@ -28,7 +28,8 @@ export function GameGuide({ game }: { game: WebGame }) {
     <div className="guide">
       <p>{game.tip}</p>
       <p className="touch-help">
-        <strong>Touch controls</strong> {game.touch}
+        <strong>{game.touch ? "Touch controls" : "Best on desktop"}</strong>
+        {game.touch || game.desktop}
       </p>
       <dl>
         {game.controls.map(([key, action]) => (
@@ -197,9 +198,10 @@ export function GameShelf({ exclude }: { exclude?: string }) {
   const ready = useLibraryReady();
   const recent = useShelf("recent");
   const favorites = useShelf("favorites");
-  const list = [webGames, recent, favorites][tab].filter(
-    (g) => g.slug !== exclude,
-  );
+  const next = webGames.findIndex((g) => g.slug === exclude) + 1;
+  const list = exclude
+    ? [...webGames.slice(next), ...webGames.slice(0, next - 1)].slice(0, 3)
+    : [webGames, recent, favorites][tab];
   return (
     <section
       className="container arcade"
@@ -242,8 +244,11 @@ export function GameShelf({ exclude }: { exclude?: string }) {
                     width={864}
                     height={486}
                     alt=""
-                    sizes="(max-width: 850px) 48vw, 25vw"
+                    sizes="(max-width: 850px) 48vw, 33vw"
                   />
+                  {game.desktop && (
+                    <span className="desktop-badge">Desktop</span>
+                  )}
                   <span className="launch-icon">
                     <PlayIcon weight="fill" size={22} />
                   </span>

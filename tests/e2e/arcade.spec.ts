@@ -3,6 +3,7 @@ import { webGames, playPath } from "../../src/lib/arcade";
 
 test("spotlight, search and favorites work across pages", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator(".web-game")).toHaveCount(webGames.length);
   const feature = page.locator(".spotlight");
   await feature.getByRole("button", { name: "Next featured game" }).click();
   await expect(feature.getByRole("heading", { level: 1 })).toHaveAccessibleName(
@@ -62,31 +63,83 @@ test.describe("WebGL player", () => {
       } else {
         await page.goto(playPath(game), { waitUntil: "domcontentloaded" });
       }
+      const mobile = testInfo.project.name === "mobile";
+      if (mobile && game.desktop) {
+        await expect(page.locator("iframe")).toHaveCount(0);
+        await expect(page.locator(".loading-game")).toContainText(game.desktop);
+        await page.setViewportSize({ width: 820, height: 390 });
+        await page.getByRole("button", { name: "Open anyway" }).tap();
+      }
       const frame = page.frameLocator("iframe");
       await expect(page.locator("iframe")).toHaveAttribute("tabindex", "0", {
-        timeout: 40000,
+        timeout: 90000,
       });
       const start = frame.locator(game.start);
       await expect(page.locator("iframe")).toBeInViewport({ ratio: 0.8 });
-      await expect(start).toBeVisible();
-      if (testInfo.project.name === "mobile") await start.tap();
-      else await start.click();
-      if (game.slug === "corebreaker-3d")
-        await expect(start).toHaveClass(/active/, { timeout: 15000 });
-      else await expect(start).toBeHidden({ timeout: 15000 });
+      if (game.slug === "sky-paws") {
+        if (mobile) {
+          await expect(frame.locator("#stick")).toBeInViewport({ ratio: 0.99 });
+          await frame.locator("#jump").tap();
+        } else {
+          await start.focus();
+          await page.locator("iframe").focus();
+          await page.keyboard.press("Space");
+        }
+        await frame.locator("[data-action=pause]").click();
+        await expect(frame.locator("#veil")).toBeVisible();
+      } else if (game.slug === "aegis-frontier") {
+        const cargo = frame.getByRole("button", {
+          name: "Cargo Hold",
+          exact: true,
+        });
+        await cargo.click();
+        await expect(cargo).toHaveClass(/active/);
+      } else if (game.slug === "cinderline") {
+        await expect(frame.locator("body")).toHaveClass(/ready/);
+        if (mobile) {
+          await page.setViewportSize({ width: 800, height: 360 });
+          await page.locator(".fullscreen-toggle").tap();
+          await expect(page.locator(".player")).toHaveClass(/expanded/);
+        }
+        await start.press("Enter");
+        if (mobile) await page.locator(".fullscreen-toggle").tap();
+      } else {
+        if (
+          game.slug === "flashpoint" &&
+          (await frame.locator("#skipFilm").isVisible())
+        )
+          await frame.locator("#skipFilm").click();
+        await expect(start).toBeVisible();
+        if (mobile) await start.tap();
+        else await start.click();
+        if (game.slug === "corebreaker-3d")
+          await expect(start).toHaveClass(/active/, { timeout: 15000 });
+        else await expect(start).toBeHidden({ timeout: 15000 });
+        if (game.slug === "astra")
+          await expect(frame.locator("#hud")).toContainText(/start wave/i);
+      }
       await expect
         .poll(() => page.evaluate(() => localStorage.getItem("f7:recent")))
         .toBe(game.slug);
-      expect(
-        await frame
-          .locator("canvas[data-engine]")
-          .first()
-          .evaluate((c) => !!(c as HTMLCanvasElement).getContext("webgl2")),
-      ).toBeTruthy();
+      if (!game.ready)
+        expect(
+          await frame
+            .locator("canvas[data-engine]")
+            .first()
+            .evaluate((c) => !!(c as HTMLCanvasElement).getContext("webgl2")),
+        ).toBeTruthy();
       await page.screenshot({
         path: `artifacts/played-${game.slug}-${testInfo.project.name}.jpg`,
         scale: "css",
       });
+      // Flashpoint captures the cursor during the prologue. A synthetic Escape
+      // key does not release the browser's pointer lock in headless Chromium.
+      if (game.slug === "flashpoint" && !mobile) {
+        await frame.locator("body").evaluate((body) => {
+          const doc = body.ownerDocument;
+          if (doc.pointerLockElement) doc.exitPointerLock();
+        });
+      }
       if (game === webGames[0]) {
         await page
           .getByRole("button", { name: "Fullscreen", exact: true })
@@ -98,11 +151,10 @@ test.describe("WebGL player", () => {
         await expect(page.locator(".player")).not.toHaveClass(/expanded/);
       }
       expect(errors).toEqual([]);
-      const mobile = testInfo.project.name === "mobile";
       if (mobile)
         await page.getByRole("link", { name: "Back to web games" }).tap();
       else await page.locator(".back-games").click();
-      await expect(page).toHaveURL("/#web-games");
+      await expect(page).toHaveURL("/#web-games", { timeout: 30000 });
       const recent = page.getByRole("button", { name: "Recently played" });
       await expect(recent).toBeInViewport();
       if (mobile) await recent.tap();

@@ -6,9 +6,11 @@ export type WebGame = {
   pitch: string;
   tip: string;
   controls: [string, string][];
-  touch: string;
   start: string;
-};
+  /** Override the default Three.js start screen for other boot flows. */
+  ready?: string;
+  directInput?: boolean;
+} & ({ touch: string; desktop?: never } | { desktop: string; touch?: never });
 
 export const webGames: WebGame[] = [
   {
@@ -84,6 +86,103 @@ export const webGames: WebGame[] = [
     touch:
       "Use the joystick to move near trees, drag to rotate the view and tap Spin when it charges.",
     start: "#btn-play",
+  },
+  {
+    slug: "sky-paws",
+    name: "Sky Paws: Glider Obby",
+    title: ["Sky Paws", "Glider Obby"],
+    genre: "Platformer • Adventure",
+    pitch:
+      "Leap across floating islands, glide through rings and bring three lost friends home from each route.",
+    tip: "Hold jump after you leave the ground to spread your wings. Aim for the center of the next platform and let go to land.",
+    controls: [
+      ["WASD or arrows", "Move"],
+      ["Space", "Jump"],
+      ["Hold Space", "Glide"],
+    ],
+    touch:
+      "Steer with the left stick. Tap the arrow to jump and hold it in the air to glide.",
+    start: "#game",
+    directInput: true,
+  },
+  {
+    slug: "astra",
+    name: "ASTRA: Tactical Tower Defense",
+    title: ["Astra", "Tower Defense"],
+    genre: "Strategy • Tower defense",
+    pitch:
+      "Command a canyon outpost. Build a defense along the winding road and hold the line across five sectors.",
+    tip: "Pick an amber mount near a bend so your first tower covers two stretches of road. Press Start Wave when your defenses are ready.",
+    controls: [
+      ["Click", "Build or upgrade"],
+      ["Drag", "Orbit"],
+      ["WASD", "Pan"],
+      ["Scroll", "Zoom"],
+      ["R", "Reset camera"],
+    ],
+    touch:
+      "Tap a mount to build. Drag to pan, pinch to zoom and twist with two fingers to rotate the battlefield.",
+    start: "[data-act=play]",
+  },
+  {
+    slug: "cinderline",
+    name: "Cinderline: The Last Signal",
+    title: ["Cinderline", "Last Signal"],
+    genre: "Rescue • Adventure",
+    pitch:
+      "A wildfire is closing in on Blackpine. Follow the radio calls, find survivors and keep an escape route open through the valley.",
+    tip: "Follow the moving rings to cool each hotspot. Refill your tank between calls and give Eli time to catch up at the beacons.",
+    controls: [
+      ["Enter", "Start campaign"],
+      ["WASD / Shift", "Move / run"],
+      ["Right drag", "Look around"],
+      ["Hold E", "Spray or interact"],
+      ["F / R", "Switch agent / refill"],
+      ["H", "Field guide"],
+    ],
+    touch:
+      "Turn your phone sideways and tap Campaign. Drag the left pad to walk, use Look to turn and hold a hotspot to spray.",
+    start: "#game",
+    ready: "body.ready #game",
+    directInput: true,
+  },
+  {
+    slug: "aegis-frontier",
+    name: "Aegis Frontier: Idle Space Command",
+    title: ["Aegis", "Frontier"],
+    genre: "Idle RPG • Space",
+    pitch:
+      "Take the bridge of the ISV Aegis. Mine asteroids, train your crew and outfit your flagship for expeditions across 40 sectors.",
+    tip: "Choose Asteroid Mining in the sidebar to start gathering. Check the Cargo Hold before visiting the Trade Station. Your flagship can only run one activity at a time.",
+    controls: [
+      ["Click", "Select a skill or destination"],
+      ["Scroll", "Browse skills"],
+      ["Stop", "End the current activity"],
+    ],
+    desktop: "Use a large screen to see the full bridge and crew panels.",
+    start: "#app",
+    ready: "#app .nav-link",
+    directInput: true,
+  },
+  {
+    slug: "flashpoint",
+    name: "Flashpoint: The Last Watch",
+    title: ["Flashpoint", "Last Watch"],
+    genre: "Simulation • Story",
+    pitch:
+      "Ride with Engine 27 into a burning apartment block. Follow Daniel Cole and Ethan Miles from Ashford Heights to a mill that should be silent.",
+    tip: "Check Controls before leaving the station. Use Settings to turn on Indonesian subtitles. The film can be replayed from the main menu.",
+    controls: [
+      ["WASD", "Move"],
+      ["Mouse", "Look around"],
+      ["E", "Interact"],
+      ["C", "Crouch"],
+      ["Space", "Skip opening film"],
+    ],
+    desktop: "This game needs a keyboard and mouse.",
+    start: "#play",
+    ready:
+      "#view[data-engine] ~ #home:not([hidden]) #play, #opening.rolling #skipFilm",
   },
 ];
 

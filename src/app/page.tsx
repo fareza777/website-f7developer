@@ -29,7 +29,7 @@ import { getLatestEdition, discoveryPath, discoverDate } from "@/lib/discover";
 
 const title = "F7 Developer | Free Web Games & Android Apps";
 const description =
-  "Play Tornado Scale 3D, Corebreaker, Harvest Pit and Chop & Build in your browser. Explore games and apps from F7 Developer in Indonesia.";
+  "Play Tornado Scale 3D, Sky Paws, ASTRA, Cinderline and more in your browser. Explore games and apps from F7 Developer in Indonesia.";
 export const metadata = {
   ...(siteOrigin
     ? { alternates: { canonical: new URL("/", siteOrigin).href } }
