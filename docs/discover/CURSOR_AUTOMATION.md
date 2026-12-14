@@ -1,4 +1,6 @@
-# Cursor Scheduled Automation
+# Archived Cursor automation
+
+This historical reference is inactive. The owner manages publication manually.
 
 Repository: `fareza777/website-f7developer`; starting branch: `main`; existing Cursor Cloud environment. Name: **F7 Discover — Daily Indie Games & Android Apps**. Schedule: **every day at 08:00 GMT+7 (Asia/Jakarta)**. Scheduler execution may start later than indicated. Preserve the user's selected model.
 

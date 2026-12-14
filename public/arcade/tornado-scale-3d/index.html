@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover" />
+  <title>Tornado Scale 3D</title>
+  <meta name="description" content="Grow a tiny dust devil into a city-swallowing Titan Vortex! Incremental 3D tornado simulator." />
+  <meta name="theme-color" content="#4cc3ff" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <style>
+    html,body{margin:0;height:100%;overflow:hidden;background:#8fd8ff;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+    #splash1{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
+      background:radial-gradient(circle at 50% 40%,#bdeeff 0%,#57c4ff 55%,#2b8fe0 100%);transition:opacity .28s}
+    #splash1 .lg{font:900 clamp(34px,8vw,84px)/0.95 "Trebuchet MS","Arial Rounded MT Bold",system-ui,sans-serif;color:#fff;text-align:center;
+      -webkit-text-stroke:3px #173a6b;paint-order:stroke fill;text-shadow:0 6px 0 #173a6b,0 10px 24px rgba(0,0,0,.25);letter-spacing:1px}
+    #splash1 .lg b{display:block;color:#ffd83b}
+    #splash1 .bar{margin-top:22px;width:min(300px,62vw);height:14px;border-radius:9px;background:rgba(255,255,255,.35);border:3px solid #173a6b;overflow:hidden}
+    #splash1 .bar i{display:block;height:100%;width:15%;background:linear-gradient(90deg,#ffd83b,#ff9f1c);transition:width .2s}
+    #splash1 svg{width:min(130px,26vw);height:auto;margin-bottom:12px;animation:spin 1.2s ease-in-out infinite;filter:drop-shadow(0 6px 0 #173a6b)}
+    @keyframes spin{0%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}100%{transform:rotate(-6deg)}}
+    .gone{opacity:0;pointer-events:none}
+  </style>
+  <script type="module" crossorigin src="./assets/index-CzrnL9R3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CLb2NuOp.css">
+  <style>#btn-play { animation:none }</style>
+</head>
+<body>
+  <!-- Fast instant loader (fades straight into live 3D town) -->
+  <div id="splash1">
+    <svg viewBox="0 0 120 130" aria-hidden="true">
+      <g fill="none" stroke-linecap="round">
+        <path d="M14 18 Q60 2 106 18" stroke="#fff" stroke-width="12"/>
+        <path d="M24 40 Q60 28 96 40" stroke="#eaf8ff" stroke-width="11"/>
+        <path d="M34 62 Q60 52 86 62" stroke="#d6f1ff" stroke-width="10"/>
+        <path d="M44 82 Q62 74 78 82" stroke="#c2e9ff" stroke-width="9"/>
+        <path d="M52 100 Q62 95 70 100" stroke="#ffd83b" stroke-width="8"/>
+        <path d="M58 116 Q63 113 66 116" stroke="#ff9f1c" stroke-width="7"/>
+      </g>
+    </svg>
+    <div class="lg">TORNADO<b>SCALE 3D</b></div>
+    <div class="bar"><i id="load-fill"></i></div>
+  </div>
+
+  <div id="game"></div>
+  <div id="speed-lines"></div>
+  <div id="labels"></div>
+
+  <!-- ======================= HUD ======================= -->
+  <div id="hud" class="hidden">
+    <div class="hud-top">
+      <div class="top-left">
+        <div class="badge cash-badge">
+          <div class="coin">$</div>
+          <div class="cash-col"><div id="cash">0</div><div id="rate">+$0/s</div></div>
+        </div>
+        <div class="badge quest-pill" id="quest-pill">
+          <div class="q-top"><span id="q-ic"></span><span id="q-txt">Absorb 15 objects</span><b id="q-rew">+$65</b></div>
+          <div class="q-bar"><div id="q-fill"></div></div>
+        </div>
+      </div>
+
+      <div class="top-center">
+        <div class="badge tier-badge" id="tier-badge">
+          <div class="tier-row"><span id="tier-icon"></span><span id="tier-name">DUST DEVIL</span></div>
+          <div class="size-bar"><div id="size-fill"></div><span id="size-text">1.0m</span></div>
+        </div>
+        <div id="combo" class="combo hidden"><b id="combo-val">x1.5</b><span>COMBO</span><div class="c-bar"><i id="combo-fill"></i></div></div>
+        <div id="buffs"></div>
+      </div>
+
+      <div class="top-right">
+        <div class="badge cores-badge" id="cores-badge" title="Storm Cores"><span id="cores-ic"></span><span id="cores">0</span></div>
+        <button class="radar-wrap" id="radar-wrap" title="Maps & Zone Progress"><canvas id="radar" width="96" height="96"></canvas><i class="map-tag">MAP</i></button>
+      </div>
+    </div>
+
+    <div class="side-btns">
+      <button class="sbtn sb-upg" id="btn-shop"><span data-ic="shop"></span><em>Upgrades</em><i class="dot" id="dot-shop"></i></button>
+      <button class="sbtn sb-reb" id="btn-rebirth"><span data-ic="rebirth"></span><em>Rebirth</em><i class="dot" id="dot-reb"></i></button>
+      <button class="sbtn sb-skn" id="btn-skins"><span data-ic="skins"></span><em>Skins</em><i class="dot" id="dot-skins"></i></button>
+      <button class="sbtn sb-ach" id="btn-ach"><span data-ic="trophy"></span><em>Awards</em></button>
+      <button class="sbtn sb-day" id="btn-daily"><span data-ic="daily"></span><em>Daily</em><i class="dot" id="dot-daily"></i></button>
+      <button class="sbtn sb-set" id="btn-settings"><span data-ic="settings"></span><em>Settings</em></button>
+    </div>
+
+    <!-- Right-side action stack: Quick +Size & Vortex Dash -->
+    <div class="right-acts">
+      <button id="btn-quick" class="quick hidden"><span data-ic="size"></span><span><b>+SIZE</b><small id="quick-cost">$12</small></span></button>
+      <button id="btn-dash" class="dash"><span class="dash-cd" id="dash-cd"></span><span data-ic="dash"></span><span><b>DASH</b><small id="dash-sub">Ready</small></span></button>
+    </div>
+
+    <!-- Off-screen compass arrow for Golden Convoy / Crates / Zones -->
+    <div id="guide-arrow" class="guide hidden"><div class="g-tri"></div><span id="guide-lbl">GOLD</span></div>
+
+    <div class="hud-bottom">
+      <button class="boost ad" id="btn-ad-cash"><span class="b-ic" data-ic="cash"></span><span class="b-tx"><b>2x CASH</b><small id="ad-cash-sub">3 min</small></span></button>
+      <button class="boost od" id="btn-od"><span class="od-ring" id="od-ring"></span><span class="b-ic" data-ic="overdrive"></span><span class="b-tx"><b>OVERDRIVE</b><small id="od-sub">Locked</small></span></button>
+      <button class="boost ad" id="btn-ad-od"><span class="b-ic" data-ic="energy"></span><span class="b-tx"><b>INSTANT</b><small>Overdrive</small></span></button>
+    </div>
+
+    <div id="hint" class="hint hidden"></div>
+    <div id="joy" class="joy hidden"><div class="joy-knob"></div></div>
+  </div>
+
+  <!-- ======================= SHOP DRAWER ======================= -->
+  <div id="shop" class="drawer">
+    <div class="drawer-head">
+      <h2>Upgrades</h2>
+      <button class="auto-pill hidden" id="btn-autobuy">AUTO: ON</button>
+      <div class="buy-toggle" id="buy-toggle">
+        <button data-m="1" class="on">1x</button><button data-m="10">10x</button><button data-m="max">Max</button>
+      </div>
+      <button class="x" id="shop-close">✕</button>
+    </div>
+    <div class="upg-list" id="upg-list"></div>
+  </div>
+
+  <!-- ======================= MAIN MENU ======================= -->
+  <div id="menu" class="hidden">
+    <div class="menu-logo">
+      <div class="lg">TORNADO<b>SCALE 3D</b></div>
+      <div class="tag">Grow from a Dust Devil to a Titan Vortex!</div>
+    </div>
+    <button id="btn-play" class="play">PLAY</button>
+    <div id="menu-stats" class="menu-stats"></div>
+    <div class="menu-row">
+      <button class="mini-btn" id="menu-sound" aria-label="Toggle Sound"></button>
+      <button class="mini-btn" id="menu-settings" aria-label="Settings"></button>
+    </div>
+  </div>
+
+  <!-- offline earnings card -->
+  <div id="offline" class="offline hidden">
+    <div class="off-title">Offline Storm Energy</div>
+    <div class="off-sub" id="off-time">While you were away…</div>
+    <div class="off-amt" id="off-amt">$0</div>
+    <div class="off-btns">
+      <button class="btn green" id="off-collect">Collect</button>
+      <button class="btn gold" id="off-double"> 2x Collect</button>
+    </div>
+  </div>
+
+  <div id="banner" class="banner hidden"><div class="banner-sub" id="banner-sub">TIER EVOLUTION</div><div class="banner-main" id="banner-main">GALE</div></div>
+  <div id="flash" class="flash"></div>
+  <div id="modal" class="modal-wrap hidden"><div class="modal" id="modal-box"></div></div>
+  <div id="toasts"></div>
+
+
+</body>
+</html>

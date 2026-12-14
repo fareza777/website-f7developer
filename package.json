@@ -6,6 +6,7 @@
     "prebuild": "npm run discover:validate",
     "dev": "next dev --hostname 0.0.0.0",
     "build": "next build",
+    "postbuild": "node scripts/normalize-export.mjs",
     "start": "node scripts/preview.mjs",
     "preview": "node scripts/preview.mjs",
     "lint": "eslint .",

@@ -436,7 +436,7 @@ export function prepareEdition(candidates, editions, date) {
           date,
           title: "Independent ideas. Extraordinary finds.",
           intro:
-            "A daily selection of independent games and useful Android apps, with original F7 insights and links to their creators.",
+            "A selection of independent games and useful Android apps, with original F7 insights and links to their creators.",
           publishedAt: new Date().toISOString(),
           entries: accepted,
         }

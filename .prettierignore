@@ -7,3 +7,6 @@ playwright-report
 package-lock.json
 public/images
 next-env.d.ts
+
+public/arcade
+public/fonts

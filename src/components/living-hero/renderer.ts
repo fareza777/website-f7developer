@@ -257,6 +257,8 @@ export function startLivingHero(
   };
   const observer = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
+    // Expose the original artwork while the WebGL drawing buffer is idle.
+    hero.toggleAttribute("data-in-view", visible);
     schedule();
   });
   const sizeObserver = new ResizeObserver(resize);
@@ -295,6 +297,7 @@ export function startLivingHero(
     document.removeEventListener("visibilitychange", schedule);
     observer.disconnect();
     sizeObserver.disconnect();
+    hero.removeAttribute("data-in-view");
     hero.style.removeProperty("--hero-scroll");
     // Free GPU resources but keep the context usable, so a remount on the same
     // canvas (React StrictMode, Fast Refresh) can start again.

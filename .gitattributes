@@ -1,0 +1,4 @@
+# Preserve the generated browser distributions byte for byte.
+public/arcade/** -text linguist-vendored
+public/arcade/**/assets/*.js -diff
+public/arcade/**/assets/*.css -diff

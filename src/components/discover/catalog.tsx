@@ -161,9 +161,9 @@ export function DiscoverCatalog({ entries }: { entries: Discovery[] }) {
       </Suspense>
       <div className="discover-section-heading">
         <div>
-          <span className="discover-kicker">THE DAILY SELECTION</span>
+          <span className="discover-kicker">THE SELECTION</span>
           <h2>
-            Daily Picks<span>.</span>
+            Editor’s Picks<span>.</span>
           </h2>
         </div>
         <p>

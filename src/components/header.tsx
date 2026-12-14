@@ -3,11 +3,18 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRightIcon, ListIcon, XIcon } from "@/components/icons";
+import { SearchGames, type StoreEntry } from "./arcade/search";
+import {
+  ArrowUpRightIcon,
+  GooglePlayLogoIcon,
+  ListIcon,
+  XIcon,
+} from "@/components/icons";
 
 const navigation = [
+  ["Home", "/"],
   ["Games", "/games/"],
-  ["Products", "/products/"],
+  ["Apps & Tools", "/products/?category=Apps"],
   ["Discover", "/discover/"],
   ["Studio", "/studio/"],
   ["Updates", "/updates/"],
@@ -21,19 +28,33 @@ export function Brand({ footer = false }: { footer?: boolean }) {
       href="/"
       aria-label="F7 Developer home"
     >
-      <span className="brand-mark" aria-hidden="true">
-        F<span>7</span>
-        <i />
-      </span>
-      <span className="brand-name">
-        F7 <strong>DEVELOPER</strong>
-      </span>
+      <svg
+        width="52"
+        height="34"
+        viewBox="0 0 57 36"
+        aria-hidden="true"
+        fill="currentColor"
+      >
+        <path d="M9 0H34L31 8H17L16 13H29L26 21H14L10 36H0ZM36 0H57L55 8L34 36H22L44 8H33Z" />
+      </svg>
+      <span className="wordmark">Developer</span>
     </Link>
   );
 }
 
-export function Header() {
+export function Header({
+  android,
+  storeUrl,
+}: {
+  android: StoreEntry[];
+  storeUrl: string;
+}) {
   const pathname = usePathname();
+  const active = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : pathname.startsWith(href.split("?")[0]) ||
+        (href === "/games/" && pathname.startsWith("/play/"));
   const [open, setOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLElement>(null);
@@ -77,20 +98,29 @@ export function Header() {
       <div className="container header-inner">
         <Brand />
         <nav aria-label="Main navigation" className="desktop-nav">
-          {navigation.map(([label, href]) => (
+          {navigation.slice(0, 5).map(([label, href]) => (
             <Link
               key={href}
-              className={pathname.startsWith(href) ? "active" : ""}
-              aria-current={pathname.startsWith(href) ? "page" : undefined}
+              className={active(href) ? "active" : ""}
+              aria-current={active(href) ? "page" : undefined}
               href={href}
             >
               {label}
             </Link>
           ))}
         </nav>
-        <Link href="/games/" className="header-cta">
-          Explore games <ArrowUpRightIcon size={16} />
-        </Link>
+        <SearchGames android={android} />
+        <a
+          className="store-link"
+          href={storeUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="F7 Developer on Google Play"
+        >
+          <GooglePlayLogoIcon weight="fill" size={19} />
+          Google Play
+          <ArrowUpRightIcon size={15} weight="bold" />
+        </a>
         <button
           ref={menuButton}
           className="menu-toggle"
@@ -113,7 +143,7 @@ export function Header() {
             <Link
               key={href}
               href={href}
-              aria-current={pathname.startsWith(href) ? "page" : undefined}
+              aria-current={active(href) ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
               <span className="mobile-index">0{i + 1}</span>

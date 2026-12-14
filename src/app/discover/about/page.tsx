@@ -12,7 +12,7 @@ export const metadata = pageMetadata(
 );
 const principles = [
   [
-    "A daily aim, a quality standard.",
+    "How we choose.",
     "We aim for seven indie games and seven Android apps per edition. A smaller verified selection is worth more than a filled quota. Candidates with incomplete facts or image permissions stay in our internal review queue.",
   ],
   [
@@ -60,7 +60,7 @@ export default function DiscoverAboutPage() {
             Assisted research.
           </h2>
           <p>
-            Our scheduled, AI-assisted research prepares daily candidates.
+            We use AI-assisted research to find candidates for each edition.
             Publication checks require complete evidence, artwork rights, and a
             unique product identity. The same product cannot be picked again on
             a later day.

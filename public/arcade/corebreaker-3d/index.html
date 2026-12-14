@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#080e1a" />
+    <title>Corebreaker 3D • The Last Signal</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23ffb616' d='M1 2h30v7L16 16 1 9zm3 13 12 6 12-6-12 16z'/%3E%3C/svg%3E"
+    />
+    <script type="module" crossorigin src="./assets/index-DiRjjM3H.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-Bo0DhLpl.css">
+  </head>
+  <body>
+    <canvas id="mine" aria-label="Mining field. Hold to drill and drag toward a block to steer."></canvas>
+    <div id="shade"></div>
+    <main id="hud">
+      <header>
+        <h1 aria-label="Corebreaker 3D">
+          <svg viewBox="0 0 54 52">
+            <path
+              fill="#ffce35"
+              d="M2 3h50l-3 10H5zM6 16l36 1-7 6-22 6zm9 16 25-7-5 10-14 5zM22 43l12-4-7 12z"
+            />
+            <path fill="#e97a05" d="M2 3l3 10h44L16 9zm4 13 7 13 22-6zM15 32l6 8 14-5zm7 11 5 8 2-6z" />
+            <path fill="#ffdf65" d="M8 0h38v3H8zM43 16h4l-4 8-29 7-2-4z" />
+          </svg>
+          <span>CORE<b>BREAKER</b></span
+          ><em>3D</em>
+        </h1>
+        <div id="depth" class="plate">
+          <div class="drow">
+            <div data-icon="layers"></div>
+            <strong id="layer">Soil</strong>
+            <span><b id="meters">0</b> / <span id="next">100</span> <span id="unit">m</span></span>
+          </div>
+          <div class="track"><div id="progress"></div></div>
+          <button
+            id="helios"
+            aria-label="Helios command center"
+            title="Helios • Equipment, map and expeditions (H)"
+          ></button>
+        </div>
+        <div class="utilities">
+          <div class="plate wallet">
+            <span class="coin">$</span><b id="cash">$0</b><span id="pending"></span>
+          </div>
+          <button
+            title="Mute (M)"
+            aria-label="Mute"
+            class="plate icon"
+            id="mute"
+            data-icon="sound"
+          ></button>
+          <button
+            title="Pause (Esc)"
+            aria-label="Pause"
+            class="plate icon"
+            id="pause"
+            data-icon="pause"
+          ></button>
+        </div>
+      </header>
+      <button class="plate log-link" id="log" aria-label="Field log" title="Field log (L)">
+        <span data-icon="log"></span><span id="logText">Field log</span><b id="ready" hidden></b>
+      </button>
+      <button class="plate rush-link" id="rush" aria-label="Daily rush" title="Daily Rush · 60 seconds">
+        <span data-icon="trophy"></span><span>Daily rush</span>
+      </button>
+      <div class="gear-dock">
+        <button id="skills" class="plate" title="Skills (K)" aria-label="Skills"><i></i>Skills</button>
+        <button id="vault" class="plate" title="Circuit vault (V)" aria-label="Circuit vault">
+          <i></i>Vault<b></b>
+        </button>
+      </div>
+      <button id="ability" hidden aria-label="Activate skill" title="Activate skill (Q)">
+        <i></i><span></span>
+      </button>
+      <svg id="route" aria-hidden="true" hidden>
+        <polyline fill="none" />
+        <circle r="12" fill="none" />
+      </svg>
+      <div id="target" hidden><i></i><span id="fracture"></span></div>
+      <div id="chain" hidden><b></b><span></span><i></i></div>
+      <div id="collapse" hidden></div>
+      <div id="floaters"></div>
+      <div id="item-pop"></div>
+      <button class="plate" id="skip-mk" hidden>Skip refit</button>
+      <div id="timers"></div>
+      <footer>
+        <div class="plate temperature">
+          <div data-icon="heat"></div>
+          <div>
+            <div class="hrow"><strong id="therm">Heat</strong><b id="percent">0%</b></div>
+            <div id="gauge"><div></div></div>
+          </div>
+        </div>
+        <button id="pulse" hidden aria-label="Pulse" title="Pulse (F) · Cut three rows and clear heat">
+          <span data-icon="pulse"></span><small>Pulse</small>
+        </button>
+        <div id="action">
+          <button id="play" class="cta"><span data-icon="play"></span><span id="verb">PLAY</span></button>
+          <div id="hint">
+            <span data-icon="mouse"></span>Hold to drill <i></i><span data-icon="drag"></span>Drag to steer
+          </div>
+        </div>
+        <div class="tools">
+          <button id="boosts" title="Boosts" aria-label="Boosts" class="plate purple">
+            <span data-icon="boost"></span><small>Boosts</small>
+          </button>
+          <button id="upgrades" class="cta cyan"><span data-icon="up"></span>Upgrades</button>
+        </div>
+      </footer>
+    </main>
+    <div id="overlay" hidden>
+      <section id="panel" role="dialog" aria-modal="true" aria-labelledby="heading"></section>
+    </div>
+    <div id="notice" hidden role="status"></div>
+    <div id="ad" hidden>Loading ad…</div>
+  </body>
+</html>

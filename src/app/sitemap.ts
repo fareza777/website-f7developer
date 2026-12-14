@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { products, productPath, updates } from "@/lib/data";
+import { webGames, playPath } from "@/lib/arcade";
 import { siteOrigin } from "@/lib/seo";
 import {
   getDiscoverEditions,
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
     "/",
     "/games/",
+    ...webGames.map(playPath),
     "/products/",
     "/studio/",
     "/updates/",

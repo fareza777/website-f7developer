@@ -20,7 +20,7 @@ export function DiscoverNav({
           href="/discover/"
           aria-current={active === "latest" ? "page" : undefined}
         >
-          Daily picks
+          Latest picks
         </Link>
         <Link
           href="/discover/archive/"

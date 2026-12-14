@@ -1,0 +1,20 @@
+# Publishing an F7 browser game
+
+The home spotlight, web shelf, search, related titles, sitemap and player pages all use `src/lib/arcade.ts`. The first entry is the default spotlight. Keep Android games and apps in `src/lib/data.ts`.
+
+1. Create a standalone production build with relative paths. With Vite, set `base: "./"`. Use the distribution for independent websites. Check the Network panel for third-party SDK calls and turn off simulated ads. Include notices for bundled libraries.
+2. Copy the distribution into `public/arcade/<slug>/` with `index.html` at its root. Only ship reviewed first-party code here. It runs on the studio origin and can access browser storage. Exclude source maps, credentials, repository metadata, deployment files and archives. Choose unique save keys for each game and keep them stable between releases.
+3. Add the landscape cover to `public/images/arcade/<slug>.webp` at 16:9 and a separate text-free panorama to `public/images/arcade/<slug>-wide.webp` at roughly 2.75:1. Put the subject to the right and leave room for the headline on the left.
+4. Add a WebGame record with its actual title, short two-line heading, touch and keyboard controls, and start button selector. The current player waits for a Three.js canvas and a visible start button. Adapt that readiness check for engines with a different startup flow.
+5. Build with `NEXT_PUBLIC_SITE_URL=https://f7developer.com`. Run the checks in the README, including the browser tests with WebGL 2 enabled. Check a fresh profile and a returning profile. Cloudflare Workers Builds publishes the output of main.
+
+## Launch collection
+
+| Player path | Standalone distribution |
+| --- | --- |
+| /play/tornado-scale-3d/ | Tornado Scale 3D, revision eb16e01. Local save mode, stationary start button and ad-free boosts. |
+| /play/corebreaker-3d/ | Corebreaker 3D, The Last Signal. HTML5 distribution with host-based platform detection. |
+| /play/harvest-pit-3d/ | Harvest Pit 3D, universal distribution. Keep the portrait player adjustments in embed.css. |
+| /play/chop-and-build/ | Chop & Build the Sky Tower 3D. Local save mode and ad-free boosts. |
+
+The panoramas are promotional illustrations. Game covers are the studio's original marketing assets. The Barlow typeface license is in `public/fonts/barlow-license.txt`.

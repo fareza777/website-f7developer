@@ -50,8 +50,8 @@ export function EditionView({
             <em>Extraordinary finds.</em>
           </p>
           <p className="discover-intro">
-            Your daily detour into indie games and Android apps from creators
-            around the world. Small teams. Fresh thinking. Worth your time.
+            A collection of indie games and Android apps from creators around
+            the world.
           </p>
           <div className="discover-hero-actions">
             <a href="#daily-picks" className="button button-primary">
@@ -134,7 +134,7 @@ export function EditionView({
       </div>
       <section
         className="container discover-selection"
-        aria-label="Daily discoveries"
+        aria-label="Independent discoveries"
       >
         <div className="discover-date-line">
           <p>
@@ -147,8 +147,8 @@ export function EditionView({
         </div>
         {(games < 7 || apps < 7) && (
           <p className="discover-partial">
-            A smaller edition, selected with care. Our daily aim is 7 games + 7
-            apps; only verified discoveries make the cut.
+            We feature up to seven games and seven apps per edition. Every pick
+            has been verified.
           </p>
         )}
         <DiscoverCatalog entries={edition.entries} />

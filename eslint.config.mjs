@@ -6,6 +6,7 @@ import hooks from "eslint-plugin-react-hooks";
 export default defineConfig([
   globalIgnores([
     "out/**",
+    "public/arcade/**",
     ".next/**",
     "artifacts/**",
     "test-results/**",

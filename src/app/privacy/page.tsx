@@ -13,12 +13,19 @@ export default function PrivacyPage() {
       <h1>
         Website privacy<span>.</span>
       </h1>
-      <p className="muted">Last updated October 10, 2026</p>
+      <p className="muted">Last updated December 14, 2026</p>
       <h2>This website</h2>
       <p>
         The F7 Developer website presents our games, apps, web projects, and
         studio updates. It does not provide user accounts, advertising trackers,
         or a newsletter sign-up.
+      </p>
+      <h2>Playing in your browser</h2>
+      <p>
+        The site stores favorites and recently played games in this browser.
+        Individual games can also save progress and preferences locally.
+        Clearing site data removes these records. They do not sync between
+        devices.
       </p>
       <h2>Contacting us</h2>
       <p>

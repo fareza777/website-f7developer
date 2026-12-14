@@ -1,0 +1,31 @@
+/* In an embedded portrait player, a short viewport is still portrait. */
+@media (max-width: 640px) {
+  #hud {padding-inline:8px}
+  .hud-top {grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto; gap:9px}
+  .hud-controls {display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+  .hud-controls .icon-btn {width:34px;height:34px}
+  .hud-depth-card {grid-column:1/-1;order:3;padding:5px 8px}
+  .depth-header,.depth-footer {font-size:11px;gap:5px;flex-wrap:wrap}
+  .biome-tag-wrap{font-size:9px;padding:1px 4px}
+  .depth-bar-track {height:7px;margin:4px 0}
+  .weather-pill,.event-pill {display:none}
+  .onboarding-banner,.mega-banner{top:164px;width:calc(100vw - 16px);padding:6px 9px;font-size:11px}
+  #toast-stack{top:228px}
+  .hud-bottom{grid-template-columns:minmax(0,1fr) auto}
+  .btn-overdrive{max-width:100%;width:190px}
+  .btn-upgrades{padding:10px 9px}
+  .dock-center{min-width:0}
+  #mobile-controls{bottom:68px;height:135px}
+}
+@media (max-width: 360px) {
+  .hud-controls .icon-btn {width:30px;height:30px}
+  .depth-header{font-size:10px}
+  .hud-currency-card{padding:5px}
+  .btn-upgrades{font-size:11px}
+  .step-pill{display:none}
+}
+
+@media (pointer: coarse) {
+  .onboarding-banner:has(#onboarding-step-pill) { line-height:1.35 }
+  .title-hints { display:none }
+}

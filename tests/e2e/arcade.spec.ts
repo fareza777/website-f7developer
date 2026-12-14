@@ -1,0 +1,99 @@
+import { test, expect } from "@playwright/test";
+import { webGames, playPath } from "../../src/lib/arcade";
+
+test("spotlight, search and favorites work across pages", async ({ page }) => {
+  await page.goto("/");
+  const feature = page.locator(".spotlight");
+  await feature.getByRole("button", { name: "Next featured game" }).click();
+  await expect(feature.getByRole("heading", { level: 1 })).toHaveAccessibleName(
+    webGames[1].name,
+  );
+  await feature.getByRole("button", { name: "How to Play" }).click();
+  await expect(page.getByRole("dialog")).toContainText("Helios");
+  await page.keyboard.press("Escape");
+  await feature.locator(".favorite").click();
+  await page.reload();
+  await page.getByRole("button", { name: "Favorites", exact: true }).click();
+  await expect(page.locator(".web-game")).toHaveCount(1);
+  await expect(page.locator(".web-game")).toContainText(webGames[1].name);
+  await page.locator(".web-game .favorite").click();
+  await expect(page.locator(".shelf-empty")).toBeVisible();
+  await page.getByRole("button", { name: "Search games", exact: true }).click();
+  const dialog = page.getByRole("dialog");
+  const input = dialog.getByRole("searchbox");
+  await input.fill("harvest");
+  await expect(dialog.getByRole("link").first()).toHaveAttribute(
+    "href",
+    "/play/harvest-pit-3d/",
+  );
+  await input.fill("shardfall");
+  await expect(dialog.getByRole("link")).toHaveAttribute(
+    "href",
+    "/games/shardfall/",
+  );
+  await input.fill("unknown-xyz");
+  await expect(dialog.getByRole("status")).toContainText("No games found");
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+});
+
+test.describe("WebGL player", () => {
+  test.use({ deviceScaleFactor: 1 });
+  for (const game of webGames) {
+    test(`${game.name} accepts input and enters gameplay`, async ({
+      page,
+    }, testInfo) => {
+      test.setTimeout(120000);
+      await page.setViewportSize(
+        testInfo.project.name === "mobile"
+          ? { width: 390, height: 844 }
+          : { width: 1024, height: 760 },
+      );
+      const errors: string[] = [];
+      page.on("pageerror", (error) => errors.push(error.message));
+      page.on("response", (response) => {
+        if (response.status() >= 400 && response.url().includes("/arcade/"))
+          errors.push(response.url());
+      });
+      await page.goto(playPath(game), { waitUntil: "domcontentloaded" });
+      const frame = page.frameLocator("iframe");
+      await expect(page.locator("iframe")).toHaveAttribute("tabindex", "0", {
+        timeout: 40000,
+      });
+      const start = frame.locator(game.start);
+      await expect(start).toBeVisible();
+      if (testInfo.project.name === "mobile") await start.tap();
+      else await start.click();
+      if (game.slug === "corebreaker-3d")
+        await expect(start).toHaveClass(/active/, { timeout: 15000 });
+      else await expect(start).toBeHidden({ timeout: 15000 });
+      await expect
+        .poll(() => page.evaluate(() => localStorage.getItem("f7:recent")))
+        .toBe(game.slug);
+      expect(
+        await frame
+          .locator("canvas[data-engine]")
+          .first()
+          .evaluate((c) => !!(c as HTMLCanvasElement).getContext("webgl2")),
+      ).toBeTruthy();
+      await page.screenshot({
+        path: `artifacts/played-${game.slug}-${testInfo.project.name}.jpg`,
+        scale: "css",
+      });
+      if (game === webGames[0]) {
+        await page
+          .getByRole("button", { name: "Fullscreen", exact: true })
+          .click();
+        await expect(page.locator(".player")).toHaveClass(/expanded/);
+        await page
+          .getByRole("button", { name: "Exit fullscreen", exact: true })
+          .click();
+        await expect(page.locator(".player")).not.toHaveClass(/expanded/);
+      }
+      expect(errors).toEqual([]);
+      await page.goto("/#web-games", { waitUntil: "domcontentloaded" });
+      await page.getByRole("button", { name: "Recently played" }).click();
+      await expect(page.locator(".web-game").first()).toContainText(game.name);
+    });
+  }
+});

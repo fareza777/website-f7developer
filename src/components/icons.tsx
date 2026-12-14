@@ -1,4 +1,12 @@
 export {
+  PlayIcon,
+  HeartIcon,
+  ClockCounterClockwiseIcon,
+  SquaresFourIcon,
+  ArrowsOutSimpleIcon,
+  ArrowsInSimpleIcon,
+  LinkSimpleIcon,
+  ArrowClockwiseIcon,
   ArrowUpRightIcon,
   ArrowRightIcon,
   ArrowLeftIcon,

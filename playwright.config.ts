@@ -7,7 +7,11 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   timeout: process.env.PLAYWRIGHT_BASE_URL ? 90_000 : 45_000,
-  use: { baseURL, trace: "retain-on-failure" },
+  use: {
+    baseURL,
+    launchOptions: { args: ["--enable-gpu"] },
+    trace: "retain-on-failure",
+  },
   projects: [
     {
       name: "desktop",

@@ -7,11 +7,12 @@ test("homepage presents real products and loads all artwork without overflow", a
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "F7Developer.",
+  await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
+    "Tornado Scale 3D",
   );
   for (const section of [
-    "Featured Games",
+    "Web Games",
+    "Android Games",
     "Apps & Tools",
     "Web Projects",
     "Latest Updates",
@@ -47,7 +48,7 @@ test("homepage presents real products and loads all artwork without overflow", a
     ),
   ).toBe(true);
   expect(errors).toEqual([]);
-  await page.evaluate(() => window.scrollTo(0, 0));
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
   await page.screenshot({
     path: `artifacts/home-${testInfo.project.name}.png`,
     fullPage: true,
@@ -81,7 +82,14 @@ test("home hero comes alive where WebGL runs and keeps the static artwork otherw
     canAnimate ? "live" : "static",
   );
   if (canAnimate) {
-    await page.evaluate(() => window.scrollTo(0, window.innerHeight * 0.4));
+    await page
+      .locator(".hero")
+      .evaluate((el) =>
+        window.scrollTo({
+          top: el.getBoundingClientRect().top + window.scrollY + 95,
+          behavior: "instant",
+        }),
+      );
     await expect
       .poll(() =>
         page
