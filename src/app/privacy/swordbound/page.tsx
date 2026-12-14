@@ -97,7 +97,7 @@ export default function SwordboundPrivacyPage() {
       <p>
         Questions about privacy can go to{" "}
         <a href={`mailto:${supportEmail}`}>{supportEmail}</a> or through the{" "}
-        <Link href="/support">support page</Link>.
+        <Link href="/contact/">contact page</Link>.
       </p>
     </article>
   );

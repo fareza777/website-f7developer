@@ -1,0 +1,16 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "f7developer",
+  "compatibility_date": "2026-12-14",
+  "workers_dev": true,
+  "preview_urls": true,
+  "routes": [
+    { "pattern": "f7developer.com", "custom_domain": true },
+    { "pattern": "www.f7developer.com", "custom_domain": true }
+  ],
+  "assets": {
+    "directory": "./out/",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
