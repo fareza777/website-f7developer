@@ -18,3 +18,9 @@ The home spotlight, web shelf, search, related titles, sitemap and player pages 
 | /play/chop-and-build/ | Chop & Build the Sky Tower 3D. Local save mode and ad-free boosts. |
 
 The panoramas are promotional illustrations. Game covers are the studio's original marketing assets. The Barlow typeface license is in `public/fonts/barlow-license.txt`.
+
+## Checking a mobile release
+
+Keep each game's `embed.css` and load it after the game styles when replacing a distribution. These overrides adapt the controls to the iframe, which is smaller than the phone screen. The player reserves the safe area outside that frame.
+
+Register the main touch control IDs in `tests/e2e/touch.spec.ts` when adding a game. After building the site, run `npm run test:e2e -- tests/e2e/touch.spec.ts --project=mobile`. Check the screenshots in `artifacts/mobile-*.jpg` for text covering gameplay. Test on a phone as well, including rotating during play and returning from fullscreen.

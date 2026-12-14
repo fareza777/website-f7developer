@@ -1,0 +1,67 @@
+@media (pointer: coarse) {
+  #modal { backdrop-filter:none; background:#0f1e3790 }
+  #modal-body { touch-action:pan-y; overscroll-behavior:contain }
+  #modal-close { width:44px; height:44px }
+  #title .title-stats:empty { display:none }
+  #title .pill { min-height:44px; padding-inline:12px; font-size:14px }
+  #topright { gap:5px; right:8px }
+  #topright .icon-btn { width:44px; height:44px }
+  #res { left:8px; right:auto; max-width:calc(100% - 215px) }
+  #res .chip { min-width:0; padding:5px; gap:4px; align-self:flex-start; max-width:100% }
+  #res .chip .col { min-width:0 }
+  #res .chip span { font-size:14px }
+  #res .bar { max-width:100% }
+  #status { top:62px }
+  #hint { pointer-events:none; text-align:center; text-wrap:pretty; font-size:12px; min-width:0 }
+  #actions { bottom:10px }
+  #actions .act { padding:3px 1px; font-size:clamp(9px,2.45vw,11px); height:51px }
+  #actions .act span { display:block; line-height:1.1 }
+  #quest-pill { top:auto; bottom:71px; width:max-content; font-size:12px; min-height:40px; padding:4px 8px; gap:5px; white-space:normal }
+  #view-ctrl { top:auto; bottom:76px; transform:none }
+  #view-slider { height:min(150px,32vh) }
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  #hint { top:auto; bottom:119px; padding:5px 9px; width:min(370px,93vw) }
+  #res { max-width:calc(100% - 210px) }
+  #res .chip:last-child { max-width:min(62vw,215px); width:max-content }
+  #title .logo-text .l1 { font-size:clamp(28px,9vw,42px) }
+  #title .logo-text .l2 { font-size:clamp(14px,4.1vw,18px) }
+  #title { padding-inline:6px }
+  #title .title-row { gap:6px }
+  #title .pill { padding-inline:8px; font-size:13px }
+  #actions { gap:4px }
+}
+@media (pointer: coarse) and (max-width: 360px) {
+  #topright .icon-btn { width:40px; height:42px }
+  #res { max-width:calc(100% - 194px) }
+  #res .chip .ic { width:19px; height:19px }
+  #res .chip small { font-size:10px }
+  #actions .act { font-size:8.5px }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 560px) {
+  #title { padding-block:4vh }
+  #title .logo { flex-direction:row; gap:10px }
+  #title .logo-icon img { width:clamp(48px,18vh,74px); height:clamp(48px,18vh,74px) }
+  #title .logo-text .l1 { font-size:clamp(25px,9vh,40px) }
+  #title .logo-text .l2 { font-size:14px }
+  #title .btn-play { font-size:26px; padding:8px 44px }
+  #title .title-stats { font-size:12px }
+  #hint { top:8px; bottom:auto; width:min(350px,100vw - 344px); left:calc(50% - 38px); font-size:11px; padding:4px 7px }
+  #res { max-width:115px }
+  #res .chip small { font-size:10px }
+  #res .chip .ic { width:19px; height:19px }
+  #res .chip span { font-size:12px }
+  #style { display:none }
+  #res .chip .bar { width:64px }
+  #quest-pill { bottom:65px }
+  #actions .act { height:46px; font-size:10px }
+  #view-slider { height:24vh }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-width: 565px) {
+  #hint { width:calc(100vw - 302px); left:calc(50% - 31px); font-size:10px }
+  #topright .icon-btn { width:38px; height:40px }
+  #res { max-width:104px }
+  #quest-pill { bottom:64px; max-width:calc(100vw - 208px) }
+  #status { max-width:90px }
+  .stat-chip { font-size:10px; padding:3px }
+}

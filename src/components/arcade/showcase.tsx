@@ -27,6 +27,9 @@ export function GameGuide({ game }: { game: WebGame }) {
   return (
     <div className="guide">
       <p>{game.tip}</p>
+      <p className="touch-help">
+        <strong>Touch controls</strong> {game.touch}
+      </p>
       <dl>
         {game.controls.map(([key, action]) => (
           <div key={key}>
@@ -37,9 +40,6 @@ export function GameGuide({ game }: { game: WebGame }) {
           </div>
         ))}
       </dl>
-      <p>
-        <strong>Touch controls</strong> {game.touch}
-      </p>
     </div>
   );
 }
@@ -72,6 +72,9 @@ export function Spotlight() {
         const dy = point.clientY - swipe.current[1];
         if (Math.abs(dx) > Math.max(55, Math.abs(dy) * 2))
           move(dx > 0 ? -1 : 1);
+        swipe.current = null;
+      }}
+      onTouchCancel={() => {
         swipe.current = null;
       }}
     >

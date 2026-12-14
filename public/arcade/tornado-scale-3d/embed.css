@@ -1,0 +1,84 @@
+/* Keep the controls within the actual iframe, including when the phone rotates. */
+@media (pointer: coarse), (max-height: 500px) {
+  .menu-stats:empty { display: none }
+  .quick, .dash { min-height: 44px }
+  .drawer-head { padding: 7px; flex-wrap: wrap }
+  .drawer-head h2 { font-size: 16px }
+  .upg-list { padding: 6px }
+  .upg { grid-template-columns: 36px 1fr auto; gap: 6px; padding: 6px }
+  .upg .buy { min-width: 72px; padding-inline: 4px }
+  .upg .nm { font-size: 13px }
+  .modal { touch-action: pan-y; overscroll-behavior: contain }
+  .hint { pointer-events: none; animation: none }
+  .hud-bottom { max-width: calc(100% - 12px); gap: 6px; bottom: 10px }
+  .boost { min-height: 46px; min-width: 0 }
+  .boost .b-tx { line-height: 1.05 }
+}
+@media (orientation: portrait) {
+  .side-btns {
+    width: min(360px, 96vw);
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0,1fr));
+    gap: clamp(4px,1.5vw,6px);
+    bottom: 69px;
+  }
+  .sbtn { width: 100%; padding-inline: 0 }
+  .right-acts { bottom: 128px }
+  .hud-bottom { width: min(360px,96vw); display: grid; grid-template-columns: 1fr 1.35fr 1fr }
+  .boost, .boost.od { padding: 3px 1px; gap: 2px; justify-content: center; border-radius: 14px }
+  .boost b, .boost.od b { font-size: clamp(10px,3.25vw,13px) }
+  .boost small { font-size: 9px }
+  .boost .b-ic { font-size: 16px }
+  .hint { width: max-content; max-width: 65vw; left: 35%; bottom: 143px; padding: 6px 8px; font-size: 12px }
+  .combo { margin-top: 24px }
+  .tag { font-size: 13px }
+}
+@media (orientation: portrait) and (max-width: 359px) {
+  .boost .b-ic { display: none }
+  .boost .b-tx { text-align: center }
+  .sbtn em { font-size: 8px }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  #menu { gap: clamp(10px,4vh,18px) }
+  .lg { font-size: clamp(28px,13vh,54px); text-shadow: 0 4px 0 #173a6b }
+  .tag { font-size: 13px; margin-top: 6px }
+  .play { font-size: 26px; padding: 8px 48px }
+  .mini-btn { width: 44px; height: 44px }
+  .hud-top { inset: 6px 8px auto; gap: 6px }
+  .cash-badge, .cores-badge { padding: 3px 6px; min-width: 0; font-size: 13px }
+  #cash { font-size: 16px }
+  #rate { font-size: 10px }
+  .coin { width: 24px; height: 24px }
+  .tier-badge { min-width: 156px; padding: 2px 8px 4px }
+  .tier-row { font-size: 12px }
+  .size-bar { height: 17px }
+  .radar-wrap { width: 46px; height: 46px }
+  .side-btns { display: grid; grid-template-columns: repeat(2, 49px); top: 52px; left: 7px; gap: 7px 5px; transform: none }
+  .sbtn { width: 100%; height: 44px; padding: 1px; border-radius: 12px }
+  .sbtn em { font-size: 8.5px }
+  .right-acts { bottom: 15px; right: 8px; gap: 9px }
+  .quick, .dash { padding: 5px; gap: 4px }
+  .quick b, .dash b { font-size: 12px }
+  .quick small, .dash small { font-size: 10px }
+  .quick .svg-ic, .dash .svg-ic { font-size: 18px }
+  .boost, .boost.od { padding: 4px 7px; gap: 4px }
+  .boost b, .boost.od b { font-size: 12px }
+  .boost small { font-size: 10px }
+  .boost .b-ic { font-size: 18px }
+  .hint { width: max-content; max-width: 54%; padding: 5px 8px; bottom: 68px; font-size: 12px }
+  #toasts { top: 60px; right: 50%; transform: translateX(50%) }
+  .toast { font-size: 12px; padding: 4px 8px }
+  .drawer { width: min(380px,85vw) }
+}
+@media (orientation: landscape) and (max-height: 305px) {
+  #menu { gap: 9px }
+  .menu-stats { font-size: 12px }
+  .right-acts { bottom: 9px }
+  .boost .b-ic { display: none }
+  .sbtn { height: 42px }
+  .tag { display: none }
+}
+@media (orientation: landscape) and (max-width: 535px) {
+  .boost .b-ic { display: none }
+  .hud-bottom { left: 9px; transform: none }
+}

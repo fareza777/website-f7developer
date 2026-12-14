@@ -1,12 +1,18 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { ArrowLeftIcon } from "@/components/icons";
+import { ArrowLeftIcon, GameControllerIcon } from "@/components/icons";
 import { GameShelf, GameGuide } from "@/components/arcade/showcase";
 import { Player } from "@/components/arcade/player";
 import { webGames, cover, playPath } from "@/lib/arcade";
 import { pageMetadata } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
+
+export const viewport = {
+  viewportFit: "cover",
+  themeColor: "#0b0c10",
+  colorScheme: "dark",
+};
 export function generateStaticParams() {
   return webGames.map(({ slug }) => ({ slug }));
 }
@@ -40,7 +46,11 @@ export default async function PlayPage(props: Props) {
           Web Games
         </Link>
         <Player key={game.slug} game={game} />
-        <section className="game-about">
+        <a className="touch-guide" href="#how-to-play">
+          <GameControllerIcon size={20} weight="bold" />
+          How to play
+        </a>
+        <section className="game-about" id="how-to-play">
           <div>
             <span className="eyebrow">{game.genre}</span>
             <h2>How to play</h2>

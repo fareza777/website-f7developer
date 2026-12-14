@@ -649,6 +649,13 @@ body:has(.game-dialog[open], .player.expanded) {
   color: white;
   display: block;
 }
+.guide .touch-help {
+  margin-top: 16px;
+}
+.player-back,
+.touch-guide {
+  display: none;
+}
 .finder .dialog-heading {
   gap: 12px;
 }
@@ -777,12 +784,18 @@ body:has(.game-dialog[open], .player.expanded) {
   display: flex;
   flex-direction: column;
   border-radius: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+    env(safe-area-inset-bottom) env(safe-area-inset-left);
+  box-sizing: border-box;
+  overscroll-behavior: none;
 }
 .player.expanded .game-window {
   flex: 1;
+  min-height: 0;
+  min-width: 0;
 }
 .expanded .player-tools {
-  padding: 4px 16px max(4px, env(safe-area-inset-bottom));
+  padding: 4px 16px;
 }
 .expanded .player-tools h1 {
   font-size: 16px;
@@ -912,15 +925,15 @@ body:has(.game-dialog[open], .player.expanded) {
   }
   .spot-art:after {
     background:
-      linear-gradient(0deg, var(--bg) 0%, #0b0c10ad 24%, transparent 57%),
-      linear-gradient(90deg, #0b0c1050, transparent 55%);
+      linear-gradient(0deg, var(--bg) 0%, #0b0c10bd 24%, transparent 58%),
+      radial-gradient(ellipse at 0 85%, #070b16e6, transparent 65%);
   }
   .spot-content {
     margin-top: clamp(150px, 35vw, 225px);
     width: 100%;
   }
   .spot-content p {
-    min-height: 4.5em;
+    min-height: 3em;
     max-width: 30em;
     line-height: 1.5;
     font-size: 15px;
@@ -965,7 +978,7 @@ body:has(.game-dialog[open], .player.expanded) {
   .spot-controls {
     position: static;
     align-self: center;
-    margin-top: 22px;
+    margin-top: 16px;
     gap: 10px;
     font-size: 12px;
   }
@@ -977,18 +990,19 @@ body:has(.game-dialog[open], .player.expanded) {
     margin-right: 7px;
   }
   .spot-controls .round-control {
-    height: 36px;
+    height: 44px;
   }
   .slide-markers button {
-    width: 28px;
+    width: clamp(20px, 7vw, 36px);
+    height: 44px;
   }
   .arcade {
-    padding: 22px 0 35px;
+    padding: 14px 0 35px;
   }
   .shelf-bar {
     align-items: flex-start;
     flex-direction: column;
-    gap: 16px;
+    gap: 12px;
     margin-bottom: 16px;
   }
   .shelf-bar h2,
@@ -1011,10 +1025,15 @@ body:has(.game-dialog[open], .player.expanded) {
     justify-content: space-between;
     width: 100%;
     max-width: 390px;
+    background: #14161c;
+    padding: 3px;
+    border: 1px solid #ffffff12;
+    border-radius: 13px;
   }
   .shelf-tabs button {
-    font-size: 13px;
-    padding: 9px 8px;
+    min-height: 44px;
+    font-size: 12px;
+    padding: 8px 6px;
     gap: 5px;
   }
   .web-cards,
@@ -1040,6 +1059,11 @@ body:has(.game-dialog[open], .player.expanded) {
     height: 32px;
     color: white;
     background: #0b0c10b3;
+  }
+  .web-game .favorite::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
   }
   .web-game .favorite svg {
     width: 17px;
@@ -1098,29 +1122,6 @@ body:has(.game-dialog[open], .player.expanded) {
     font-size: 15px;
     padding: 10px 4px;
   }
-  .player-page {
-    width: 100%;
-  }
-  .player {
-    border-radius: 0;
-  }
-  .back-games {
-    margin: 10px 18px;
-    font-size: 14px;
-  }
-  .game-window {
-    height: clamp(515px, 100svh - 180px, 800px);
-  }
-  .player-tools {
-    gap: 5px;
-    padding: 10px 12px;
-  }
-  .player-tools .round-control {
-    height: 38px;
-  }
-  .player-tools h1 {
-    font-size: 17px;
-  }
   .game-about {
     margin-inline: 20px;
     grid-template-columns: 1fr;
@@ -1136,10 +1137,11 @@ body:has(.game-dialog[open], .player.expanded) {
     gap: 6px;
   }
   .spot-actions > * {
-    height: 43px;
+    height: 46px;
   }
   .shelf-tabs button {
-    font-size: 12px;
+    padding-inline: 6px;
+    font-size: clamp(11px, 3.35vw, 13px);
   }
   .shelf-tabs svg {
     display: none;
@@ -1161,6 +1163,277 @@ body:has(.game-dialog[open], .player.expanded) {
   }
   .spot-content p {
     font-size: 14px;
+  }
+}
+@media (pointer: coarse) {
+  .game-dialog .guide dl {
+    display: none;
+  }
+  .game-dialog .guide p {
+    font-size: 15px;
+    line-height: 1.45;
+  }
+  .game-dialog .dialog-pad > .play-now {
+    width: 100%;
+    height: 48px;
+    margin-top: 16px;
+  }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+  .site-header {
+    height: 56px;
+  }
+  .desktop-nav a.active:after {
+    bottom: -16px;
+  }
+  .mobile-nav {
+    inset-block-start: 56px;
+    overflow-y: auto;
+  }
+  .brand svg {
+    width: 40px;
+  }
+  .wordmark {
+    font-size: 17px;
+  }
+  .spot-inner {
+    padding-block: 18px 24px;
+    min-height: clamp(218px, 100svh - 56px, 410px);
+    justify-content: center;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .spot-content {
+    margin: 0;
+    width: min(56vw, 390px);
+  }
+  .spot-art {
+    inset: 0;
+    height: auto;
+  }
+  .spot-art img {
+    object-position: 68% center;
+  }
+  .spot-art:after {
+    background:
+      linear-gradient(90deg, #080b11ed, #080d179c 36%, transparent 72%),
+      linear-gradient(0deg, var(--bg), transparent 35%);
+  }
+  .spot-content h1 {
+    font-size: clamp(49px, 16vh, 84px);
+  }
+  .spot-content h1.long-title {
+    font-size: clamp(32px, 10.5vh, 56px);
+    min-height: clamp(81px, 26.5vh, 139px);
+  }
+  .spot-content p {
+    display: none;
+  }
+  .spot-kicker {
+    font-size: 11px;
+    margin-bottom: 12px;
+  }
+  .spot-actions {
+    gap: 7px;
+    margin-top: 18px;
+    max-width: 335px;
+  }
+  .spot-actions > * {
+    height: 45px;
+    font-size: 14px;
+    padding-inline: 0;
+    gap: 5px;
+  }
+  .spot-actions .play-now,
+  .spot-actions .guide-open {
+    min-width: 0;
+    flex: 1;
+    padding-inline: 0;
+  }
+  .spot-controls {
+    position: absolute;
+    bottom: 22px;
+    right: 0;
+    gap: 5px;
+    margin: 0;
+  }
+  .spot-controls .round-control {
+    height: 44px;
+    background: #080b11c2;
+  }
+  .spot-controls .slide-markers,
+  .spot-controls > span {
+    display: none;
+  }
+  .game-dialog:not(.finder) {
+    width: min(96%, 760px);
+    max-height: 94dvh;
+  }
+  .game-dialog:not(.finder) .dialog-pad {
+    padding: 10px 18px 14px;
+  }
+  .game-dialog .guide {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-top: 6px;
+    align-items: center;
+  }
+  .game-dialog .guide p {
+    font-size: 14px;
+    margin: 0;
+    padding: 4px;
+  }
+}
+
+/* Keep every game in its own unobstructed rectangle, including on rotation. */
+@media (max-width: 767px), (pointer: coarse) {
+  .site-header:has(+ main .player-page),
+  .player-page .back-games {
+    display: none;
+  }
+  .player-page {
+    width: 100%;
+    max-width: none;
+  }
+  .player {
+    display: flex;
+    flex-direction: column;
+    border-radius: 0;
+    background: #0c0e13;
+  }
+  .player:not(.expanded) {
+    height: calc(100dvh - 46px - env(safe-area-inset-bottom));
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) 0
+      env(safe-area-inset-left);
+  }
+  .player .game-window {
+    flex: 1;
+    min-height: 0;
+    min-width: 0;
+    height: auto;
+  }
+  .game-window iframe {
+    touch-action: none;
+  }
+  .player .player-tools {
+    order: -1;
+    flex: none;
+    gap: 2px;
+    padding: 7px 10px 7px 2px;
+    border-bottom: 1px solid var(--line);
+  }
+  .player .player-tools h1 {
+    font-size: clamp(14px, 4vw, 18px);
+    line-height: 1.16;
+    text-wrap: balance;
+  }
+  .player-back,
+  .player .player-tools .round-control {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    flex: none;
+    border: 0;
+    background: transparent;
+    backdrop-filter: none;
+    touch-action: manipulation;
+  }
+  .player .player-tools .fullscreen-toggle {
+    border-radius: 13px;
+    background: var(--accent);
+    color: #0b0c10;
+    margin-left: 4px;
+  }
+  .player-tools .round-control:active,
+  .player-back:active {
+    transform: scale(0.92);
+  }
+  .player.expanded .player-tools {
+    padding: 0 6px 0 14px;
+  }
+  .player.expanded .fullscreen-toggle {
+    color: var(--accent);
+    background: none;
+  }
+  .player.expanded .player-back {
+    display: none;
+  }
+  .player-tools .copy-state:not(:empty),
+  .player-tools input {
+    top: 100%;
+    bottom: auto;
+    z-index: 2;
+  }
+  .touch-guide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 46px;
+    gap: 9px;
+    font-size: 14px;
+    font-weight: 650;
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .touch-guide svg,
+  .guide .touch-help strong {
+    color: var(--accent);
+  }
+  .guide .touch-help {
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: #ffd3370d;
+  }
+  .guide .touch-help strong {
+    margin-bottom: 4px;
+  }
+  .game-about {
+    margin-inline: max(20px, env(safe-area-inset-left))
+      max(20px, env(safe-area-inset-right));
+  }
+  .player-page ~ .arcade {
+    padding-inline: env(safe-area-inset-left) env(safe-area-inset-right);
+  }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 600px),
+  (max-width: 767px) and (orientation: landscape) {
+  .player:not(.expanded) {
+    height: 100dvh;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .player,
+  .player.expanded {
+    flex-direction: row;
+  }
+  .player .player-tools,
+  .player.expanded .player-tools {
+    order: 1;
+    flex-direction: column;
+    justify-content: space-between;
+    border: none;
+    padding: 5px 4px;
+  }
+  .player-tools h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .player .player-tools .fullscreen-toggle {
+    margin: 0;
+  }
+  .player-tools .copy-state:not(:empty),
+  .player-tools input {
+    right: 100%;
+    top: 40%;
+    max-width: 60vw;
+  }
+  .player.expanded .player-tools {
+    width: 44px;
+    padding-inline: 0;
   }
 }
 @media (prefers-reduced-motion: reduce) {

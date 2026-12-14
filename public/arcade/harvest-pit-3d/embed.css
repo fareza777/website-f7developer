@@ -1,31 +1,102 @@
-/* In an embedded portrait player, a short viewport is still portrait. */
-@media (max-width: 640px) {
-  #hud {padding-inline:8px}
-  .hud-top {grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto; gap:9px}
-  .hud-controls {display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-  .hud-controls .icon-btn {width:34px;height:34px}
-  .hud-depth-card {grid-column:1/-1;order:3;padding:5px 8px}
-  .depth-header,.depth-footer {font-size:11px;gap:5px;flex-wrap:wrap}
-  .biome-tag-wrap{font-size:9px;padding:1px 4px}
-  .depth-bar-track {height:7px;margin:4px 0}
-  .weather-pill,.event-pill {display:none}
-  .onboarding-banner,.mega-banner{top:164px;width:calc(100vw - 16px);padding:6px 9px;font-size:11px}
-  #toast-stack{top:228px}
-  .hud-bottom{grid-template-columns:minmax(0,1fr) auto}
-  .btn-overdrive{max-width:100%;width:190px}
-  .btn-upgrades{padding:10px 9px}
-  .dock-center{min-width:0}
-  #mobile-controls{bottom:68px;height:135px}
-}
-@media (max-width: 360px) {
-  .hud-controls .icon-btn {width:30px;height:30px}
-  .depth-header{font-size:10px}
-  .hud-currency-card{padding:5px}
-  .btn-upgrades{font-size:11px}
-  .step-pill{display:none}
-}
-
+/* The parent already insets the iframe around notches and Android navigation. */
 @media (pointer: coarse) {
-  .onboarding-banner:has(#onboarding-step-pill) { line-height:1.35 }
-  .title-hints { display:none }
+  .title-hints, .desktop-only, .dock-left, .weather-pill, .event-pill, .next-unlock-pill, .overdrive-sub { display:none !important }
+  .modal-backdrop { backdrop-filter:none; background:#101622b8 }
+  .modal-card, .drawer-body { touch-action:pan-y; overscroll-behavior:contain }
+  .title-card { padding-bottom:16px }
+  #title-overlay { padding:12px }
+  .title-heading { font-size:clamp(25px,8.6vw,36px) }
+  .title-subtitle { text-align:center; line-height:1.35 }
+  .btn-play-hero { padding:12px 30px; font-size:18px }
+  #hud { padding:8px 9px 12px }
+  .hud-top { grid-template-columns:minmax(0,1fr) auto; grid-template-rows:auto auto; gap:9px }
+  .hud-controls { display:grid; grid-template-columns:repeat(4,1fr); gap:6px }
+  .hud-controls .icon-btn { width:42px; height:42px }
+  .hud-currency-card { padding:6px; min-width:0; max-width:100% }
+  .currency-main { font-size:19px }
+  .currency-coin-icon { width:24px; height:24px }
+  .hud-depth-card { grid-column:1/-1; order:3; padding:5px 8px }
+  .depth-header,.depth-footer { font-size:11px; gap:4px; flex-wrap:wrap }
+  .biome-tag-wrap { font-size:9px; padding:1px 4px }
+  .depth-bar-track { height:7px; margin:4px 0 }
+  .onboarding-banner,.mega-banner { top:178px; width:calc(100vw - 16px); padding:4px 6px; gap:5px; font-size:11px; line-height:1.35 }
+  #btn-dismiss-onboarding { min-width:36px; height:36px; flex:none }
+  #toast-stack { top:236px; width:min(92vw,360px); pointer-events:none }
+  #toast-stack .toast-item { padding:4px 9px; font-size:11px; line-height:1.2; text-align:center; border-width:2px; border-radius:12px }
+  #toast-stack .toast-item:not(:last-child) { display:none }
+  .hud-bottom { grid-template-columns:minmax(0,1fr) auto; gap:6px }
+  .btn-overdrive { width:178px; max-width:100%; min-height:46px; height:46px; padding:2px 6px }
+  .overdrive-title { font-size:12px }
+  .btn-upgrades { min-height:46px; padding:6px 9px; font-size:12px }
+  .dock-center { min-width:0; align-items:flex-start }
+  .btn-excavate { position:fixed; left:50%; transform:translateX(-50%); bottom:74px; width:34%; padding:5px; font-size:10px; animation:none }
+  #mobile-controls { bottom:72px; height:140px; padding:0 10px }
+  #touch-joystick-zone { width:min(34vw,132px); height:min(34vw,132px); flex:none }
+  #joystick-base { width:90%; height:90% }
+  .mobile-mini-btn { height:44px; width:clamp(50px,15vw,65px) }
+  #btn-mobile-harvest { width:clamp(78px,24vw,98px); height:clamp(78px,24vw,98px); font-size:12px }
+  .step-pill { display:none }
+}
+@media (pointer: coarse) and (max-height: 550px) {
+  .title-emblem { width:52px; height:52px }
+  .title-banner-strip { margin-bottom:10px; padding-block:6px }
+  .title-subtitle { font-size:13px; margin-bottom:12px }
+  .title-actions { margin:0 0 12px }
+  .title-heading { font-size:26px }
+  .hud-controls .icon-btn { width:38px; height:38px }
+  .onboarding-banner,.mega-banner { top:169px }
+  #toast-stack { top:222px }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 600px) {
+  .title-card { padding:12px 18px }
+  .title-emblem,.title-banner-strip,.title-footer-brand { display:none }
+  .title-heading { font-size:clamp(25px,9vh,35px); margin:0 auto 6px }
+  .title-actions { margin-bottom:6px }
+  #hud { padding:6px 8px 10px }
+  .hud-top { grid-template-columns:minmax(78px,1fr) minmax(160px,33%) auto; grid-template-rows:auto; gap:6px }
+  .hud-controls { display:flex; flex-wrap:nowrap; gap:4px }
+  .hud-controls .icon-btn { width:clamp(36px,5.5vw,44px); height:clamp(36px,5.5vw,44px); border-radius:12px }
+  .hud-depth-card { grid-column:auto; order:0; margin:0; padding:4px 6px; border-radius:12px }
+  .hud-currency-card { padding:4px 6px; border-radius:12px }
+  .currency-main { font-size:16px }
+  .currency-meta,.biome-tag-wrap,.depth-footer { display:none }
+  .depth-header { font-size:11px; justify-content:center }
+  .depth-bar-track { margin:3px 0 0 }
+  .onboarding-banner,.mega-banner { top:58px; max-width:calc(100% - 320px); width:max-content; padding:1px 4px 1px 8px; font-size:10.5px }
+  #toast-stack { top:60px; max-width:calc(100vw - 330px) }
+  body:has(.onboarding-banner:not(.hidden)) #toast-stack { top:110px }
+  .hud-bottom { display:flex; justify-content:center; gap:8px }
+  .btn-overdrive, .btn-upgrades { width:auto; min-width:120px; font-size:11px; padding:4px }
+  .btn-overdrive { width:130px }
+  .overdrive-title { font-size:11px }
+  #mobile-controls { bottom:12px; height:140px; padding-inline:14px }
+  #touch-joystick-zone { width:clamp(90px,19vw,128px); height:clamp(90px,19vw,128px) }
+  .mobile-secondary-arc { gap:5px }
+  .mobile-mini-btn { width:clamp(44px,7.2vw,58px); font-size:10px }
+  #btn-mobile-harvest { width:clamp(76px,12vw,96px); height:clamp(76px,12vw,96px) }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-width: 655px) {
+  .hud-top { grid-template-columns:1fr auto }
+  .hud-depth-card { grid-column:1; grid-row:2; width:128px; justify-self:start }
+  .onboarding-banner, .mega-banner { max-width:calc(100% - 304px) }
+  .hud-controls .icon-btn { width:40px; height:40px }
+  .hud-bottom { gap:4px }
+  .btn-overdrive,.btn-upgrades { min-width:0; width:106px; font-size:10px; gap:2px }
+  .overdrive-title { font-size:10px }
+  .overdrive-title-row svg { display:none }
+  #mobile-controls { padding-inline:8px }
+  #touch-joystick-zone { width:86px; height:86px }
+  #joystick-knob { width:37px; height:37px }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-width: 475px) {
+  .hud-controls .icon-btn { width:34px; height:36px }
+  .onboarding-banner { max-width:calc(100% - 174px); left:148px; transform:none }
+}
+@media (pointer: coarse) and (max-width: 359px) {
+  .hud-controls .icon-btn { width:38px; height:38px }
+  .onboarding-banner,.mega-banner { top:168px }
+  .depth-header { font-size:10px }
+  .btn-upgrades { font-size:11px }
+  .currency-main { font-size:16px }
+  .currency-coin-icon { display:none }
 }

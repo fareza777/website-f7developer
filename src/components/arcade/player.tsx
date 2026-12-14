@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
+  ArrowLeftIcon,
   ArrowsInSimpleIcon,
   ArrowsOutSimpleIcon,
   ArrowClockwiseIcon,
@@ -92,16 +93,20 @@ export function Player({ game }: { game: WebGame }) {
 
   async function fullscreen() {
     if (expanded) {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      setExpanded(false);
+      try {
+        if (document.fullscreenElement === player.current)
+          await document.exitFullscreen();
+      } finally {
+        setExpanded(false);
+      }
     } else {
       setExpanded(true);
       try {
-        await player.current?.requestFullscreen?.();
+        await player.current?.requestFullscreen?.({ navigationUI: "hide" });
       } catch {
         /* Use the viewport layout on iOS and restricted embeds. */
       }
-      frame.current?.focus();
+      frame.current?.focus({ preventScroll: true });
     }
   }
 
@@ -156,6 +161,13 @@ export function Player({ game }: { game: WebGame }) {
         )}
       </div>
       <div className="player-tools">
+        <a
+          className="player-back"
+          href="/#web-games"
+          aria-label="Back to web games"
+        >
+          <ArrowLeftIcon size={22} weight="bold" />
+        </a>
         <h1>{game.name}</h1>
         <Favorite game={game} />
         <button
@@ -178,7 +190,7 @@ export function Player({ game }: { game: WebGame }) {
           />
         )}
         <button
-          className="round-control"
+          className="round-control fullscreen-toggle"
           aria-label={expanded ? "Exit fullscreen" : "Fullscreen"}
           title={expanded ? "Exit fullscreen" : "Fullscreen"}
           onClick={fullscreen}

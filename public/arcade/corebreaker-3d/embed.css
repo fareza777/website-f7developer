@@ -1,0 +1,56 @@
+/* The game's rem scale follows camera size. Give touch controls a separate minimum. */
+@media (pointer: coarse) {
+  #overlay { backdrop-filter:none; background:#070e19b8 }
+  #hud #play { min-height:46px; min-width:124px; scale:1 }
+  #mute,#pause,#boosts,#ability,#pulse { min-width:42px; min-height:42px }
+  #upgrades { min-height:42px }
+  #helios { min-height:34px }
+  #hud.playing .gear-dock, #hud.playing .log-link, #hud.playing .rush-link { scale:1 }
+  #panel { max-height:calc(100dvh - 20px) }
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  #hud header h1 { max-width:40vw; font-size:clamp(12px,3.6vw,20px) }
+  #depth { top:max(51px,62rem); width:min(64vw,245rem) }
+  #log, #rush { top:calc(var(--top) + max(51px,62rem)); width:max(44px,52rem); height:max(44px,51rem) }
+  .gear-dock { top:calc(var(--top) + max(103px,124rem)) }
+  .gear-dock button { min-width:44px; min-height:44px }
+  #action { bottom:max(67px,84rem) }
+  #hud .tools { gap:6px }
+  #hud footer { min-height:46px }
+  #hud .temperature { max-width:31vw; padding-inline:6px }
+  #hud #pulse { left:min(33vw,155rem) }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+  #hud { --top:8px; --bottom:10px }
+  #hud header { min-height:42px }
+  #hud footer { min-height:44px }
+  #log, #rush, .gear-dock button { min-height:38px; width:80px; padding-inline:3px; font-size:11px; gap:3px }
+  #log,#rush { top:54px }
+  #rush { left:calc(var(--pad) + 85px) }
+  .gear-dock { top:97px; gap:5px }
+  #ability { bottom:65px }
+  #hud #play { font-size:max(16px,26rem) }
+  #hud #upgrades { padding-inline:10px }
+  #hint { font-size:10px; white-space:normal; max-width:31vw; text-align:center }
+  #action { gap:9px }
+  #depth { width:28vw; min-width:130px; max-width:230px }
+  #panel { width:min(96%,450px); font-size:14px; padding:14px }
+  #panel .actions button { min-height:42px }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-width: 565px) {
+  #log,#rush,.gear-dock button { width:66px; font-size:10px }
+  #rush { left:calc(var(--pad) + 71px) }
+  #hud .temperature { width:18vw; padding-inline:5px }
+  #hud #pulse { left:19vw }
+  #hud #upgrades { padding-inline:5px }
+  #hud #play { min-width:104px }
+  #hint { font-size:9px }
+  .wallet { min-width:0; padding-inline:4px }
+  #cash { font-size:12px }
+  #hud h1 { font-size:13px }
+}
+@media (pointer: coarse) and (max-height: 250px) {
+  #log,#rush,.gear-dock button { min-height:32px }
+  .gear-dock { top:91px }
+  #ability { bottom:61px }
+}

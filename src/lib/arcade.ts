@@ -58,6 +58,7 @@ export const webGames: WebGame[] = [
       ["WASD", "Walk"],
       ["Mouse", "Aim"],
       ["Click", "Harvest"],
+      ["L", "Lock or release cursor"],
       ["R or right click", "Ground slam"],
       ["Space", "Jump"],
     ],
