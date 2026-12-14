@@ -1,6 +1,6 @@
 # Operating F7 Discover
 
-F7 Discover is static: JSON editions and licensed official images live in Git, Next.js exports pages, and the existing Git-connected Vercel project deploys them. No runtime scraper, database, Google Play API or paid backend is required. Cursor research uses the owner's existing plan/allowance; unlimited free agent usage is not promised.
+F7 Discover is static: JSON editions and licensed official images live in Git, Next.js exports pages, and the Git-connected Cloudflare Workers project deploys them. No runtime scraper, database, Google Play API or paid backend is required. Cursor research uses the owner's existing plan/allowance; unlimited free agent usage is not promised.
 
 ## Files
 
@@ -34,7 +34,7 @@ Use your shell's environment syntax on Windows. Images are checked before applyi
 6. Inspect the diff. Daily publication may only add today's edition, its official images/license notices, and preserve/append review records. Exclude unused downloads. Do not edit code, prior editions/images, studio products, workflows, domains or secrets during curation.
 7. Open a same-repository PR to `main` titled `F7 Discover: YYYY-MM-DD — N games + N apps`, with actual counts, review count and validation. Use the existing owner/Cursor GitHub connection; no additional secret is required.
 8. `discover-quality.yml` fetches the exact PR head as data and runs trusted code from `main`. It rejects broader changes and merges only the verified head. Fork PRs, other authors, old-edition changes, queue deletions, oversized updates or code changes cannot auto-publish.
-9. Vercel deploys `main`. Check public `/discover/` and its dated edition before claiming live publication. A merge alone is not proof that deployment finished. Failures keep the previous live edition; report the concrete reason without bypassing checks or protection.
+9. Cloudflare Workers Builds deploys `main`. Check public `/discover/` and its dated edition before claiming live publication. A merge alone is not proof that deployment finished. Failures keep the previous live edition; report the concrete reason without bypassing checks or protection.
 
 ## Review and corrections
 

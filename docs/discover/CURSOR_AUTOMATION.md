@@ -25,7 +25,7 @@ Run npm run discover:validate, npm test, npm run lint, NEXT_PUBLIC_SITE_URL=http
 
 For eligible changes, use Open Pull Request to main with title F7 Discover: YYYY-MM-DD — N games + N apps, using actual counts. The quality workflow fetches the exact head as data and runs trusted main code, then automatically merges eligible owner/Cursor content PRs. Do not merge through another route, force-push, change permissions or weaken protection. Wait for checks when possible. If publication is blocked, leave the research/PR available and report the exact reason.
 
-After merge, verify https://f7developer.com/discover/ and the dated page show today's date and actual counts before reporting live publication. Allow time for Vercel. Final run report: date, verified game/app counts, review count/reasons, sources used/skipped, checks, PR/deployment status and any required action. Partial editions are valid. Never claim queued products, unmerged PRs or unfinished deployments are live.
+After merge, verify https://f7developer.com/discover/ and the dated page show today's date and actual counts before reporting live publication. Allow time for the Cloudflare Workers build and deployment. Final run report: date, verified game/app counts, review count/reasons, sources used/skipped, checks, PR/deployment status and any required action. Partial editions are valid. Never claim queued products, unmerged PRs or unfinished deployments are live.
 ```
 
 Verified saved state is recorded in `SETUP.md`. Editing this document does not update the live prompt; edit the existing automation rather than creating a duplicate.

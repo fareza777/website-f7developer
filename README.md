@@ -50,9 +50,9 @@ The form prepares a `mailto:` draft. It does not submit, store, or send visitor 
 
 ## Deployment
 
-The build exports static HTML into `out/`. Deploy that folder to any static host, or import the repository into Vercel with the Next.js preset. No database or API secrets are required.
+The build exports static HTML into `out/`. Production is deployed as Cloudflare Workers static assets with `npx wrangler deploy`; Cloudflare Workers Builds runs the build and deploy commands for `main`. No database or API secrets are required.
 
-Set `NEXT_PUBLIC_SITE_URL=https://f7developer.com` before building. This is configured in Vercel's production and preview environments and documented in `.env.example`. It keeps canonical URLs, social previews, robots, and the sitemap on the official domain. If deploying to another host, set the same variable there. Redeploy after changing it because the metadata is generated at build time.
+Set `NEXT_PUBLIC_SITE_URL=https://f7developer.com` before building. This is configured in Cloudflare Workers Builds and documented in `.env.example`. It keeps canonical URLs, social previews, robots, and the sitemap on the official domain. Redeploy after changing it because the metadata is generated at build time.
 
 ## Checks
 
