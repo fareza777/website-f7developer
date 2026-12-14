@@ -41,10 +41,10 @@ export default async function PlayPage(props: Props) {
   return (
     <>
       <div className="container player-page">
-        <Link href="/#web-games" className="back-games">
+        <a href="/#web-games" className="back-games">
           <ArrowLeftIcon size={18} />
           Web Games
-        </Link>
+        </a>
         <Player key={game.slug} game={game} />
         <a className="touch-guide" href="#how-to-play">
           <GameControllerIcon size={20} weight="bold" />

@@ -8,6 +8,16 @@ type Shelf = "favorites" | "recent";
 const volatile = new Map<string, string>();
 const changed = "f7:library";
 
+// Static HTML cannot read this browser's library or respond to a filter tap.
+const subscribeToHydration = () => () => {};
+export function useLibraryReady() {
+  return useSyncExternalStore(
+    subscribeToHydration,
+    () => true,
+    () => false,
+  );
+}
+
 function subscribe(listener: () => void) {
   window.addEventListener("storage", listener);
   window.addEventListener(changed, listener);
@@ -55,6 +65,7 @@ export function useShelf(key: Shelf) {
 }
 
 export function Favorite({ game }: { game: WebGame }) {
+  const ready = useLibraryReady();
   const favorites = useShelf("favorites");
   const active = favorites.some((item) => item.slug === game.slug);
   const label = active
@@ -70,6 +81,7 @@ export function Favorite({ game }: { game: WebGame }) {
   return (
     <button
       type="button"
+      disabled={!ready}
       className="round-control favorite"
       title={label}
       aria-label={label}

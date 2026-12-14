@@ -98,8 +98,16 @@ test.describe("WebGL player", () => {
         await expect(page.locator(".player")).not.toHaveClass(/expanded/);
       }
       expect(errors).toEqual([]);
-      await page.goto("/#web-games", { waitUntil: "domcontentloaded" });
-      await page.getByRole("button", { name: "Recently played" }).click();
+      const mobile = testInfo.project.name === "mobile";
+      if (mobile)
+        await page.getByRole("link", { name: "Back to web games" }).tap();
+      else await page.locator(".back-games").click();
+      await expect(page).toHaveURL("/#web-games");
+      const recent = page.getByRole("button", { name: "Recently played" });
+      await expect(recent).toBeInViewport();
+      if (mobile) await recent.tap();
+      else await recent.click();
+      await expect(recent).toHaveAttribute("aria-pressed", "true");
       await expect(page.locator(".web-game").first()).toContainText(game.name);
     });
   }

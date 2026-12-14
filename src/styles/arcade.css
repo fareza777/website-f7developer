@@ -19,6 +19,11 @@
 body:has(.game-dialog[open], .player.expanded) {
   overflow: hidden;
 }
+/* Returning from a game should land directly on the library. A smooth
+   fragment scroll otherwise moves the filters under an incoming tap. */
+html:has(#web-games:target) {
+  scroll-behavior: auto;
+}
 .site-header {
   background: #0b0c10;
   border-bottom: 1px solid #ffffff10;

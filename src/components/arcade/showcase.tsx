@@ -19,7 +19,7 @@ import {
   webGames,
   type WebGame,
 } from "@/lib/arcade";
-import { Favorite, useShelf } from "./library";
+import { Favorite, useLibraryReady, useShelf } from "./library";
 
 const number = (value: number) => String(value).padStart(2, "0");
 
@@ -194,6 +194,7 @@ const filters = [
 
 export function GameShelf({ exclude }: { exclude?: string }) {
   const [tab, setTab] = useState(0);
+  const ready = useLibraryReady();
   const recent = useShelf("recent");
   const favorites = useShelf("favorites");
   const list = [webGames, recent, favorites][tab].filter(
@@ -219,6 +220,7 @@ export function GameShelf({ exclude }: { exclude?: string }) {
             {filters.map(([label, Icon], i) => (
               <button
                 key={label}
+                disabled={!ready}
                 aria-pressed={i === tab}
                 onClick={() => setTab(i)}
               >
