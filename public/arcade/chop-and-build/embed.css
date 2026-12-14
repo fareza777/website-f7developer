@@ -1,5 +1,5 @@
 @media (pointer: coarse) {
-  #modal { backdrop-filter:none; background:#0f1e3790 }
+  #modal { z-index:3; backdrop-filter:none; background:#0f1e3790 }
   #modal-body { touch-action:pan-y; overscroll-behavior:contain }
   #modal-close { width:44px; height:44px }
   #title .title-stats:empty { display:none }

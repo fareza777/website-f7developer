@@ -59,6 +59,13 @@ const controls: Record<string, string[]> = {
   ],
 };
 
+const menus: Record<string, [string, string]> = {
+  "tornado-scale-3d": ["#btn-shop", "#shop-close"],
+  "corebreaker-3d": ["#pause", "#panel.pause [data-action=resume]"],
+  "harvest-pit-3d": ["#btn-upgrades", "#btn-close-upgrades"],
+  "chop-and-build": ["#btn-upgrades", "#modal-close"],
+};
+
 async function checkControls(page: Page, ids: string[]) {
   await expect(page.locator(".fullscreen-toggle")).toBeInViewport({
     ratio: 0.99,
@@ -145,6 +152,12 @@ test.describe("touch player", () => {
           });
         };
         await shot("redmi");
+        const [open, close] = menus[game.slug];
+        await frame.locator(open).tap();
+        const dismiss = frame.locator(close);
+        await expect(dismiss).toBeInViewport({ ratio: 0.99 });
+        await dismiss.tap();
+        await expect(dismiss).not.toBeInViewport();
         // Chromium cannot resize a native fullscreen window on the host.
         await page.setViewportSize({ width: 800, height: 360 });
         await page

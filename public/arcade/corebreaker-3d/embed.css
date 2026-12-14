@@ -7,6 +7,14 @@
   #helios { min-height:34px }
   #hud.playing .gear-dock, #hud.playing .log-link, #hud.playing .rush-link { scale:1 }
   #panel { max-height:calc(100dvh - 20px) }
+  #panel.pause .actions {
+    position:sticky;
+    bottom:-10px;
+    z-index:2;
+    padding:7px 0;
+    background:#0c1929;
+  }
+  #panel.pause .actions button { height:44px; padding-inline:6px; font-size:clamp(14px,4vw,19px) }
 }
 @media (pointer: coarse) and (orientation: portrait) {
   #hud header h1 { max-width:40vw; font-size:clamp(12px,3.6vw,20px) }
