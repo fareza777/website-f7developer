@@ -14,7 +14,7 @@ The home spotlight, web shelf, search, related titles, sitemap and player pages 
 | --- | --- |
 | /play/tornado-scale-3d/ | Tornado Scale 3D, revision eb16e01. Local save mode, stationary start button and ad-free boosts. |
 | /play/corebreaker-3d/ | Corebreaker 3D, The Last Signal. HTML5 distribution with host-based platform detection. |
-| /play/harvest-pit-3d/ | Harvest Pit 3D, universal distribution. Keep the portrait player adjustments in embed.css. |
+| /play/harvest-pit-3d/ | Harvest Pit 3D, universal distribution. Keep the portrait player adjustments in embed.css and the + badges in index.html for free standalone boosts. |
 | /play/chop-and-build/ | Chop & Build the Sky Tower 3D. Local save mode and ad-free boosts. |
 
 The panoramas are promotional illustrations. Game covers are the studio's original marketing assets. The Barlow typeface license is in `public/fonts/barlow-license.txt`.
