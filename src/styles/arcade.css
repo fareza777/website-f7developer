@@ -128,7 +128,15 @@ html:has(#web-games:target) {
 .spot-art img {
   object-fit: cover;
   object-position: 66% 48%;
+}
+.spot-art .spot-current {
   animation: art-in 420ms ease-out;
+}
+.spot-art img[data-game="mutant-meltdown"] {
+  object-position: 91% 50%;
+}
+.spot-art img[data-game="volt-core"] {
+  object-position: 84% 50%;
 }
 .spot-art:after {
   content: "";
@@ -312,7 +320,7 @@ html:has(#web-games:target) {
   margin-right: 12px;
 }
 .slide-markers button {
-  width: 31px;
+  width: clamp(21px, 2vw, 31px);
   padding: 15px 1px;
 }
 .slide-markers button:before {
@@ -398,6 +406,14 @@ html:has(#web-games:target) {
 }
 .web-cards {
   grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+@media (min-width: 1250px) {
+  .web-cards:not(.more):has(> :nth-child(5)) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .web-cards:not(.more) .web-game h3 {
+    font-size: clamp(17px, 1.25vw, 21px);
+  }
 }
 .desktop-badge {
   position: absolute;
@@ -762,6 +778,13 @@ html:has(#web-games:target) {
 .loading-game strong {
   font: 700 24px var(--font-display);
 }
+.loading-game progress {
+  display: block;
+  width: min(68vw, 280px);
+  height: 8px;
+  margin: 16px auto 0;
+  accent-color: var(--accent);
+}
 .loading-game p {
   color: white;
   margin: 14px auto;
@@ -774,6 +797,16 @@ html:has(#web-games:target) {
 .player-tools h1 {
   font-size: clamp(18px, 2.1vw, 27px);
   margin-right: auto;
+}
+.pointer-hint {
+  color: #d7d9de;
+  font-size: 14px;
+  margin-right: 12px;
+}
+@media (pointer: coarse), (max-width: 767px) {
+  .pointer-hint {
+    display: none;
+  }
 }
 .copy-state:not(:empty),
 .player-tools input {
@@ -891,6 +924,7 @@ html:has(#web-games:target) {
   }
   .spot-content h1.long-title {
     font-size: 54px;
+    min-height: 126px;
   }
   .spot-art img {
     object-position: 59% center;

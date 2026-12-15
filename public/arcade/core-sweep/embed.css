@@ -1,0 +1,4 @@
+/* Give the three action buttons separate touch areas inside the player. */
+.touch .buttons [data-do="scan"] {
+  left: 3.25rem;
+}

@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
+import { webGames } from "../../src/lib/arcade";
 
 test("homepage presents real products and loads all artwork without overflow", async ({
   page,
@@ -8,7 +9,7 @@ test("homepage presents real products and loads all artwork without overflow", a
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveAccessibleName(
-    "Tornado Scale 3D",
+    webGames[0].name,
   );
   for (const section of [
     "Web Games",

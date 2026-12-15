@@ -47,6 +47,7 @@ export function GameGuide({ game }: { game: WebGame }) {
 
 export function Spotlight() {
   const [index, setIndex] = useState(0);
+  const [backdrop, setBackdrop] = useState(webGames[0]);
   const guide = useRef<HTMLDialogElement>(null);
   const swipe = useRef<[number, number] | null>(null);
   const game = webGames[index];
@@ -80,8 +81,20 @@ export function Spotlight() {
       }}
     >
       <div className="spot-art">
+        {backdrop !== game && (
+          <Image
+            src={panorama(backdrop)}
+            data-game={backdrop.slug}
+            alt=""
+            fill
+            sizes="100vw"
+          />
+        )}
         <Image
           key={game.slug}
+          className="spot-current"
+          data-game={game.slug}
+          onLoad={() => setBackdrop(game)}
           src={panorama(game)}
           alt=""
           fill
@@ -244,7 +257,11 @@ export function GameShelf({ exclude }: { exclude?: string }) {
                     width={864}
                     height={486}
                     alt=""
-                    sizes="(max-width: 850px) 48vw, 33vw"
+                    sizes={
+                      exclude
+                        ? "(max-width: 920px) 48vw, 33vw"
+                        : "(max-width: 920px) 48vw, (min-width: 1250px) 20vw, 33vw"
+                    }
                   />
                   {game.desktop && (
                     <span className="desktop-badge">Desktop</span>

@@ -24,6 +24,7 @@ export function Player({ game }: { game: WebGame }) {
   const [feedback, setFeedback] = useState("");
   const [shareUrl, setShareUrl] = useState("");
   const [progress, setProgress] = useState("");
+  const [fraction, setFraction] = useState<number>();
   const [confirmed, setConfirmed] = useState(false);
   const hydrated = useLibraryReady();
   // Avoid downloading large desktop games on a phone without explicit intent.
@@ -74,20 +75,50 @@ export function Player({ game }: { game: WebGame }) {
         : button?.getClientRects().length && canvas?.width && canvas.height;
       const message = current?.getElementById("bootStatus")?.textContent;
       if (message) setProgress(message);
-      if (current && button && ready) {
-        const target = game.directInput ? current : button;
-        const options = { capture: true, signal: events.signal };
-        target.addEventListener("pointerdown", played, options);
-        target.addEventListener("click", played, options);
-        if (game.directInput) {
-          current.addEventListener("keydown", played, options);
+      if (game.loadingBar) {
+        const bar = current?.querySelector<HTMLElement>(game.loadingBar);
+        if (bar) {
+          const value = bar.style.width.endsWith("%")
+            ? parseFloat(bar.style.width) / 100
+            : parseFloat(bar.style.getPropertyValue("--p"));
+          if (Number.isFinite(value))
+            setFraction(Math.min(1, Math.max(0, value)));
+        }
+      }
+      // Three.js can tag its canvas before the WebGL context has been created.
+      if (
+        current?.body?.classList.contains("error") ||
+        current?.documentElement.hasAttribute("data-boot-error") ||
+        current?.title.includes("404")
+      ) {
+        setStatus("failed");
+        window.clearInterval(interval);
+      } else if (current && button && ready) {
+        const hud = game.playing;
+        if (hud) {
+          // Menus can replace their buttons or launch directly from a level picker.
+          const observer = new MutationObserver(() => {
+            if (current.querySelector(hud)) played();
+          });
+          observer.observe(current.body, {
+            childList: true,
+            subtree: true,
+            attributeFilter: ["class", "hidden"],
+          });
+          events.signal.addEventListener("abort", () => observer.disconnect());
+        } else {
+          const target = game.directInput ? current : button;
+          const options = { capture: true, signal: events.signal };
+          target.addEventListener("pointerdown", played, options);
+          target.addEventListener("click", played, options);
+          if (game.directInput)
+            current.addEventListener("keydown", played, options);
         }
         setStatus("ready");
         window.clearInterval(interval);
       } else if (
-        Date.now() - startedAt > (game.ready ? 120000 : 30000) ||
-        current?.body?.classList.contains("error") ||
-        current?.title.includes("404")
+        Date.now() - startedAt >
+        (game.ready || game.loadingBar ? 120000 : 30000)
       ) {
         setStatus("failed");
         window.clearInterval(interval);
@@ -97,7 +128,16 @@ export function Player({ game }: { game: WebGame }) {
       window.clearInterval(interval);
       events.abort();
     };
-  }, [game.slug, game.start, game.ready, game.directInput, launch, retry]);
+  }, [
+    game.slug,
+    game.start,
+    game.playing,
+    game.ready,
+    game.directInput,
+    game.loadingBar,
+    launch,
+    retry,
+  ]);
 
   useEffect(() => {
     function changed() {
@@ -133,8 +173,8 @@ export function Player({ game }: { game: WebGame }) {
       } catch {
         /* Use the viewport layout on iOS and restricted embeds. */
       }
-      frame.current?.focus({ preventScroll: true });
     }
+    frame.current?.focus({ preventScroll: true });
   }
 
   async function share() {
@@ -176,7 +216,10 @@ export function Player({ game }: { game: WebGame }) {
                 </button>
               </div>
             ) : status === "loading" ? (
-              <strong>{progress || `Loading ${game.name}…`}</strong>
+              <div>
+                <strong>{progress || `Loading ${game.name}…`}</strong>
+                <progress aria-label="Loading game" max={1} value={fraction} />
+              </div>
             ) : (
               <div>
                 <strong>Game couldn’t start</strong>
@@ -187,6 +230,7 @@ export function Player({ game }: { game: WebGame }) {
                   className="play-now"
                   onClick={() => {
                     setProgress("");
+                    setFraction(undefined);
                     setStatus("loading");
                     setRetry((r) => r + 1);
                   }}
@@ -208,6 +252,9 @@ export function Player({ game }: { game: WebGame }) {
           <ArrowLeftIcon size={22} weight="bold" />
         </a>
         <h1>{game.name}</h1>
+        {game.pointerHint && (
+          <span className="pointer-hint">{game.pointerHint}</span>
+        )}
         <Favorite game={game} />
         <button
           className="round-control"

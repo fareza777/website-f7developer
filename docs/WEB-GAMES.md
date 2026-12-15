@@ -10,8 +10,14 @@ The home spotlight, web shelf, search, related titles, sitemap and player pages 
 
 ## Launch collection
 
+For games with alternative start buttons, set `playing` to a selector that only matches the active HUD. This keeps the recent list accurate after changing settings or choosing a level. To report a boot failure immediately, set `data-boot-error` on the game's root HTML element.
+
 | Player path | Standalone distribution |
 | --- | --- |
+| /play/core-sweep/ | Core Sweep, 1a88fbe. Local storage only. Omit the dynamic CrazyGames script and ads from the platform adapter. |
+| /play/volt-core/ | Volt Core, cde69ac plus local web changes. Use the generic build with browser storage and free rewards. Exclude native billing, ad integrations, platform configs and environment files. |
+| /play/mutant-meltdown/ | Mutant Meltdown, b92887a. Project Zero build with embedded font and library notices. Clear input immediately on touch blur and allow 250 ms for the fullscreen transition to return focus before pausing. Keep visibility-based pause immediate. |
+| /play/flareguard/ | Flareguard, f8c65e4. Omit the portal script. Keep both texture tiers, optimize WebP sheets without changing their dimensions and cap the longest side of full maps at 2770 px. Include the original MIT and font notices. |
 | /play/tornado-scale-3d/ | Tornado Scale 3D, revision eb16e01. Local save mode, stationary start button and ad-free boosts. |
 | /play/corebreaker-3d/ | Corebreaker 3D, The Last Signal. HTML5 distribution with host-based platform detection. |
 | /play/harvest-pit-3d/ | Harvest Pit 3D, universal distribution. Keep the portrait player adjustments in embed.css and the + badges in index.html for free standalone boosts. |
@@ -20,6 +26,8 @@ The home spotlight, web shelf, search, related titles, sitemap and player pages 
 | /play/astra/ | ASTRA: Tactical Tower Defense. Serve the Vite bundle, fonts, textures and soundtrack under `/arcade/astra/`. |
 
 The artwork uses the studio's promotional illustrations, game assets and in-game captures. The Barlow typeface license is in `public/fonts/barlow-license.txt`.
+
+Cloudflare caches the artwork and the Volt Core and Flareguard assets for a day. Change the asset URLs for incompatible updates. The files in Core Sweep’s `assets/` folder use Vite content hashes and must keep versioned filenames.
 
 ## Checking a mobile release
 

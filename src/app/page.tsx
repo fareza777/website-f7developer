@@ -27,7 +27,7 @@ import { siteOrigin } from "@/lib/seo";
 
 const title = "F7 Developer | Free Web Games & Android Apps";
 const description =
-  "Play Tornado Scale 3D, Sky Paws, ASTRA and more in your browser. Explore games and apps from F7 Developer in Indonesia.";
+  "Play Core Sweep, Volt Core, Mutant Meltdown, Flareguard and more in your browser. Explore games and apps from F7 Developer in Indonesia.";
 export const metadata = {
   ...(siteOrigin
     ? { alternates: { canonical: new URL("/", siteOrigin).href } }

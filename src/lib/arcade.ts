@@ -7,12 +7,106 @@ export type WebGame = {
   tip: string;
   controls: [string, string][];
   start: string;
+  /** Active HUD for games with multiple ways to leave the menu and play. */
+  playing?: string;
   /** Override the default Three.js start screen for other boot flows. */
   ready?: string;
+  /** In-game progress element with a percentage width or a --p fraction. */
+  loadingBar?: string;
+  pointerHint?: string;
   directInput?: boolean;
 } & ({ touch: string; desktop?: never } | { desktop: string; touch?: never });
 
 export const webGames: WebGame[] = [
+  {
+    slug: "core-sweep",
+    name: "Core Sweep: Hazmat Containment",
+    title: ["Core", "Sweep"],
+    genre: "Cleanup • Simulation",
+    pitch:
+      "Suit up with BOLT and wash away glowing spills. Restore ten sectors to bring Project HELIOS back online.",
+    tip: "Start with the green spill in front of you. When the floor looks clean, scan for the last few drops.",
+    controls: [
+      ["WASD or arrows", "Move"],
+      ["Hold left click", "Wash"],
+      ["E or right click", "Interact"],
+      ["Space", "Scan"],
+      ["Q", "Switch tool"],
+      ["P", "Pause"],
+    ],
+    touch:
+      "Move with the left stick and hold Wash to aim automatically. Tap Use near a marked object or Scan to find residue.",
+    start: "[data-do=play]",
+    playing: ".hud #location",
+  },
+  {
+    slug: "volt-core",
+    name: "Volt Core",
+    title: ["Volt", "Core"],
+    genre: "Action • Roguelite",
+    pitch:
+      "Dodge through neon crossfire and build a suit that gets stronger with each floor. Cash out at the lift or risk one more descent.",
+    tip: "Roll through a plasma round to trigger a Volt Counter. Collect the glowing orbs to unlock your next upgrade.",
+    controls: [
+      ["WASD or arrows", "Move"],
+      ["Mouse", "Aim"],
+      ["Left click", "Fire"],
+      ["Space or Shift", "Roll"],
+      ["Q / E / F", "Arc / Flare / Overdrive"],
+      ["X", "Extract at the lift"],
+      ["P", "Pause"],
+    ],
+    touch:
+      "Steer with your left thumb and drag on the right to aim and fire. Tap Roll to dodge and OD to activate Overdrive.",
+    start: "#title.on [data-act=start]",
+    playing: ".hud.on",
+    loadingBar: "#loading.on .bar i",
+  },
+  {
+    slug: "mutant-meltdown",
+    name: "Mutant Meltdown",
+    title: ["Mutant", "Meltdown"],
+    genre: "Survival • Action",
+    pitch:
+      "Slime comes back to life if you leave it behind. Absorb it, mutate and take on the Titans across eight biomes.",
+    tip: "Collect green slime before it turns into another mutant. When the DNA meter fills up, transform to recover health.",
+    controls: [
+      ["WASD or arrows", "Move"],
+      ["Mouse", "Look around"],
+      ["Hold left click", "Fire"],
+      ["Hold E", "Absorb slime"],
+      ["F", "Mutate"],
+      ["Space / Shift", "Jump / Dash"],
+      ["P", "Pause and release cursor"],
+    ],
+    touch:
+      "Drag on the left to move and on the right to aim. Hold VAC to absorb slime and tap DNA to transform.",
+    start: "#play",
+    playing: "#hud:not([hidden])",
+    pointerHint: "Press P to pause and release the cursor",
+  },
+  {
+    slug: "flareguard",
+    name: "Flareguard: Tower Defense",
+    title: ["Flareguard", "Tower Defense"],
+    genre: "Strategy • Tower defense",
+    pitch:
+      "Keep the beacon burning across eight painted battlefields. Place towers along the road and pick a relic every three waves.",
+    tip: "Build near a bend to cover more of the road. Sound the horn when you’re ready for the first wave.",
+    controls: [
+      ["Click", "Select a build site"],
+      ["1–4", "Choose tower"],
+      ["U", "Upgrade"],
+      ["Space", "Call next wave"],
+      ["F", "Toggle double speed"],
+      ["P", "Pause"],
+    ],
+    touch:
+      "Tap a build site to choose a tower, then tap the horn to start a wave. Drag to pan and pinch to zoom.",
+    start: ".title.on .pbtn.wide.primary",
+    playing: ".hud.on",
+    loadingBar: ".loading.on .barrel",
+  },
   {
     slug: "tornado-scale-3d",
     name: "Tornado Scale 3D",

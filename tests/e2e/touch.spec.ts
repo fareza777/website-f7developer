@@ -2,6 +2,16 @@ import { test, expect, type Page } from "@playwright/test";
 import { webGames, playPath } from "../../src/lib/arcade";
 
 const controls: Record<string, string[]> = {
+  "core-sweep": [
+    "#stick",
+    "[data-do=use]",
+    "[data-do=scan]",
+    "[data-do=foam]",
+    "[data-do=pause]",
+  ],
+  "volt-core": [".pausebtn", ".tdash", ".tarc", ".tfire"],
+  "mutant-meltdown": ["#vac", "#dash", "#jump", "#pause", "#dna"],
+  flareguard: [".wavebtn", ".hud-top [aria-label=Pause]", ".spell.power"],
   "tornado-scale-3d": [
     "radar-wrap",
     "btn-shop",
@@ -60,6 +70,10 @@ const controls: Record<string, string[]> = {
 };
 
 const menus: Record<string, [string, string]> = {
+  "core-sweep": ["[data-do=pause]", "[data-do=resume]"],
+  "volt-core": [".pausebtn", "#pause.on [data-act=resume]"],
+  "mutant-meltdown": ["#pause", "#panel.pause #go"],
+  flareguard: [".hud-top [aria-label=Pause]", ".screen.veil.on .pbtn.primary"],
   "tornado-scale-3d": ["#btn-shop", "#shop-close"],
   "corebreaker-3d": ["#pause", "#panel.pause [data-action=resume]"],
   "harvest-pit-3d": ["#btn-upgrades", "#btn-close-upgrades"],
@@ -82,7 +96,9 @@ async function checkControls(page: Page, ids: string[]) {
             const problems: string[] = [];
             const rects: DOMRect[] = [];
             for (const id of names) {
-              const el = doc.getElementById(id);
+              const el = /^[\w-]+$/.test(id)
+                ? doc.getElementById(id)
+                : doc.querySelector(id);
               if (!el) {
                 problems.push(id + " missing");
                 continue;
@@ -138,7 +154,7 @@ test.describe("touch player", () => {
         });
         const frame = page.frameLocator("iframe");
         const start = frame.locator(game.start);
-        await checkControls(page, [game.start.slice(1)]);
+        await checkControls(page, [game.start]);
         await start.tap();
         if (game.slug === "corebreaker-3d")
           await expect(start).toHaveClass(/active/);

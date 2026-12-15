@@ -10,7 +10,7 @@ test("spotlight, search and favorites work across pages", async ({ page }) => {
     webGames[1].name,
   );
   await feature.getByRole("button", { name: "How to Play" }).click();
-  await expect(page.getByRole("dialog")).toContainText("Helios");
+  await expect(page.getByRole("dialog")).toContainText(webGames[1].tip);
   await page.keyboard.press("Escape");
   await feature.locator(".favorite").click();
   await page.reload();
@@ -40,9 +40,28 @@ test("spotlight, search and favorites work across pages", async ({ page }) => {
 
 test.describe("WebGL player", () => {
   test.use({ deviceScaleFactor: 1 });
+  test("a failed game script offers an immediate retry", async ({ page }) => {
+    await page.route(
+      "**/arcade/volt-core/assets/index-*.js",
+      (route) => route.abort(),
+      { times: 1 },
+    );
+    await page.goto("/play/volt-core/");
+    const retry = page.getByRole("button", { name: "Try again" });
+    await expect(retry).toBeVisible();
+    await retry.click();
+    await expect(page.locator("iframe")).toHaveAttribute("tabindex", "0", {
+      timeout: 30000,
+    });
+    await expect(
+      page.frameLocator("iframe").locator("#title.on [data-act=start]"),
+    ).toBeVisible();
+  });
+
   for (const game of webGames) {
     test(`${game.name} accepts input and enters gameplay`, async ({
       page,
+      baseURL,
     }, testInfo) => {
       test.setTimeout(120000);
       await page.setViewportSize(
@@ -51,6 +70,15 @@ test.describe("WebGL player", () => {
           : { width: 1024, height: 760 },
       );
       const errors: string[] = [];
+      page.on("request", (request) => {
+        if (
+          baseURL &&
+          /^https?:/.test(request.url()) &&
+          new URL(request.url()).origin !== new URL(baseURL).origin &&
+          request.frame().parentFrame()
+        )
+          errors.push("External game request " + request.url());
+      });
       page.on("pageerror", (error) => errors.push(error.message));
       page.on("response", (response) => {
         if (response.status() >= 400 && response.url().includes("/arcade/"))
@@ -88,6 +116,12 @@ test.describe("WebGL player", () => {
         await frame.locator("[data-action=pause]").click();
         await expect(frame.locator("#veil")).toBeVisible();
       } else {
+        if (game.slug === "core-sweep") {
+          await frame.locator("[data-do=mute]").click();
+          expect(
+            await page.evaluate(() => localStorage.getItem("f7:recent")),
+          ).toBeNull();
+        }
         await expect(start).toBeVisible();
         if (mobile) await start.tap();
         else await start.click();
@@ -96,6 +130,20 @@ test.describe("WebGL player", () => {
         else await expect(start).toBeHidden({ timeout: 15000 });
         if (game.slug === "astra")
           await expect(frame.locator("#hud")).toContainText(/start wave/i);
+        if (game.slug === "core-sweep")
+          await expect(frame.locator("#location")).toContainText(
+            /Cooling Hall/i,
+          );
+        if (game.slug === "volt-core")
+          await expect(frame.locator(".hud .floor")).toHaveText("B1");
+        if (game.slug === "mutant-meltdown")
+          await expect(frame.locator("#hud")).toBeVisible();
+        if (game.slug === "flareguard") {
+          const horn = frame.locator(".hud.on .wavebtn.call");
+          if (mobile) await horn.tap({ timeout: 15000 });
+          else await horn.click({ timeout: 15000 });
+          await expect(frame.locator(".stat.wave b")).toHaveText("1");
+        }
       }
       await expect
         .poll(() => page.evaluate(() => localStorage.getItem("f7:recent")))
@@ -111,6 +159,19 @@ test.describe("WebGL player", () => {
         path: `artifacts/played-${game.slug}-${testInfo.project.name}.jpg`,
         scale: "css",
       });
+      if (!mobile && game.slug === "mutant-meltdown") {
+        await page.keyboard.press("p");
+        await expect(frame.locator("#panel.pause")).toBeVisible();
+        await expect(frame.locator("body")).not.toHaveClass(/locked/);
+      }
+      if (!mobile && game.slug === "harvest-pit-3d") {
+        const locked = () =>
+          frame
+            .locator("body")
+            .evaluate((el) => !!el.ownerDocument.pointerLockElement);
+        if (await locked()) await page.keyboard.press("l");
+        await expect.poll(locked).toBe(false);
+      }
       if (game === webGames[0]) {
         await page
           .getByRole("button", { name: "Fullscreen", exact: true })

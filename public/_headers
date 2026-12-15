@@ -1,0 +1,15 @@
+# Reuse artwork and in-game assets on repeat visits. Keep HTML revalidated.
+/images/arcade/*
+  Cache-Control: public, max-age=86400
+
+/arcade/core-sweep/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/arcade/core-sweep/*.webp
+  Cache-Control: public, max-age=86400
+
+/arcade/volt-core/assets/*
+  Cache-Control: public, max-age=86400
+
+/arcade/flareguard/assets/*
+  Cache-Control: public, max-age=86400
