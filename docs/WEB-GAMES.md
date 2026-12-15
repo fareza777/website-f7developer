@@ -18,9 +18,6 @@ The home spotlight, web shelf, search, related titles, sitemap and player pages 
 | /play/chop-and-build/ | Chop & Build the Sky Tower 3D. Local save mode and ad-free boosts. |
 | /play/sky-paws/ | Sky Paws: Glider Obby. Standalone `game/` export with local fonts and no portal SDK. |
 | /play/astra/ | ASTRA: Tactical Tower Defense. Serve the Vite bundle, fonts, textures and soundtrack under `/arcade/astra/`. |
-| /play/cinderline/ | Cinderline: The Last Signal. Keep the Rive runtime and both WASM builds from `web-dist/`. Split the published .riv file at the midpoint into valley-1.bin and valley-2.bin to fit Cloudflare's individual asset limit. Set expectedBytes in player.js to the original size and preserve the Contain layout for touch screens. |
-| /play/aegis-frontier/ | Aegis Frontier: Idle Space Command. Browser dist only. The desktop shell and Steam libraries stay out of the site. |
-| /play/flashpoint/ | Flashpoint: The Last Watch. Desktop WebGL build with paths under `/arcade/flashpoint/`. Keep all voice files and encode the 92-second opening in H.264 at 1280×536 with faststart, 1550 kb/s maximum video rate and AAC stereo audio. Only request pointer lock when `(any-pointer: fine)` matches so touch users can return to the catalog. |
 
 The artwork uses the studio's promotional illustrations, game assets and in-game captures. The Barlow typeface license is in `public/fonts/barlow-license.txt`.
 

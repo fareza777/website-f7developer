@@ -87,28 +87,7 @@ test.describe("WebGL player", () => {
         }
         await frame.locator("[data-action=pause]").click();
         await expect(frame.locator("#veil")).toBeVisible();
-      } else if (game.slug === "aegis-frontier") {
-        const cargo = frame.getByRole("button", {
-          name: "Cargo Hold",
-          exact: true,
-        });
-        await cargo.click();
-        await expect(cargo).toHaveClass(/active/);
-      } else if (game.slug === "cinderline") {
-        await expect(frame.locator("body")).toHaveClass(/ready/);
-        if (mobile) {
-          await page.setViewportSize({ width: 800, height: 360 });
-          await page.locator(".fullscreen-toggle").tap();
-          await expect(page.locator(".player")).toHaveClass(/expanded/);
-        }
-        await start.press("Enter");
-        if (mobile) await page.locator(".fullscreen-toggle").tap();
       } else {
-        if (
-          game.slug === "flashpoint" &&
-          (await frame.locator("#skipFilm").isVisible())
-        )
-          await frame.locator("#skipFilm").click();
         await expect(start).toBeVisible();
         if (mobile) await start.tap();
         else await start.click();
@@ -132,14 +111,6 @@ test.describe("WebGL player", () => {
         path: `artifacts/played-${game.slug}-${testInfo.project.name}.jpg`,
         scale: "css",
       });
-      // Flashpoint captures the cursor during the prologue. A synthetic Escape
-      // key does not release the browser's pointer lock in headless Chromium.
-      if (game.slug === "flashpoint" && !mobile) {
-        await frame.locator("body").evaluate((body) => {
-          const doc = body.ownerDocument;
-          if (doc.pointerLockElement) doc.exitPointerLock();
-        });
-      }
       if (game === webGames[0]) {
         await page
           .getByRole("button", { name: "Fullscreen", exact: true })
