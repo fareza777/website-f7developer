@@ -71,12 +71,18 @@ test.describe("WebGL player", () => {
       );
       const errors: string[] = [];
       page.on("request", (request) => {
+        if (!baseURL || !/^https?:/.test(request.url())) return;
+        const url = new URL(request.url());
+        if (url.origin === new URL(baseURL).origin) return;
+        // Cloudflare injects Web Analytics into production HTML, including frames.
         if (
-          baseURL &&
-          /^https?:/.test(request.url()) &&
-          new URL(request.url()).origin !== new URL(baseURL).origin &&
-          request.frame().parentFrame()
+          new URL(baseURL).hostname === "f7developer.com" &&
+          url.origin === "https://static.cloudflareinsights.com" &&
+          url.pathname.startsWith("/beacon.min.js/") &&
+          request.resourceType() === "script"
         )
+          return;
+        if (request.frame().parentFrame())
           errors.push("External game request " + request.url());
       });
       page.on("pageerror", (error) => errors.push(error.message));
