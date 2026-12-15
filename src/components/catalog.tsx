@@ -4,7 +4,8 @@ import { Suspense, useEffect, useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
 import { MagnifyingGlassIcon, XIcon, GameControllerIcon } from "./icons";
 import { GameCard, AppCard, UpdateCard } from "./ui";
-import { products, updates } from "@/lib/data";
+import { products } from "@/lib/data";
+import { updates } from "@/lib/updates";
 import { filterCatalog } from "@/lib/catalog.mjs";
 
 function subscribeCategory(callback: () => void) {
@@ -49,7 +50,7 @@ export function Catalog({ mode }: { mode: "games" | "products" | "updates" }) {
           ).sort((a, b) => a.localeCompare(b)),
         ]
       : mode === "updates"
-        ? ["All", "Game updates", "App updates"]
+        ? ["All", "Web releases", "Game updates", "App updates"]
         : ["All", "Games", "Apps"];
   const filter = categories.includes(selected) ? selected : "All";
   const setFilter = (category: string) => {
@@ -68,7 +69,7 @@ export function Catalog({ mode }: { mode: "games" | "products" | "updates" }) {
   const visibleUpdates = updates.filter(
     (u) =>
       (filter === "All" || u.category === filter) &&
-      `${u.title} ${u.summary} ${u.productSlug}`
+      `${u.title} ${u.summary} ${u.slug} ${"game" in u ? u.game.name : u.product.name}`
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
   );
@@ -78,7 +79,7 @@ export function Catalog({ mode }: { mode: "games" | "products" | "updates" }) {
   const appEntries = visibleProducts.filter((p) => p.category === "Apps");
 
   return (
-    <div className="container catalog">
+    <div className={`container catalog catalog-${mode}`}>
       <Suspense fallback={null}>
         <CategoryRouteSync />
       </Suspense>

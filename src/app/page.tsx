@@ -14,15 +14,9 @@ import {
 import { Spotlight, GameShelf } from "@/components/arcade/showcase";
 import { Reveal } from "@/components/reveal";
 import { LivingHero } from "@/components/living-hero/living-hero";
-import {
-  games,
-  apps,
-  updates,
-  developerUrl,
-  iconPath,
-  productPath,
-} from "@/lib/data";
+import { games, apps, developerUrl, iconPath, productPath } from "@/lib/data";
 import { webGames, cover } from "@/lib/arcade";
+import { updates } from "@/lib/updates";
 import { siteOrigin } from "@/lib/seo";
 
 const title = "F7 Developer | Free Web Games & Android Apps";
@@ -152,17 +146,20 @@ export default function Home() {
             ))}
           </div>
         </section>
-        <section className="section container">
+        <section
+          className="section container"
+          id="latest-updates"
+          aria-label="Latest Updates"
+        >
           <SectionHeading
             title="Latest Updates"
             href="/updates/"
             label="View all updates"
           />
-          <div className="updates-grid">
-            {updates.slice(0, 3).map((update, i) => (
-              <Reveal key={update.slug} delay={i * 60}>
-                <UpdateCard update={update} />
-              </Reveal>
+          <div className="latest-stories">
+            <UpdateCard update={updates[0]} variant="lead" />
+            {updates.slice(1, 4).map((update) => (
+              <UpdateCard key={update.slug} update={update} variant="compact" />
             ))}
           </div>
         </section>

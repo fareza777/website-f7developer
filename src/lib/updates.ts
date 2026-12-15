@@ -1,0 +1,172 @@
+import { webGames, type WebGame } from "./arcade";
+import { products, type Product } from "./data";
+
+export type Update = {
+  slug: string;
+  title: string;
+  date: string;
+  summary: string;
+  paragraphs: string[];
+} & (
+  | { category: "Web releases"; game: WebGame; tips: string[] }
+  | {
+      category: "Game updates" | "App updates";
+      product: Product;
+      changes: string[];
+    }
+);
+
+function subject<T extends { slug: string }>(catalog: T[], slug: string): T {
+  const entry = catalog.find((item) => item.slug === slug);
+  if (!entry) throw new Error(`Missing product for update: ${slug}`);
+  return entry;
+}
+
+export function updateName(update: Update) {
+  return "game" in update
+    ? update.game.name.split(":")[0]
+    : update.product.name;
+}
+
+export const updates: Update[] = [
+  {
+    slug: "core-sweep-launch",
+    title: "Your first shift at Project HELIOS",
+    category: "Web releases",
+    date: "2026-12-15",
+    game: subject(webGames, "core-sweep"),
+    summary:
+      "Core Sweep is live in your browser. Start with one green spill and bring ten sectors back online with BOLT.",
+    paragraphs: [
+      "Your first job in the Cooling Hall is right at your feet. Point the washer at the glowing green patch and watch the floor reappear, strip by strip. That clean edge makes a good starting point for the next pass.",
+      "The last few drops are the tricky part. If your progress stalls, stop washing and run a scan. A spot you missed can be easier to see from the other side of the room.",
+    ],
+    tips: [
+      "Hold the left mouse button to wash. On a phone, hold Wash for automatic aim.",
+      "Press Space or tap Scan to find residue when the floor looks clean.",
+      "Check Contracts for a daily cleanup job after your first shift.",
+    ],
+  },
+  {
+    slug: "volt-core-launch",
+    title: "Cash out or go one floor deeper?",
+    category: "Web releases",
+    date: "2026-12-15",
+    game: subject(webGames, "volt-core"),
+    summary:
+      "The lift is online. Take your Core Shards home or risk a bigger payout on the way down to B9.",
+    paragraphs: [
+      "In Volt Core, reaching the lift gives you a moment to breathe. Check your health, look at the shard multiplier and decide whether your suit can handle another floor. A safe extraction lets you spend your earnings in the Armory.",
+      "If you keep going, try rolling through a plasma round. Time it right and a Volt Counter slows the action for a moment. Use that opening to collect the glowing orbs and get closer to your next upgrade.",
+    ],
+    tips: [
+      "Start with Core Descent to learn the nine sectors.",
+      "Press Space or Shift to roll. On a phone, tap Roll as the plasma reaches you.",
+      "Try Overdrive Blitz for a change of pace after your first extraction.",
+    ],
+  },
+  {
+    slug: "mutant-meltdown-launch",
+    title: "Nine seconds before the slime fights back",
+    category: "Web releases",
+    date: "2026-12-15",
+    game: subject(webGames, "mutant-meltdown"),
+    summary:
+      "Every green puddle is a choice. Turn it into DNA or give a fallen mutant a chance to come back.",
+    paragraphs: [
+      "In Mutant Meltdown, a patch of green slime can turn back into a mutant after nine seconds. Circle back while the way is clear and vacuum it up. You’ll charge your DNA meter and have one less threat behind you.",
+      "A full meter lets you mutate and recover health. The campaign spans forty waves across eight biomes, with a Titan waiting every fifth wave. Keep an eye on your DNA as the fourth wave ends.",
+    ],
+    tips: [
+      "Hold E or the VAC button to absorb nearby slime.",
+      "Press F or tap DNA to transform when the meter is full.",
+      "Visit the Pet Hatchery between runs to see which companion suits you.",
+    ],
+  },
+  {
+    slug: "flareguard-launch",
+    title: "Why your first tower belongs on a bend",
+    category: "Web releases",
+    date: "2026-12-15",
+    game: subject(webGames, "flareguard"),
+    summary:
+      "Keep the beacon lit across eight maps in Flareguard. A well-placed tower can cover both sides of a turn.",
+    paragraphs: [
+      "Before you sound the horn, trace the road to the beacon. Look for a build site on the inside of a bend. A tower there can reach enemies as they approach and again as they head away.",
+      "Every three waves you get to pick an Ember Relic. Watch where the line starts to slip before choosing one. If enemies keep getting past the same corner, that’s a good place to spend your next upgrade.",
+    ],
+    tips: [
+      "Select a site and build your first tower before calling the wave.",
+      "Keep the first wave at normal speed so you can spot gaps in coverage.",
+      "Try the three trials on each map or take on the Daily Siege.",
+    ],
+  },
+  {
+    slug: "shardfall-arena-story-update",
+    title: "A stronger Arena. A sharper campaign.",
+    category: "Game updates",
+    date: "2026-10-07",
+    product: subject(products, "shardfall"),
+    summary:
+      "The latest Shardfall update brings improvements to Arena and story battles.",
+    paragraphs: [
+      "Shardfall's October 7 update focuses on two parts of the adventure: Arena and the story campaign.",
+      "Whether you are drafting a temporary deck or progressing through Aethyr, the latest release brings improvements to those encounters. Update through Google Play to play the current version.",
+    ],
+    changes: ["Arena improvements", "Story battle improvements"],
+  },
+  {
+    slug: "aeonfall-combat-rewards-update",
+    title: "Your next run, with clearer combat.",
+    category: "Game updates",
+    date: "2026-10-07",
+    product: subject(products, "aeonfall"),
+    summary:
+      "More accurate damage previews and better reward recovery arrive in Aeonfall.",
+    paragraphs: [
+      "The latest Aeonfall update helps make tactical decisions clearer and resumed runs more reliable.",
+      "Damage previews now better account for Ward, enemy scaling, special attacks, and Footnote. Reward offers and collected rewards persist when you resume a run, and Archive now grants its additional card choice correctly.",
+    ],
+    changes: [
+      "Improved combat damage previews",
+      "Reward state preserved when resuming runs",
+      "Corrected Archive's extra card choice",
+    ],
+  },
+  {
+    slug: "shadow-depths-progression-update",
+    title: "Deeper runs. More reliable progress.",
+    category: "Game updates",
+    date: "2026-10-06",
+    product: subject(products, "shadow-depths"),
+    summary:
+      "Progress saving, combat feedback, and performance improvements for Shadow Depths.",
+    paragraphs: [
+      "The October 6 release of Shadow Depths improves how a run saves progress and responds during play.",
+      "Level-up saving now preserves consumed XP items, kill rewards, and vault keys together. This release also includes improvements to frame pacing, camera motion, the HUD, loot, revives, status effects, Continue recovery, and ad flow.",
+    ],
+    changes: [
+      "More reliable level-up and reward saving",
+      "Android Back correctly closes character selection",
+      "Frame pacing, camera, HUD, and combat improvements",
+    ],
+  },
+  {
+    slug: "ai-work-studio-workflow-update",
+    title: "From messy inputs to finished work.",
+    category: "App updates",
+    date: "2026-09-23",
+    product: subject(products, "ai-work-studio"),
+    summary:
+      "A unified AI Work Studio workflow for documents, photos, notes, and everyday outputs.",
+    paragraphs: [
+      "AI Work Studio's September 23 release brings a workflow for turning photos, notes, PDFs, spreadsheets, and URLs into practical work.",
+      "Create reports, meeting minutes, PDF packs, slides, diagrams, and exports in one workspace. OCR, templates, history, and faster file analysis support everyday tasks.",
+    ],
+    changes: [
+      "Unified inputs for files, photos, notes, and URLs",
+      "Reports, slides, diagrams, and export workflows",
+      "OCR, templates, history, and faster file analysis",
+    ],
+  },
+];

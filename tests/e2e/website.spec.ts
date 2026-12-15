@@ -86,14 +86,12 @@ test("home hero comes alive where WebGL runs and keeps the static artwork otherw
     canAnimate ? "live" : "static",
   );
   if (canAnimate) {
-    await page
-      .locator(".hero")
-      .evaluate((el) =>
-        window.scrollTo({
-          top: el.getBoundingClientRect().top + window.scrollY + 95,
-          behavior: "instant",
-        }),
-      );
+    await page.locator(".hero").evaluate((el) =>
+      window.scrollTo({
+        top: el.getBoundingClientRect().top + window.scrollY + 95,
+        behavior: "instant",
+      }),
+    );
     await expect
       .poll(() =>
         page
@@ -195,6 +193,54 @@ test("product category deep links and release filters work", async ({
   await expect(page.locator(".update-card")).toContainText("AI Work Studio");
 });
 
+test("Latest Updates connects four browser guides to the right games", async ({
+  page,
+}) => {
+  await page.goto("/#latest-updates");
+  const latest = page.locator("#latest-updates");
+  const stories = latest.locator(".update-link");
+  await expect(stories).toHaveCount(4);
+  const slugs = ["core-sweep", "volt-core", "mutant-meltdown", "flareguard"];
+  const hrefs = slugs.map((slug) => `/updates/${slug}-launch/`);
+  expect(
+    await stories.evaluateAll((links) =>
+      links.map((a) => a.getAttribute("href")),
+    ),
+  ).toEqual(hrefs);
+  await stories.first().click();
+  await expect(page).toHaveURL(/\/updates\/core-sweep-launch\/$/);
+  for (const [i, slug] of slugs.entries()) {
+    if (i > 0) await page.goto(hrefs[i]);
+    const guide = page.locator(".release-page");
+    await expect(guide.locator(".release-tips li")).toHaveCount(3);
+    await expect(guide.getByRole("link", { name: /^Play / })).toHaveAttribute(
+      "href",
+      `/play/${slug}/`,
+    );
+    await expect(guide.locator(".release-art img")).toHaveJSProperty(
+      "naturalWidth",
+      1980,
+    );
+    await expect(page.locator("meta[property='og:image']")).toHaveAttribute(
+      "content",
+      new RegExp(`/${slug}\\.webp$`),
+    );
+  }
+  await page.getByRole("link", { name: "All updates", exact: true }).click();
+  await expect(page.locator(".update-card")).toHaveCount(8);
+  await page.getByRole("button", { name: "Web releases" }).click();
+  await expect(page.locator(".update-card")).toHaveCount(4);
+  await page
+    .getByRole("searchbox", { name: "Search updates" })
+    .fill("tower defense");
+  await expect(page.locator(".update-card")).toHaveCount(1);
+  await expect(page.locator(".update-card")).toContainText("Flareguard");
+  await page.goto("/updates/shardfall-arena-story-update/");
+  await expect(
+    page.getByRole("link", { name: "View on Google Play" }),
+  ).toHaveAttribute("href", /^https:\/\/play\.google\.com\//);
+});
+
 test("primary pages are accessible and mobile navigation supports the keyboard", async ({
   page,
 }, testInfo) => {
@@ -204,6 +250,7 @@ test("primary pages are accessible and mobile navigation supports the keyboard",
     "/products/?category=Apps",
     "/studio/",
     "/updates/",
+    "/updates/core-sweep-launch/",
     "/contact/",
     "/games/shardfall/",
   ]) {
@@ -286,6 +333,8 @@ test("small phones and tablets keep primary layouts within the viewport", async 
       "/products/?category=Apps",
       "/contact/",
       "/games/shadow-depths/",
+      "/updates/",
+      "/updates/mutant-meltdown-launch/",
     ]) {
       await page.goto(route);
       expect(

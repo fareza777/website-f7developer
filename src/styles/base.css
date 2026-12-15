@@ -913,66 +913,6 @@ button:active {
 .about-copy .text-link {
   margin-top: 25px;
 }
-/* Updates */
-.updates-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 28px;
-  row-gap: 50px;
-}
-.update-image {
-  display: block;
-  position: relative;
-  aspect-ratio: 1.8;
-  border-radius: var(--radius);
-  overflow: hidden;
-  background: var(--surface);
-}
-.update-image > img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 30%;
-  transition: transform 0.6s;
-}
-.update-card:hover .update-image > img {
-  transform: scale(1.04);
-}
-.update-image:after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(0deg, #0005, transparent);
-}
-.update-meta {
-  display: flex;
-  justify-content: space-between;
-  gap: 15px;
-  font-size: 12px;
-  color: var(--muted);
-  margin: 19px 0 12px;
-}
-.update-meta > span {
-  color: #bccc97;
-}
-.update-card h3 {
-  font-size: 22px;
-  line-height: 1.3;
-  letter-spacing: -0.8px;
-  max-width: 25ch;
-}
-.update-card h3 a:hover {
-  color: var(--accent);
-}
-.update-card > p {
-  font-size: 15px;
-  line-height: 1.8;
-  margin-top: 12px;
-  margin-bottom: 17px;
-}
-.update-card > .text-link {
-  font-size: 14px;
-}
 /* Contact and footer */
 .contact-banner {
   display: flex;
@@ -2075,15 +2015,6 @@ body:has(.gallery-dialog[open]) {
   .game-meta > span:last-child > svg {
     width: 14px;
   }
-  .updates-grid {
-    gap: 23px;
-  }
-  .update-card h3 {
-    font-size: 20px;
-  }
-  .update-meta {
-    font-size: 12px;
-  }
   .studio-manifesto {
     gap: 45px;
   }
@@ -2406,28 +2337,6 @@ body:has(.gallery-dialog[open]) {
     margin-top: 20px;
   }
   .about-copy .text-link {
-    font-size: 15px;
-  }
-  .updates-grid {
-    grid-template-columns: 1fr;
-    gap: 35px;
-  }
-  .update-image {
-    aspect-ratio: 1.85;
-  }
-  .update-meta {
-    font-size: 13px;
-    margin-top: 16px;
-  }
-  .update-card h3 {
-    font-size: 24px;
-    max-width: 25ch;
-  }
-  .update-card > p {
-    font-size: 16px;
-    margin-top: 10px;
-  }
-  .update-card > .text-link {
     font-size: 15px;
   }
   .contact-banner {
@@ -2996,7 +2905,6 @@ body:has(.gallery-dialog[open]) {
     transform: none;
   }
   .game-card:hover .game-art,
-  .update-card:hover .update-image > img,
   .app-card:hover,
   .button-primary:hover {
     transform: none;

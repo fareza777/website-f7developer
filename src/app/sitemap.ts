@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
-import { products, productPath, updates } from "@/lib/data";
+import { products, productPath } from "@/lib/data";
+import { updates } from "@/lib/updates";
 import { webGames, playPath } from "@/lib/arcade";
 import { siteOrigin } from "@/lib/seo";
 

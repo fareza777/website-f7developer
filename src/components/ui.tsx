@@ -1,14 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRightIcon, ArrowUpRightIcon, AndroidLogoIcon } from "./icons";
-import {
-  type Product,
-  type Update,
-  formatDate,
-  iconPath,
-  productPath,
-  products,
-} from "@/lib/data";
+import { type Product, formatDate, iconPath, productPath } from "@/lib/data";
+import { panorama } from "@/lib/arcade";
+import { updateName, type Update } from "@/lib/updates";
 
 export function SectionHeading({
   title,
@@ -108,32 +103,41 @@ export function AppCard({ product }: { product: Product }) {
   );
 }
 
-export function UpdateCard({ update }: { update: Update }) {
-  const product = products.find((p) => p.slug === update.productSlug)!;
+export function UpdateCard({
+  update,
+  variant = "grid",
+}: {
+  update: Update;
+  variant?: "grid" | "lead" | "compact";
+}) {
+  const web = "game" in update;
+  const compact = variant === "compact";
   return (
-    <article className="update-card">
-      <Link href={`/updates/${update.slug}/`} className="update-image">
-        <Image
-          src={iconPath(product)}
-          alt={`${product.name} artwork`}
-          width={800}
-          height={800}
-          sizes="(max-width: 767px) 100vw, 33vw"
-        />
-        <span className="card-arrow" aria-hidden="true">
-          <ArrowUpRightIcon size={22} />
+    <article className={`update-card update-${variant}`}>
+      <Link href={`/updates/${update.slug}/`} className="update-link">
+        <span className="update-image">
+          <Image
+            src={web ? panorama(update.game) : iconPath(update.product)}
+            alt=""
+            fill
+            sizes={compact ? "160px" : "(max-width: 767px) 100vw, 50vw"}
+            className={web ? "web-art" : undefined}
+          />
         </span>
-      </Link>
-      <div className="update-meta">
-        <span>{product.name}</span>
-        <time dateTime={update.date}>{formatDate(update.date)}</time>
-      </div>
-      <h3>
-        <Link href={`/updates/${update.slug}/`}>{update.title}</Link>
-      </h3>
-      <p>{update.summary}</p>
-      <Link className="text-link" href={`/updates/${update.slug}/`}>
-        Read update <ArrowRightIcon size={16} />
+        <div className="update-copy">
+          <div className="update-meta">
+            <span>{updateName(update)}</span>
+            <time dateTime={update.date}>{formatDate(update.date)}</time>
+          </div>
+          <h3>{update.title}</h3>
+          {variant === "grid" && <p>{update.summary}</p>}
+          {!compact && (
+            <span className="update-more">
+              {web ? "Read guide" : "Read update"} <ArrowRightIcon size={17} />
+            </span>
+          )}
+        </div>
+        {compact && <ArrowUpRightIcon className="update-arrow" size={21} />}
       </Link>
     </article>
   );

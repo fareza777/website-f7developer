@@ -5,17 +5,19 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "Updates",
-  "The latest game updates and product releases from F7 Developer. Read what's changed in Shardfall, Aeonfall, Shadow Depths, and AI Work Studio.",
+  "Play new browser games, pick up tips for your first run and catch up on Android game and app updates from F7 Developer.",
   "/updates/",
 );
 export default function UpdatesPage() {
   return (
     <>
-      <PageIntro
-        eyebrow="From the studio"
-        title="Always building"
-        text="The latest releases, improvements, and little things that make our products better."
-      />
+      <div className="updates-intro">
+        <PageIntro
+          eyebrow="From the studio"
+          title="Latest Updates"
+          text="New web games, tips for your first run and Android release notes."
+        />
+      </div>
       <Suspense fallback={<CatalogLoading />}>
         <Catalog mode="updates" />
       </Suspense>

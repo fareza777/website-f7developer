@@ -1,0 +1,402 @@
+/* A single story link keeps artwork, headline and action together on touch and keyboard. */
+.update-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: var(--radius);
+}
+.update-image {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--surface);
+  aspect-ratio: 16 / 9;
+}
+.update-image img {
+  object-fit: cover;
+  object-position: center 30%;
+  transition: transform 360ms ease-out;
+}
+.update-image .web-art {
+  object-position: 94% center;
+}
+.update-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.4;
+  margin-bottom: 9px;
+}
+.update-meta span,
+.release-header .article-meta span {
+  color: var(--accent);
+  font-weight: 700;
+}
+.update-card h3 {
+  font-size: clamp(20px, 1.6vw, 24px);
+  line-height: 1.2;
+  font-weight: 700;
+  text-wrap: balance;
+}
+.update-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  font-size: 14px;
+}
+.update-arrow {
+  color: var(--muted);
+}
+.update-link:is(:hover, :focus-visible) :is(h3, .update-more, .update-arrow) {
+  color: var(--accent);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .update-link:hover .update-image img {
+    transform: scale(1.04);
+  }
+}
+
+/* Latest Updates on the home page */
+.latest-stories {
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  column-gap: clamp(26px, 3.3vw, 54px);
+}
+.update-lead {
+  grid-row: span 3;
+}
+.update-lead .update-link {
+  position: relative;
+  isolation: isolate;
+  justify-content: flex-end;
+  min-height: 340px;
+  padding: clamp(24px, 2.65vw, 44px);
+}
+.update-lead .update-image,
+.update-lead .update-image::after {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+  z-index: -1;
+}
+.update-lead .update-image::after {
+  content: "";
+  z-index: 1;
+  background:
+    linear-gradient(0deg, #060a11fa, #060a11bd 32%, transparent 78%),
+    linear-gradient(90deg, #060a11a6, transparent 74%);
+}
+.update-lead .web-art {
+  object-position: 83% center;
+}
+.update-lead h3 {
+  font-size: clamp(32px, 3vw, 46px);
+  max-width: 17ch;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+}
+.update-lead .update-meta {
+  color: #e2e6ef;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+.update-lead .update-more {
+  color: var(--accent);
+  margin-top: 23px;
+}
+.update-compact + .update-compact {
+  border-top: 1px solid var(--line);
+}
+.update-compact .update-link {
+  flex-direction: row;
+  align-items: center;
+  gap: clamp(14px, 1.6vw, 24px);
+  padding-block: 20px;
+}
+.update-compact:nth-child(2) .update-link {
+  padding-top: 0;
+}
+.update-compact:last-child .update-link {
+  padding-bottom: 0;
+}
+.update-compact .update-image {
+  flex: 0 0 28%;
+  aspect-ratio: 1.47;
+  border-radius: 10px;
+}
+.update-compact .update-arrow {
+  margin-left: auto;
+}
+
+/* Release archive and related stories */
+.updates-intro .page-intro {
+  padding-block: clamp(26px, 3.6vw, 52px) clamp(22px, 2.5vw, 38px);
+}
+.updates-intro h1 {
+  font-size: clamp(34px, 9.7vw, 64px);
+  margin-top: 12px;
+}
+.updates-intro p {
+  margin-top: 14px;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.catalog-updates .result-count {
+  padding-block: 18px 22px;
+}
+.catalog-updates .catalog-toolbar {
+  padding-block: 16px;
+}
+.updates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 46px 24px;
+}
+.catalog-updates .updates-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.catalog-updates :is(.filter-button, .search-field) {
+  border-radius: 10px;
+}
+.catalog-updates .filter-button:not(.selected) {
+  color: #c4c7d2;
+}
+.update-grid .update-copy {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding-top: 18px;
+}
+.update-grid .update-meta {
+  justify-content: space-between;
+}
+.update-grid p {
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 11px 0 16px;
+  flex: 1;
+}
+.update-grid .update-more {
+  color: var(--accent);
+}
+.related-updates {
+  border-top: 1px solid var(--line);
+  padding-top: 50px;
+}
+@media (max-width: 1140px) {
+  .catalog-updates .updates-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Browser launch guides */
+.release-page {
+  max-width: 1320px;
+  padding-top: 32px;
+}
+.release-header {
+  isolation: isolate;
+  position: relative;
+  margin-top: 20px;
+  padding: clamp(30px, 4.2vw, 64px);
+  border-radius: 22px;
+  overflow: hidden;
+  background: #090e18;
+}
+.release-art,
+.release-art::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+.release-art img {
+  object-fit: cover;
+  object-position: 71% center;
+}
+.release-art::after {
+  content: "";
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    #090e18fa 5%,
+    #090e18e6 33%,
+    #090e1880 54%,
+    transparent 77%
+  );
+}
+.release-header .article-meta {
+  margin: 0 0 18px;
+  gap: 16px;
+  color: #d5d8e1;
+}
+.release-header h1 {
+  max-width: min(52%, 17ch);
+  line-height: 1.03;
+  font-weight: 750;
+  font-size: clamp(38px, 4.2vw, 64px);
+  text-wrap: balance;
+}
+.release-header .article-summary {
+  max-width: min(49%, 46ch);
+  color: #e0e3ea;
+  line-height: 1.55;
+  font-size: clamp(16px, 1.3vw, 20px);
+  margin: 20px 0 26px;
+}
+.release-content {
+  max-width: 1150px;
+  margin: 48px auto 0;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: clamp(32px, 5vw, 76px);
+}
+.release-content .article-body {
+  margin: 0;
+}
+.release-content .article-body p {
+  color: #c5c9d4;
+  line-height: 1.8;
+}
+.release-tips {
+  align-self: start;
+  padding: 24px 28px;
+  background: var(--surface);
+  border-radius: var(--radius);
+}
+.release-tips h2 {
+  font-size: 24px;
+  font-weight: 700;
+}
+.release-tips ul {
+  padding-left: 18px;
+  margin: 15px 0 0;
+  color: #c5c9d4;
+  font-size: 15px;
+}
+.release-tips li + li {
+  margin-top: 12px;
+}
+.release-tips li::marker {
+  color: var(--accent);
+}
+
+@media (max-width: 940px) {
+  .latest-stories {
+    grid-template-columns: 1fr;
+  }
+  .update-lead {
+    grid-row: auto;
+    margin-bottom: 20px;
+  }
+  .update-lead .update-link {
+    min-height: clamp(285px, 50vw, 375px);
+  }
+  .update-compact .update-image {
+    flex-basis: min(30%, 154px);
+  }
+  .catalog-updates .catalog-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 16px;
+  }
+  .catalog-updates .search-field {
+    max-width: none;
+  }
+  .release-content {
+    grid-template-columns: 1fr;
+    margin: 30px auto 0;
+    gap: 4px;
+    max-width: 720px;
+  }
+}
+@media (max-width: 767px) {
+  .updates-intro h1 {
+    font-size: clamp(34px, 9.7vw, 52px);
+  }
+  .updates-intro p {
+    font-size: 16px;
+  }
+  .updates-grid,
+  .catalog-updates .updates-grid {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .update-lead .update-link {
+    padding: 21px;
+  }
+  .update-lead .update-more {
+    margin-top: 17px;
+  }
+  .update-compact .update-link {
+    padding-block: 16px;
+  }
+  .update-compact .update-meta {
+    font-size: 12px;
+    gap: 2px 9px;
+    margin-bottom: 6px;
+  }
+  .update-compact h3 {
+    font-size: clamp(17px, 4.6vw, 21px);
+  }
+  .release-page {
+    padding-block: 22px 34px;
+  }
+  .release-header {
+    padding: clamp(152px, 44vw, 280px) 20px 24px;
+    margin-top: 16px;
+    border-radius: var(--radius);
+    background: #10141d;
+  }
+  .release-art {
+    height: clamp(206px, 60vw, 360px);
+  }
+  .release-art img {
+    object-position: 92% center;
+  }
+  .release-art::after {
+    background: linear-gradient(
+      0deg,
+      #10141d 0%,
+      #10141db3 28%,
+      transparent 60%
+    );
+  }
+  .release-header .article-meta {
+    margin-bottom: 13px;
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .release-header h1 {
+    max-width: none;
+    font-size: clamp(30px, 8.5vw, 45px);
+    letter-spacing: -0.035em;
+  }
+  .release-header .article-summary {
+    margin: 16px 0 20px;
+    max-width: none;
+  }
+  .release-header .button {
+    width: 100%;
+    padding-inline: 10px;
+  }
+  .release-tips {
+    padding: 22px;
+  }
+}
+@media (max-width: 560px) {
+  .update-arrow {
+    display: none;
+  }
+  .catalog-updates .filter-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .catalog-updates .filter-button:not(.selected) {
+    background: var(--surface);
+  }
+}
