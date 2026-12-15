@@ -1,6 +1,6 @@
 # F7 Developer
 
-The official F7 Developer studio website. A playable browser game library and studio portfolio with Android titles, web tools and English editorial content.
+The official F7 Developer studio website. A playable browser game library and studio portfolio with Android games, apps and release notes.
 
 Live website: [f7developer.com](https://f7developer.com/). The `www` address redirects to the main domain.
 
@@ -37,7 +37,7 @@ Product data and release notes are in `src/lib/data.ts`. Official product artwor
 
 The home and studio background is original AI-generated promotional concept art. It is not presented as a screenshot from any game. Android cards and screenshot galleries use official Google Play assets. Browser game cards use F7 marketing covers.
 
-The catalogue was checked against [F7 Developer on Google Play](https://play.google.com/store/apps/dev?id=7590575640597683388) on October 10, 2026. The web projects are [Game Asset Radar](https://gameassetradar.top/) and [AI Radar](https://ai-radar-lilac.vercel.app/).
+The catalogue was checked against [F7 Developer on Google Play](https://play.google.com/store/apps/dev?id=7590575640597683388) on October 10, 2026.
 
 ## Contact
 

@@ -585,13 +585,9 @@ html:has(#web-games:target) {
 .portfolio .section-heading {
   margin-bottom: 26px;
 }
-.portfolio .app-card,
-.portfolio .web-card {
+.portfolio .app-card {
   border-radius: var(--radius);
   background: var(--surface);
-}
-.portfolio .web-card::after {
-  background: radial-gradient(ellipse at top right, #ffcf3210, transparent 70%);
 }
 .text-link:hover,
 .hero-secondary:hover {

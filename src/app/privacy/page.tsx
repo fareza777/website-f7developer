@@ -13,12 +13,12 @@ export default function PrivacyPage() {
       <h1>
         Website privacy<span>.</span>
       </h1>
-      <p className="muted">Last updated December 14, 2026</p>
+      <p className="muted">Last updated December 15, 2026</p>
       <h2>This website</h2>
       <p>
-        The F7 Developer website presents our games, apps, web projects, and
-        studio updates. It does not provide user accounts, advertising trackers,
-        or a newsletter sign-up.
+        The F7 Developer website presents our games, apps, and studio updates.
+        It does not provide user accounts, advertising trackers, or a newsletter
+        sign-up.
       </p>
       <h2>Playing in your browser</h2>
       <p>
@@ -43,10 +43,10 @@ export default function PrivacyPage() {
       </p>
       <h2>Links to our products</h2>
       <p>
-        Google Play and linked web projects have their own privacy practices.
-        The privacy policy for each Android product is available on that
-        product’s Google Play listing. This website notice does not replace
-        those product policies.
+        Google Play and other linked sites have their own privacy practices. The
+        privacy policy for each Android product is available on that product’s
+        Google Play listing. This website notice does not replace those product
+        policies.
       </p>
       <h2>Questions</h2>
       <p>

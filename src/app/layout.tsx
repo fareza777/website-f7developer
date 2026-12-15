@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     template: "%s | F7 Developer",
   },
   description:
-    "Play free 3D games in your browser. Discover original Android games, apps and web tools by F7 Developer, an independent studio in Indonesia.",
+    "Play free 3D games in your browser. Discover original Android games and apps by F7 Developer, an independent studio in Indonesia.",
   applicationName: "F7 Developer",
   openGraph: {
     type: "website",

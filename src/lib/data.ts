@@ -658,29 +658,6 @@ export const playUrl = (p: Product) =>
   `https://play.google.com/store/apps/details?id=${p.packageId}`;
 export const iconPath = (p: Product) => `/images/products/${p.slug}.webp`;
 
-export const webProjects = [
-  {
-    slug: "game-asset-radar",
-    name: "Game Asset Radar",
-    genre: "For game makers",
-    url: "https://gameassetradar.top/",
-    description:
-      "Discover free game assets, limited-time finds, and worthwhile deals with clear license information.",
-    label: "Your next world starts here.",
-    icon: "cube",
-  },
-  {
-    slug: "ai-radar",
-    name: "AI Radar",
-    genre: "For curious minds",
-    url: "https://ai-radar-lilac.vercel.app/",
-    description:
-      "Follow AI lab updates, model releases, developer tools, and pricing from official sources in one place.",
-    label: "Stay ahead of the signal.",
-    icon: "radar",
-  },
-];
-
 export type Update = {
   slug: string;
   title: string;

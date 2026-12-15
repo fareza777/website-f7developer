@@ -1,12 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRightIcon,
-  ArrowUpRightIcon,
-  AndroidLogoIcon,
-  CubeIcon,
-  RadarIcon,
-} from "./icons";
+import { ArrowRightIcon, ArrowUpRightIcon, AndroidLogoIcon } from "./icons";
 import {
   type Product,
   type Update,
@@ -14,7 +8,6 @@ import {
   iconPath,
   productPath,
   products,
-  webProjects,
 } from "@/lib/data";
 
 export function SectionHeading({
@@ -112,41 +105,6 @@ export function AppCard({ product }: { product: Product }) {
         Discover app <ArrowRightIcon size={16} />
       </Link>
     </article>
-  );
-}
-
-export function WebProjects({ compact = false }: { compact?: boolean }) {
-  return (
-    <div className={`web-grid${compact ? " web-grid-compact" : ""}`}>
-      {webProjects.map((project) => (
-        <a
-          href={project.url}
-          key={project.slug}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`web-card web-${project.slug}`}
-        >
-          <div className="web-card-top">
-            <span>{project.genre}</span>
-            <ArrowUpRightIcon size={25} />
-          </div>
-          <div className="web-identity">
-            {project.icon === "cube" ? (
-              <CubeIcon weight="light" size={72} />
-            ) : (
-              <RadarIcon weight="light" size={72} />
-            )}
-            <span>{project.name}</span>
-          </div>
-          <h3>{project.label}</h3>
-          <p>{project.description}</p>
-          <span className="web-url">
-            {new URL(project.url).hostname}
-            <ArrowRightIcon size={16} />
-          </span>
-        </a>
-      ))}
-    </div>
   );
 }
 

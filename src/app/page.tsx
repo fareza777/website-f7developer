@@ -7,7 +7,6 @@ import {
 } from "@/components/icons";
 import {
   AppCard,
-  WebProjects,
   SectionHeading,
   UpdateCard,
   ContactBanner,
@@ -152,16 +151,6 @@ export default function Home() {
               </Reveal>
             ))}
           </div>
-        </section>
-        <section className="section container">
-          <SectionHeading
-            title="Web Projects"
-            href="/products/?category=Web"
-            label="View web projects"
-          />
-          <Reveal>
-            <WebProjects />
-          </Reveal>
         </section>
         <section className="section container">
           <SectionHeading

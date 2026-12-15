@@ -14,12 +14,15 @@ test("homepage presents real products and loads all artwork without overflow", a
     "Web Games",
     "Android Games",
     "Apps & Tools",
-    "Web Projects",
     "Latest Updates",
   ])
     await expect(
       page.getByRole("heading", { name: section, exact: true }),
     ).toBeVisible();
+  await expect(page.locator(".portfolio .section-heading h2")).toHaveText([
+    "Apps & Tools",
+    "Latest Updates",
+  ]);
   // Scroll like a visitor so every lazy image enters the viewport on the way down.
   await page.evaluate(async () => {
     for (let y = 0; y < document.body.scrollHeight; y += innerHeight / 2) {
@@ -170,10 +173,15 @@ test("product category deep links and release filters work", async ({
   await page.goto("/products/?category=Apps");
   await expect(page.locator(".app-card")).toHaveCount(11);
   await expect(page.locator(".game-card")).toHaveCount(0);
-  await page.getByRole("button", { name: "Web", exact: true }).click();
-  await expect(page.locator(".web-card")).toHaveCount(2);
+  await expect(page.locator(".filter-button")).toHaveText([
+    "All products",
+    "Games",
+    "Apps",
+  ]);
+  await page.getByRole("button", { name: "Games", exact: true }).click();
   await page.reload();
-  await expect(page.locator(".web-card")).toHaveCount(2);
+  await expect(page.locator(".game-card")).toHaveCount(20);
+  await expect(page.locator(".app-card")).toHaveCount(0);
   await page
     .getByRole("navigation", { name: "Footer navigation" })
     .getByRole("link", { name: "Products", exact: true })
@@ -305,6 +313,9 @@ test("product catalogues are available before JavaScript loads", async ({
   await expect(page.locator(".game-card")).toHaveCount(20);
   await page.goto("/products/");
   await expect(page.locator(".app-card")).toHaveCount(11);
-  await expect(page.locator(".web-card")).toHaveCount(2);
+  await expect(page.locator(".catalog-group > h2")).toHaveText([
+    "Games",
+    "Apps & Tools",
+  ]);
   await context.close();
 });

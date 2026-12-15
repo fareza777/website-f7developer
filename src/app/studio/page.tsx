@@ -54,8 +54,7 @@ export default function StudioPage() {
           </p>
           <p>
             Games are at the heart of the studio. Alongside them, we build
-            Android apps and web projects that make everyday work, learning, and
-            discovery a little more useful.
+            Android apps for work, learning, and everyday life.
           </p>
           <p>
             We keep the studio small, stay close to what we make, and improve
@@ -98,13 +97,17 @@ export default function StudioPage() {
       <section className="section container studio-numbers">
         <div>
           <strong>
-            {(games.length + webGames.length).toString().padStart(2, "0")}
-            <span>Original games</span>
+            {webGames.length.toString().padStart(2, "0")}
+            <span>Web games</span>
           </strong>
-          <p>
-            {webGames.length} playable web games and {games.length} Android
-            titles.
-          </p>
+          <p>Play in your browser on a phone or computer.</p>
+        </div>
+        <div>
+          <strong>
+            {games.length.toString().padStart(2, "0")}
+            <span>Android games</span>
+          </strong>
+          <p>Explore our games on Google Play.</p>
         </div>
         <div>
           <strong>
@@ -112,12 +115,6 @@ export default function StudioPage() {
             <span>Android apps</span>
           </strong>
           <p>Practical ideas for work, learning, and daily life.</p>
-        </div>
-        <div>
-          <strong>
-            02<span>Web projects</span>
-          </strong>
-          <p>Useful discoveries for creators and curious minds.</p>
         </div>
       </section>
       <section className="container studio-founder">

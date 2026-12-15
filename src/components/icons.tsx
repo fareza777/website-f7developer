@@ -14,8 +14,6 @@ export {
   GooglePlayLogoIcon,
   AndroidLogoIcon,
   GlobeIcon,
-  CubeIcon,
-  BroadcastIcon as RadarIcon,
   EnvelopeSimpleIcon,
   MagnifyingGlassIcon,
   XIcon,

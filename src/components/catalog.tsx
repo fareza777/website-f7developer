@@ -3,8 +3,8 @@
 import { Suspense, useEffect, useState, useSyncExternalStore } from "react";
 import { useSearchParams } from "next/navigation";
 import { MagnifyingGlassIcon, XIcon, GameControllerIcon } from "./icons";
-import { GameCard, AppCard, WebProjects, UpdateCard } from "./ui";
-import { products, updates, webProjects } from "@/lib/data";
+import { GameCard, AppCard, UpdateCard } from "./ui";
+import { products, updates } from "@/lib/data";
 import { filterCatalog } from "@/lib/catalog.mjs";
 
 function subscribeCategory(callback: () => void) {
@@ -50,7 +50,7 @@ export function Catalog({ mode }: { mode: "games" | "products" | "updates" }) {
         ]
       : mode === "updates"
         ? ["All", "Game updates", "App updates"]
-        : ["All", "Games", "Apps", "Web"];
+        : ["All", "Games", "Apps"];
   const filter = categories.includes(selected) ? selected : "All";
   const setFilter = (category: string) => {
     window.history.replaceState(
@@ -64,19 +64,7 @@ export function Catalog({ mode }: { mode: "games" | "products" | "updates" }) {
     mode === "games"
       ? products.filter((p) => p.category === "Games")
       : products;
-  const visibleProducts = filterCatalog(
-    base,
-    filter === "Web" ? "Web" : filter,
-    query,
-  );
-  const visibleWeb =
-    mode === "products" && (filter === "All" || filter === "Web")
-      ? webProjects.filter((p) =>
-          `${p.name} ${p.description}`
-            .toLowerCase()
-            .includes(query.trim().toLowerCase()),
-        )
-      : [];
+  const visibleProducts = filterCatalog(base, filter, query);
   const visibleUpdates = updates.filter(
     (u) =>
       (filter === "All" || u.category === filter) &&
@@ -85,9 +73,7 @@ export function Catalog({ mode }: { mode: "games" | "products" | "updates" }) {
         .includes(query.trim().toLowerCase()),
   );
   const count =
-    mode === "updates"
-      ? visibleUpdates.length
-      : visibleProducts.length + visibleWeb.length;
+    mode === "updates" ? visibleUpdates.length : visibleProducts.length;
   const gameEntries = visibleProducts.filter((p) => p.category === "Games");
   const appEntries = visibleProducts.filter((p) => p.category === "Apps");
 
@@ -186,29 +172,6 @@ export function Catalog({ mode }: { mode: "games" | "products" | "updates" }) {
                   <AppCard key={product.slug} product={product} />
                 ))}
               </div>
-            </div>
-          )}
-          {visibleWeb.length > 0 && (
-            <div className="catalog-group">
-              {filter === "All" && <h2>Web Projects</h2>}
-              {visibleWeb.length === webProjects.length ? (
-                <WebProjects />
-              ) : (
-                <div className="web-search-results">
-                  {visibleWeb.map((project) => (
-                    <a
-                      key={project.slug}
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <h3>{project.name}</h3>
-                      <p>{project.description}</p>
-                      <span className="text-link">Visit website ↗</span>
-                    </a>
-                  ))}
-                </div>
-              )}
             </div>
           )}
         </>

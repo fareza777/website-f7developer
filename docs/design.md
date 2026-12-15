@@ -1,7 +1,7 @@
 # F7 Developer
 
 Official English-language website for an independent game and software studio.
-Games lead the homepage, followed by Android apps, web projects, the studio,
+Games lead the homepage, followed by the studio, Android apps,
 verified release notes, and contact. Real product names and facts come from
 the public Google Play developer profile and individual listings.
 

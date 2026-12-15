@@ -5,7 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 
 export const metadata = pageMetadata(
   "Products",
-  "Browse F7 Developer's original games, Android apps, and web projects. Find useful tools for work, creativity, learning, and everyday life.",
+  "Browse F7 Developer's Android games and apps. Find useful tools for work, creativity, learning, and everyday life.",
   "/products/",
 );
 export default function ProductsPage() {
@@ -14,7 +14,7 @@ export default function ProductsPage() {
       <PageIntro
         eyebrow="Ideas, out in the world"
         title="The things we make"
-        text="Games for your imagination. Apps for your everyday. Web projects for your curiosity."
+        text="Games for your imagination. Apps for your everyday."
       />
       <Suspense fallback={<CatalogLoading />}>
         <Catalog mode="products" />
