@@ -4,6 +4,9 @@
   "compatibility_date": "2026-12-14",
   "workers_dev": true,
   "preview_urls": true,
+  "build": {
+    "command": "node scripts/check-release.mjs"
+  },
   "routes": [
     { "pattern": "f7developer.com", "custom_domain": true },
     { "pattern": "www.f7developer.com", "custom_domain": true }

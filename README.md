@@ -33,7 +33,7 @@ Open http://127.0.0.1:4177. Set `PORT` to change the preview port.
 
 Browser games live in `src/lib/arcade.ts`. See [Adding a browser game](docs/WEB-GAMES.md) for the distribution format, artwork and release checks. The search dialog covers both browser and Android games. Favorites and recent plays stay in the browser.
 
-Product data and release notes are in `src/lib/data.ts`. Official product artwork and screenshots are stored locally in `public/images/products`. Asset source keys are documented in `scripts/asset-sources.json`; run `node scripts/import-assets.mjs` to refresh the official images.
+Product data is in `src/lib/data.ts` and release notes are in `src/lib/updates.ts`. Official product artwork and screenshots are stored locally in `public/images/products`. Asset source keys are documented in `scripts/asset-sources.json`; run `node scripts/import-assets.mjs` to refresh the official images.
 
 The home and studio background is original AI-generated promotional concept art. It is not presented as a screenshot from any game. Android cards and screenshot galleries use official Google Play assets. Browser game cards use F7 marketing covers.
 
@@ -45,7 +45,9 @@ The form prepares a `mailto:` draft. It does not submit, store, or send visitor 
 
 ## Deployment
 
-The build exports static HTML into `out/`. Production is deployed as Cloudflare Workers static assets with `npx wrangler deploy`; Cloudflare Workers Builds runs the build and deploy commands for `main`. No database or API secrets are required.
+Cloudflare Workers Builds publishes the whole site from `main`. Start from the latest `origin/main`, include new privacy pages in `src/app/sitemap.ts`, and merge the changes into `main`. Use `npm run preview` locally. A manual Wrangler upload would replace the entire site, even for a single privacy page, so the project blocks local production deploys.
+
+The production check verifies the published games, guides and privacy URLs in the static export before upload. Keep the route list in `scripts/release-policy.mjs` current when adding or intentionally retiring a release.
 
 Set `NEXT_PUBLIC_SITE_URL=https://f7developer.com` before building. This is configured in Cloudflare Workers Builds and documented in `.env.example`. It keeps canonical URLs, social previews, robots, and the sitemap on the official domain. Redeploy after changing it because the metadata is generated at build time.
 

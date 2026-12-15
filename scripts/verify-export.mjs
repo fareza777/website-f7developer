@@ -1,7 +1,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { checkPublishedRoutes } from "./release-policy.mjs";
 
 const root = path.resolve("out");
+checkPublishedRoutes(root);
 const files = [];
 async function walk(directory) {
   for (const entry of await fs.readdir(directory, { withFileTypes: true })) {
