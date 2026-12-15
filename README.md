@@ -27,10 +27,9 @@ Open http://127.0.0.1:4177. Set `PORT` to change the preview port.
 ## Pages and content
 
 - Home, Games, Products, Studio, Updates, and Contact
-- Four playable WebGL games, twenty Google Play games and eleven Android app pages
+- Six playable WebGL games, twenty Google Play games and eleven Android app pages
 - Four release-note articles, website privacy, and a custom 404
 - Search and category filters, direct category links, keyboard-friendly mobile navigation, and screenshot lightboxes
-- F7 Discover with curated third-party games/apps, compound filters, dated archives, F7 Insights, source evidence and artwork acknowledgments
 
 Browser games live in `src/lib/arcade.ts`. See [Adding a browser game](docs/WEB-GAMES.md) for the distribution format, artwork and release checks. The search dialog covers both browser and Android games. Favorites and recent plays stay in the browser.
 
@@ -39,12 +38,6 @@ Product data and release notes are in `src/lib/data.ts`. Official product artwor
 The home and studio background is original AI-generated promotional concept art. It is not presented as a screenshot from any game. Android cards and screenshot galleries use official Google Play assets. Browser game cards use F7 marketing covers.
 
 The catalogue was checked against [F7 Developer on Google Play](https://play.google.com/store/apps/dev?id=7590575640597683388) on October 10, 2026. The web projects are [Game Asset Radar](https://gameassetradar.top/) and [AI Radar](https://ai-radar-lilac.vercel.app/).
-
-## F7 Discover
-
-Verified editions live in `content/discover/editions`; incomplete research stays in `content/discover/review.json`, outside the frontend. No Google Play API, database or paid backend is used. Each edition includes up to seven games and seven Android apps, with honest partial editions when verification is incomplete.
-
-See [operations](docs/discover/OPERATIONS.md), [source access policy](docs/discover/SOURCES.md) and [publication settings](docs/discover/SETUP.md). Builds validate all content before exporting. Eligible content PRs are checked with trusted code before automatic publication; broader changes cannot use that route.
 
 ## Contact
 

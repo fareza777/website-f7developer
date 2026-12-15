@@ -15,7 +15,6 @@ const navigation = [
   ["Home", "/"],
   ["Games", "/games/"],
   ["Apps & Tools", "/products/?category=Apps"],
-  ["Discover", "/discover/"],
   ["Studio", "/studio/"],
   ["Updates", "/updates/"],
   ["Contact", "/contact/"],

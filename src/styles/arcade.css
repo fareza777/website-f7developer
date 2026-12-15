@@ -593,13 +593,6 @@ html:has(#web-games:target) {
 .portfolio .web-card::after {
   background: radial-gradient(ellipse at top right, #ffcf3210, transparent 70%);
 }
-.portfolio .home-discover {
-  background: linear-gradient(115deg, #191a20, #101115);
-}
-.portfolio .home-discover-preview > a {
-  background: #ffffff05;
-  border-color: #ffffff14;
-}
 .text-link:hover,
 .hero-secondary:hover {
   color: #ffdf63;

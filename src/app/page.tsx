@@ -25,7 +25,6 @@ import {
 } from "@/lib/data";
 import { webGames, cover } from "@/lib/arcade";
 import { siteOrigin } from "@/lib/seo";
-import { getLatestEdition, discoveryPath, discoverDate } from "@/lib/discover";
 
 const title = "F7 Developer | Free Web Games & Android Apps";
 const description =
@@ -45,12 +44,6 @@ export const metadata = {
 };
 
 export default function Home() {
-  const discover = getLatestEdition();
-  const preview = discover
-    ? ["game", "app"]
-        .map((kind) => discover.entries.find((entry) => entry.kind === kind))
-        .filter((entry) => entry !== undefined)
-    : [];
   const featured = [
     "dawnbound",
     "shardfall",
@@ -170,46 +163,6 @@ export default function Home() {
             <WebProjects />
           </Reveal>
         </section>
-        {discover && (
-          <section className="home-discover">
-            <div className="container home-discover-inner">
-              <div>
-                <span className="discover-kicker">
-                  BEYOND OUR STUDIO / {discoverDate(discover.date, true)}
-                </span>
-                <h2>
-                  F7 Discover<span>.</span>
-                </h2>
-                <p>
-                  Our picks from independent game and app developers around the
-                  world.
-                </p>
-                <Link href="/discover/" className="text-link">
-                  Explore the collection <ArrowUpRightIcon size={20} />
-                </Link>
-              </div>
-              <div className="home-discover-preview">
-                {preview.map((entry) => (
-                  <Link href={discoveryPath(entry)} key={entry.slug}>
-                    <Image
-                      src={entry.asset.path}
-                      alt={entry.asset.alt}
-                      width={100}
-                      height={80}
-                    />
-                    <div>
-                      <strong>{entry.name}</strong>
-                      <span>
-                        {entry.category} · By {entry.developer}
-                      </span>
-                    </div>
-                    <ArrowUpRightIcon size={22} />
-                  </Link>
-                ))}
-              </div>
-            </div>
-          </section>
-        )}
         <section className="section container">
           <SectionHeading
             title="Latest Updates"

@@ -21,7 +21,6 @@ export function Footer() {
             <Link href="/#web-games">Web Games</Link>
             <Link href="/games/#android-games">Android Games</Link>
             <Link href="/products/">Products</Link>
-            <Link href="/discover/">Discover</Link>
             <Link href="/studio/">Studio</Link>
             <Link href="/updates/">Updates</Link>
             <Link href="/contact/">Contact</Link>
