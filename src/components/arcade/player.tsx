@@ -12,6 +12,7 @@ import {
 } from "@/components/icons";
 import { type WebGame, panorama, playPath } from "@/lib/arcade";
 import { Favorite, recordPlay, useLibraryReady } from "./library";
+import { Like } from "./likes";
 
 export function Player({ game }: { game: WebGame }) {
   const player = useRef<HTMLDivElement>(null);
@@ -255,9 +256,10 @@ export function Player({ game }: { game: WebGame }) {
         {game.pointerHint && (
           <span className="pointer-hint">{game.pointerHint}</span>
         )}
+        <Like game={game} />
         <Favorite game={game} />
         <button
-          className="round-control"
+          className="round-control copy-link"
           aria-label="Copy game link"
           title="Copy game link"
           onClick={share}

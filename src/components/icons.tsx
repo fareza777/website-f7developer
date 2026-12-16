@@ -1,6 +1,12 @@
 export {
   PlayIcon,
   HeartIcon,
+  BookmarkSimpleIcon,
+  TrophyIcon,
+  ShuffleIcon,
+  SpinnerGapIcon,
+  KeyboardIcon,
+  DeviceMobileIcon,
   ClockCounterClockwiseIcon,
   SquaresFourIcon,
   ArrowsOutSimpleIcon,

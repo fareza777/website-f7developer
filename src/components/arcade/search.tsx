@@ -26,7 +26,14 @@ export function SearchGames({ android }: { android: StoreEntry[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
-  const results = [...browserGames, ...android].filter((game) =>
+  const [platform, setPlatform] = useState("All");
+  const pool =
+    platform === "Browser"
+      ? browserGames
+      : platform === "Android"
+        ? android
+        : [...browserGames, ...android];
+  const results = pool.filter((game) =>
     `${game.name} ${game.genre}`
       .toLowerCase()
       .includes(query.trim().toLowerCase()),
@@ -70,6 +77,7 @@ export function SearchGames({ android }: { android: StoreEntry[] }) {
         onClose={() => {
           setOpen(false);
           setQuery("");
+          setPlatform("All");
         }}
         onClick={(event) => {
           if (event.target === event.currentTarget) dialog.current?.close();
@@ -98,6 +106,25 @@ export function SearchGames({ android }: { android: StoreEntry[] }) {
             >
               <XIcon size={20} />
             </button>
+          </div>
+          <div
+            className="search-platforms"
+            role="group"
+            aria-label="Game platform"
+          >
+            {["All", "Browser", "Android"].map((label) => (
+              <button
+                type="button"
+                key={label}
+                aria-pressed={label === platform}
+                onClick={() => setPlatform(label)}
+              >
+                {label}
+              </button>
+            ))}
+            <span>
+              {results.length} {results.length === 1 ? "game" : "games"}
+            </span>
           </div>
           <div className="results">
             {!results.length && (

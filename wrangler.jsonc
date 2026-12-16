@@ -1,6 +1,7 @@
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "f7developer",
+  "main": "worker/index.mjs",
   "compatibility_date": "2026-12-14",
   "workers_dev": true,
   "preview_urls": true,
@@ -13,7 +14,20 @@
   ],
   "assets": {
     "directory": "./out/",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/likes", "/api/likes/*"],
     "not_found_handling": "404-page",
     "html_handling": "auto-trailing-slash"
-  }
+  },
+  "d1_databases": [
+    {
+      "binding": "LIKES",
+      "database_name": "f7-arcade-likes",
+      "database_id": "e48f4484-0967-4e5f-99e1-94fd33d4f0c3",
+      "migrations_dir": "worker/migrations"
+    }
+  ],
+  "ratelimits": [
+    { "name": "LIKE_WRITES", "namespace_id": "770416", "simple": { "limit": 30, "period": 60 } }
+  ]
 }

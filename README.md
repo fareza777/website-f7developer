@@ -35,6 +35,14 @@ Browser games live in `src/lib/arcade.ts`. See [Adding a browser game](docs/WEB-
 
 Product data is in `src/lib/data.ts` and release notes are in `src/lib/updates.ts`. Official product artwork and screenshots are stored locally in `public/images/products`. Asset source keys are documented in `scripts/asset-sources.json`; run `node scripts/import-assets.mjs` to refresh the official images.
 
+## Community likes
+
+[Most liked](https://f7developer.com/games/#most-liked) ranks the browser games, shows the total and the time of the latest active like. Use Refresh to see new activity. A bookmark saves a favorite on this browser only. Votes are per browser profile, so a person using a different profile or clearing storage can vote again.
+
+The static site loads a single snapshot from `GET /api/likes`. The first like creates a random browser identifier. `PUT /api/likes/<game>` and `DELETE /api/likes/<game>` require a same-origin request and the identifier in `X-F7-Voter`. The Worker checks the catalogue and rate limit and returns the new snapshot. D1 stores a hash of that identifier and maintains totals with SQL triggers. Game files and pages still use static asset delivery.
+
+`npm run preview` uses a temporary in-memory SQLite database with the same migrations and API handler. Restart the preview to reset it. Use `npm run test:e2e -- tests/e2e/likes.spec.ts` to exercise independent browser profiles. The live database is `f7-arcade-likes`. Its initial migration is already applied. For future schema changes, test the new migration with `npx wrangler d1 migrations apply f7-arcade-likes --local` before applying it with `--remote`.
+
 The home and studio background is original AI-generated promotional concept art. It is not presented as a screenshot from any game. Android cards and screenshot galleries use official Google Play assets. Browser game cards use F7 marketing covers.
 
 The catalogue was checked against [F7 Developer on Google Play](https://play.google.com/store/apps/dev?id=7590575640597683388) on October 10, 2026.

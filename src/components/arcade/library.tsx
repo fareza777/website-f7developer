@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { HeartIcon } from "@/components/icons";
+import { BookmarkSimpleIcon } from "@/components/icons";
 import { webGames, type WebGame } from "@/lib/arcade";
 
 type Shelf = "favorites" | "recent";
@@ -88,7 +88,7 @@ export function Favorite({ game }: { game: WebGame }) {
       aria-pressed={active}
       onClick={toggle}
     >
-      <HeartIcon size={23} weight={active ? "fill" : "bold"} />
+      <BookmarkSimpleIcon size={23} weight={active ? "fill" : "bold"} />
     </button>
   );
 }

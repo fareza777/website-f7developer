@@ -13,7 +13,7 @@ export default function PrivacyPage() {
       <h1>
         Website privacy<span>.</span>
       </h1>
-      <p className="muted">Last updated December 15, 2026</p>
+      <p className="muted">Last updated December 16, 2026</p>
       <h2>This website</h2>
       <p>
         The F7 Developer website presents our games, apps, and studio updates.
@@ -26,6 +26,19 @@ export default function PrivacyPage() {
         Individual games can also save progress and preferences locally.
         Clearing site data removes these records. They do not sync between
         devices.
+      </p>
+      <h2>Game likes</h2>
+      <p>
+        When you first like a game, this browser saves a random identifier. We
+        use it to show which games you liked and to let you undo a like.
+        Cloudflare D1 stores a hash of the identifier, the game and the time of
+        the like. The public ranking shows totals and the latest like time. Your
+        name, email and IP address are not stored in the likes database.
+      </p>
+      <p>
+        Tap the heart again to remove your like. Clearing browser storage
+        removes the identifier and prevents you from undoing earlier likes.
+        Bookmarks and recently played games stay on your device.
       </p>
       <h2>Contacting us</h2>
       <p>

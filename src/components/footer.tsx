@@ -19,6 +19,7 @@ export function Footer() {
           </div>
           <nav aria-label="Footer navigation">
             <Link href="/#web-games">Web Games</Link>
+            <a href="/games/#most-liked">Most liked</a>
             <Link href="/games/#android-games">Android Games</Link>
             <Link href="/products/">Products</Link>
             <Link href="/studio/">Studio</Link>

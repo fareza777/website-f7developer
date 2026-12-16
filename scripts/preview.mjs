@@ -1,4 +1,7 @@
+/* global Request */
 import http from "node:http";
+import { likes } from "../worker/likes.mjs";
+import { localLikes } from "./local-likes.mjs";
 import fs from "node:fs/promises";
 import path from "node:path";
 
@@ -31,8 +34,23 @@ try {
   process.exit(1);
 }
 
+const games = new Set(await fs.readdir(path.join(root, "play")));
+const env = localLikes();
 http
   .createServer(async (req, res) => {
+    if (req.url.startsWith("/api/likes")) {
+      const request = new Request(
+        new URL(req.url, "http://" + req.headers.host),
+        {
+          headers: req.headers,
+          method: req.method,
+        },
+      );
+      const result = await likes(request, env, games);
+      res.writeHead(result.status, Object.fromEntries(result.headers));
+      res.end(await result.text());
+      return;
+    }
     if (req.method !== "GET" && req.method !== "HEAD") {
       res.writeHead(405);
       res.end();
