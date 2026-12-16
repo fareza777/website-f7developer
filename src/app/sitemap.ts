@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy/squishy-drops/",
     "/privacy/fix-harbor/",
     "/privacy/woolvista/",
+    "/privacy/idle-blacksmith/",
   ];
   return [
     ...pages.map((path) => ({ url: new URL(path, siteOrigin).href })),
