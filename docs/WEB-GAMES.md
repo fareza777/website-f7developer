@@ -14,6 +14,7 @@ For games with alternative start buttons, set `playing` to a selector that only 
 
 | Player path | Standalone distribution |
 | --- | --- |
+| /play/vesperrift/ | Vesperrift 1.2, ad68d17. Run `node scripts/vesperrift/build.mjs "D:\Witchfire Clone"` with the game's dependencies installed. The F7 build adds touch controls, skips the portal SDK, uses the player's fullscreen control and keeps the original `vesperrift.v1` browser save. |
 | /play/core-sweep/ | Core Sweep, 1a88fbe. Local storage only. Omit the dynamic CrazyGames script and ads from the platform adapter. |
 | /play/volt-core/ | Volt Core, cde69ac plus local web changes. Use the generic build with browser storage and free rewards. Exclude native billing, ad integrations, platform configs and environment files. |
 | /play/mutant-meltdown/ | Mutant Meltdown, b92887a. Project Zero build with embedded font and library notices. Clear input immediately on touch blur and allow 250 ms for the fullscreen transition to return focus before pausing. Keep visibility-based pause immediate. |

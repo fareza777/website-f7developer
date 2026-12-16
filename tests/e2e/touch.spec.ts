@@ -2,6 +2,18 @@ import { test, expect, type Page } from "@playwright/test";
 import { webGames, playPath } from "../../src/lib/arcade";
 
 const controls: Record<string, string[]> = {
+  vesperrift: [
+    "#stick",
+    "#pad-cast",
+    "#pad-dash",
+    "#pad-jump",
+    "#pad-swap",
+    "#pad-focus",
+    "#pad-pause",
+    "#spell",
+    "#heal",
+    "#ammo",
+  ],
   "core-sweep": [
     "#stick",
     "[data-do=use]",
@@ -70,6 +82,7 @@ const controls: Record<string, string[]> = {
 };
 
 const menus: Record<string, [string, string]> = {
+  vesperrift: ["#pad-pause", "[data-do=resume]"],
   "core-sweep": ["[data-do=pause]", "[data-do=resume]"],
   "volt-core": [".pausebtn", "#pause.on [data-act=resume]"],
   "mutant-meltdown": ["#pause", "#panel.pause #go"],

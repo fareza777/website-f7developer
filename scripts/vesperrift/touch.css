@@ -1,0 +1,637 @@
+/* The F7 player manages fullscreen, safe areas and the exit button outside the frame. */
+#utilities [data-do="full"],
+#touch-pad,
+#rotate {
+  display: none;
+}
+.touch {
+  --tap: clamp(42px, min(13vw, 14vh), 58px);
+  --edge-gap: clamp(9px, 2.7vmin, 21px);
+  --step: calc(var(--tap) + 7px);
+  --base: calc(var(--edge-gap) + 2px);
+  --stick-size: clamp(92px, min(31vw, 33vh), 138px);
+  -webkit-touch-callout: none;
+}
+.touch #overlay {
+  backdrop-filter: none;
+  background: #02070cef;
+}
+.touch #sparks i:nth-child(even),
+.touch #hint,
+.touch .version,
+.touch #powers kbd {
+  display: none;
+}
+.touch #utilities {
+  right: 10px;
+  top: 9px;
+}
+.touch #utilities button {
+  width: 42px;
+  height: 42px;
+  font-size: 14px;
+}
+.touch #screen {
+  overflow-y: auto;
+  overflow-x: hidden;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+}
+.touch .panel {
+  font-size: clamp(12px, 1.6vmin, 17px);
+  width: min(92vw, 740px);
+  padding: 17px 0;
+  flex: none;
+  animation: none;
+}
+/* Keep navigation above the scrollable map, relic and settings panels. */
+.touch .panel > [data-do="back"] {
+  position: fixed;
+  z-index: 2;
+  top: 9px;
+  left: 10px;
+  min-width: 44px;
+  min-height: 42px;
+  padding: 0 8px;
+  margin: 0;
+  color: #ffdc9c;
+  background: #0b1019ed;
+  border-radius: 10px;
+  border: 1px solid #dcc0936e;
+  letter-spacing: 0.04em;
+  font: 500 14px var(--narrow);
+}
+.touch .panel > [data-do="back"]::before,
+.touch .panel > [data-do="back"]::after {
+  display: none;
+}
+.touch .panel h2 {
+  font-size: clamp(22px, 6vmin, 37px);
+  margin: 5px 0 10px;
+}
+.touch .panel .inscription {
+  font-size: 11px;
+}
+.touch .panel p {
+  font-size: clamp(15px, 3.5vmin, 20px);
+  line-height: 1.14;
+}
+.touch .panel .contract {
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.touch .panel > button {
+  font-size: 16px;
+  min-height: 42px;
+  line-height: 1.2;
+  margin: 2px 0;
+}
+.touch .keys,
+.touch .settings {
+  width: min(96%, 520px);
+  gap: 6px 16px;
+}
+.touch .keys div,
+.touch .settings label {
+  font-size: 15px;
+  gap: 5px;
+}
+.touch .keys kbd {
+  font-size: 13px;
+  width: 6em;
+  letter-spacing: 0;
+}
+.touch .settings label {
+  min-height: 41px;
+  padding: 3px 0;
+}
+.touch .settings input[type="checkbox"] {
+  width: 24px;
+  height: 24px;
+}
+.touch .settings input[type="range"] {
+  height: 30px;
+}
+.touch .cards {
+  gap: 6px;
+  width: 100%;
+  margin: 6px 0;
+}
+.touch .cards button {
+  padding: 9px 5px;
+  gap: 5px;
+  min-width: 0;
+}
+.touch .cards button em {
+  font-size: 14px;
+  min-height: 0;
+}
+.touch .cards button strong {
+  font-size: 15px;
+}
+.touch .cards button :is(b, small) {
+  font-size: 11px;
+}
+.touch .locations img {
+  height: clamp(52px, 19vh, 120px);
+}
+.touch .tiers {
+  gap: 4px;
+  margin: 4px 0;
+}
+.touch .tiers button {
+  padding: 4px 9px;
+  min-height: 38px;
+  letter-spacing: 0;
+}
+.touch .title {
+  top: 48%;
+  left: 4%;
+  width: 46%;
+  font-size: min(1.1vw, 2.1vh);
+}
+.touch .home .menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: min(100%, 330px);
+  gap: 2px 6px;
+  margin-top: 14px;
+}
+.touch .menu > * {
+  font: 500 clamp(15px, 2.2vmin, 19px)/1.2 var(--narrow);
+  min-width: 0;
+  margin: 0;
+  min-height: 42px;
+  display: grid;
+  place-items: center;
+}
+.touch .menu .mainBtn,
+.touch .menu .pickMap {
+  grid-column: 1/-1;
+}
+.touch .menu .mainBtn {
+  font-size: clamp(17px, 3vmin, 24px);
+  min-height: 46px;
+  margin: 0;
+}
+.touch .menu .pickMap {
+  font-size: clamp(13px, 2vmin, 17px);
+  letter-spacing: 0.07em;
+}
+.touch .home .contract {
+  font-size: 12px;
+  bottom: 5px;
+  right: 3%;
+  padding: 6px 10px;
+  letter-spacing: 0.05em;
+}
+.touch .balance {
+  bottom: 12px;
+  font-size: 14px;
+}
+.touch .subtitle {
+  font-size: clamp(12px, 2.2vmin, 17px);
+  white-space: nowrap;
+  letter-spacing: 0.21em;
+}
+.touch .title .crest {
+  width: min(9vh, 10vw);
+}
+.touch #touch-pad {
+  display: block;
+}
+.touch #hud {
+  font-size: clamp(12px, 1.95vmin, 16px);
+}
+.touch #hud [data-pad] {
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  color: #fff1ce;
+  background:
+    radial-gradient(ellipse at 50% 100%, #81442855, transparent 65%), #0b0d12ab;
+  border: 1px solid #ffdb998f;
+  box-shadow:
+    0 2px 8px #0006,
+    inset 0 0 0 3px #120f1340;
+  text-shadow: 0 1px 3px #000;
+}
+.touch #hud [data-pad] > * {
+  pointer-events: none;
+}
+.touch #touch-pad button {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border-radius: 50%;
+  font: 500 clamp(10px, 1.65vmin, 12px)/1 var(--narrow);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transform: none;
+}
+.touch #touch-pad button svg {
+  width: 46%;
+  height: 46%;
+  stroke-width: 2;
+}
+.touch #touch-pad #pad-pause {
+  right: var(--edge-gap);
+  top: var(--edge-gap);
+  border-radius: 14px;
+}
+.touch #pad-pause svg {
+  stroke-width: 4;
+}
+.touch #touch-pad #pad-cast {
+  background: radial-gradient(#b94e23db, #421814ba);
+  color: #ffe7b7;
+  border-color: #ffc675;
+  width: calc(var(--tap) * 1.43);
+  height: calc(var(--tap) * 1.43);
+  right: calc(var(--edge-gap) + var(--step));
+  bottom: calc(var(--base) + var(--step));
+}
+.touch #pad-dash {
+  right: var(--edge-gap);
+  bottom: calc(var(--base) + var(--step) + 4px);
+}
+.touch #pad-jump {
+  right: var(--edge-gap);
+  bottom: var(--base);
+}
+.touch #pad-swap {
+  right: calc(var(--edge-gap) + var(--step));
+  bottom: var(--base);
+}
+.touch #pad-focus {
+  right: calc(var(--edge-gap) + 2 * var(--step));
+  bottom: var(--base);
+}
+.touch #hud [data-pad]:is(.pressed, [aria-pressed="true"]),
+.touch #touch-pad #pad-cast.pressed {
+  border-color: #ffe199;
+  background: #be541ac9;
+  box-shadow: 0 0 15px #ec8a2f8f;
+}
+.touch #hud #stick {
+  position: absolute;
+  bottom: calc(var(--base) + 6px);
+  left: calc(var(--edge-gap) + 11px);
+  width: var(--stick-size);
+  height: var(--stick-size);
+  background: radial-gradient(circle, #15131c8f 20%, #211d1a4a 65%, #d9b88361);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+#stick i {
+  width: 39%;
+  height: 39%;
+  border-radius: 50%;
+  border: 1px solid #ffca7f;
+  background: radial-gradient(circle at 50% 30%, #ae7447, #3e241d);
+  box-shadow: 0 1px 9px #000b;
+}
+.touch #powers {
+  bottom: var(--base);
+  gap: 8px;
+}
+.touch #powers > div {
+  min-width: var(--tap);
+  height: var(--tap);
+  gap: 2px;
+  padding: 3px 5px;
+  border-radius: 12px;
+  font-size: 12px;
+  justify-content: center;
+}
+.touch #powers svg {
+  width: 17px;
+  height: 17px;
+}
+.touch #powers > div::after,
+.touch #ammo::after {
+  content: attr(data-label);
+  font: 500 10px/1 var(--narrow);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #ffdc9c;
+  grid-column: 1/-1;
+}
+.touch #hud #ammo {
+  right: calc(var(--edge-gap) + var(--step));
+  top: var(--edge-gap);
+  bottom: auto;
+  text-align: center;
+  padding: 4px 7px;
+  min-width: 76px;
+  border-radius: 10px;
+}
+.touch #arm {
+  font-size: 10px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+}
+.touch #count {
+  font-size: 15px;
+  margin: 2px 0;
+}
+.touch #count.load {
+  font: 500 14px/1 var(--narrow);
+}
+.touch #charges {
+  width: 100%;
+  height: 2px;
+  margin: 3px 0 1px;
+}
+.touch #wallet {
+  top: calc(var(--edge-gap) + var(--tap) + 6px);
+  right: var(--edge-gap);
+  font-size: 13px;
+}
+.touch #objective {
+  top: var(--edge-gap);
+  left: var(--edge-gap);
+  max-width: 32vw;
+}
+.touch #task {
+  font-size: clamp(12px, 2.4vmin, 17px);
+}
+.touch #zone,
+.touch #progress {
+  letter-spacing: 0.06em;
+  font-size: 11px;
+}
+.touch #vitals {
+  top: calc(var(--edge-gap) + 58px);
+  bottom: auto;
+  left: var(--edge-gap);
+  gap: 8px;
+}
+.touch #hpicon {
+  width: 20px;
+  height: 20px;
+  margin-left: 4px;
+}
+.touch #hpicon svg {
+  width: 14px;
+  height: 14px;
+}
+.touch #hp {
+  font-size: 14px;
+}
+.touch #vitals .meter {
+  width: clamp(68px, 14vw, 130px);
+  margin-top: 4px;
+}
+.touch #shrine {
+  position: absolute;
+  top: 86px;
+  white-space: nowrap;
+}
+.touch #notice {
+  font-size: clamp(12px, 3vmin, 21px);
+  max-width: 38%;
+  top: 26%;
+}
+.touch #boss {
+  top: 10%;
+  font-size: 12px;
+}
+@media (max-aspect-ratio: 9/8) {
+  .touch .title {
+    width: 94%;
+    left: 3%;
+    top: auto;
+    bottom: 12%;
+    transform: none;
+    font-size: min(2vw, 1.35vh);
+  }
+  .touch .title .crest {
+    display: none;
+  }
+  .touch #art {
+    background-position: 80% top;
+    background-size: auto 79%;
+    background-color: #070a0d;
+  }
+  .touch #shade {
+    background: linear-gradient(transparent 12%, #04080d44 27%, #060910 77%);
+  }
+  .touch .balance {
+    top: 18px;
+    bottom: auto;
+    left: 15px;
+  }
+  .touch .home .contract {
+    left: 0;
+    right: 0;
+    bottom: 2%;
+    font-size: 11px;
+    text-align: center;
+  }
+  .touch .home .menu {
+    margin-top: min(4vh, 26px);
+  }
+  .touch .menu > * {
+    min-height: clamp(42px, 8vh, 58px);
+    font-size: 17px;
+  }
+  .touch .menu .pickMap {
+    font-size: 14px;
+  }
+  .touch .panel {
+    padding: 52px 0 22px;
+  }
+  .touch .keys {
+    grid-template-columns: 1fr;
+  }
+  .touch .keys kbd {
+    width: 42%;
+  }
+  .touch .cards.collection {
+    grid-template-columns: 1fr 1fr;
+  }
+  .touch .cards:not(.collection) {
+    grid-template-columns: 1fr;
+  }
+  .touch .cards:not(.collection) button {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    text-align: left;
+    padding: 10px;
+  }
+  .touch .cards:not(.collection) :is(svg, img) {
+    grid-row: 1/4;
+    width: 40px;
+    max-height: 60px;
+  }
+  .touch .cards:not(.collection) :is(em, strong, b, small) {
+    grid-column: 2;
+    padding: 0;
+  }
+  .touch .cards.locations button {
+    grid-template-columns: 28% 1fr;
+  }
+  .touch .cards.locations img {
+    width: 100%;
+  }
+  .touch .tiers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .touch #stick {
+    margin-bottom: calc(var(--step) + 6px);
+    margin-left: -5px;
+  }
+  .touch #powers {
+    left: var(--edge-gap);
+    transform: none;
+  }
+  .touch #pad-cast {
+    margin-bottom: 14px;
+  }
+  .touch #pad-dash {
+    margin-bottom: 16px;
+  }
+  .touch #objective {
+    max-width: 51vw;
+  }
+  .touch #compass {
+    top: calc(var(--edge-gap) + 105px);
+    width: 52vw;
+  }
+  .touch #boss {
+    top: calc(var(--edge-gap) + 120px);
+  }
+  .touch #boss .meter {
+    width: 55vw;
+  }
+  .touch #notice {
+    max-width: 78vw;
+    width: 80%;
+    top: 34%;
+  }
+}
+@media (max-height: 410px) and (orientation: landscape) {
+  .touch .title {
+    top: 49%;
+    font-size: min(1.18vw, 2.2vh);
+  }
+  .touch .title .crest,
+  .touch .balance {
+    display: none;
+  }
+  .touch .home .menu {
+    margin-top: 6px;
+  }
+  .touch .menu > * {
+    min-height: clamp(35px, 13.5vh, 44px);
+  }
+  .touch .menu .mainBtn {
+    min-height: clamp(40px, 15vh, 46px);
+  }
+  .touch .home .contract {
+    right: 0;
+    font-size: 11px;
+    max-width: 45%;
+    text-align: center;
+  }
+  .touch .panel {
+    width: 82vw;
+    padding: 10px 0;
+  }
+  .touch .panel h2 {
+    font-size: 22px;
+    margin: 2px 0 5px;
+  }
+  .touch .panel > button {
+    min-height: 38px;
+  }
+  .touch .panel .contract {
+    margin: 3px auto;
+  }
+  .touch .panel p {
+    font-size: 14px;
+  }
+  .touch .cards button em {
+    font-size: 13px;
+  }
+  .touch #vitals {
+    top: 61px;
+  }
+  .touch #shrine {
+    top: 79px;
+  }
+}
+@media (orientation: landscape) and (max-width: 580px) {
+  .touch #powers {
+    left: 40%;
+  }
+}
+@media (orientation: landscape) and (max-height: 370px) {
+  .touch .panel .inscription,
+  .touch .relics .panel .contract {
+    display: none;
+  }
+  .touch .panel h2 {
+    margin: 6px 0 12px;
+  }
+  .touch .cards {
+    margin: 3px 0;
+  }
+  .touch .cards button {
+    padding: 5px 3px;
+    gap: 3px;
+  }
+  .touch .collection button strong {
+    font-size: clamp(11px, 2.3vw, 15px);
+    letter-spacing: 0;
+  }
+  .touch .collection button svg {
+    font-size: 16px;
+  }
+  .touch .locations img {
+    height: 15vh;
+  }
+  .touch .locations button em {
+    padding: 0;
+  }
+  .touch .keys,
+  .touch .settings {
+    gap: 2px 12px;
+    margin: 4px 0;
+  }
+  .touch .keys div {
+    padding: 2px 0;
+  }
+}
+@media (max-width: 450px) and (orientation: portrait) {
+  .touch .panel {
+    padding: 54px 0 8px;
+  }
+  .touch .keys {
+    margin: 4px 0;
+    gap: 3px;
+  }
+  .touch .panel .inscription {
+    display: none;
+  }
+  .touch .cards.collection button {
+    padding: 6px 3px;
+    gap: 3px;
+  }
+  .touch .collection button svg {
+    font-size: 18px;
+  }
+  .touch .cards.locations button {
+    padding-block: 7px;
+  }
+}

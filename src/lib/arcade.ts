@@ -19,6 +19,30 @@ export type WebGame = {
 
 export const webGames: WebGame[] = [
   {
+    slug: "vesperrift",
+    name: "Vesperrift: Demon Hunter FPS",
+    title: ["Vesperrift", "Demon Hunter"],
+    genre: "Dark fantasy • FPS",
+    pitch:
+      "Hunt the guardians of three cursed realms. Take your embers home between waves or risk them all for a blessing.",
+    tip: "The golden shrine appears on waves three and five. Stay inside for two seconds to earn a flask and 18 extra embers.",
+    controls: [
+      ["WASD / mouse", "Move / look"],
+      ["Left / right click", "Cast / focus"],
+      ["Q, 1–4 or wheel", "Switch relic"],
+      ["R", "Recharge"],
+      ["Shift / Space", "Dash / jump"],
+      ["E / F", "Nova / heal"],
+      ["P or Esc", "Pause"],
+    ],
+    touch:
+      "Move with the left stick. Swipe to look or drag Cast to aim while casting. Tap Swap to change relics and the charge counter to recharge.",
+    pointerHint: "Press P to pause and release the cursor",
+    start: "[data-do=start]",
+    ready: ".home [data-do=start]",
+    playing: "body.play #hud:not([hidden])",
+  },
+  {
     slug: "core-sweep",
     name: "Core Sweep: Hazmat Containment",
     title: ["Core", "Sweep"],

@@ -30,6 +30,24 @@ export function updateName(update: Update) {
 
 export const updates: Update[] = [
   {
+    slug: "vesperrift-launch",
+    title: "When to leave the Cloister",
+    category: "Web releases",
+    date: "2026-12-16",
+    game: subject(webGames, "vesperrift"),
+    summary:
+      "Vesperrift is live on desktop and mobile. Each wave ends with a choice. Bank your embers now or stay for the next blessing.",
+    paragraphs: [
+      "On your first visit to the Cloister, try leaving after wave three. Look for the gold shrine while the wave is still underway. Stand inside for two seconds to collect a flask and 18 extra embers, then finish the wave and extract.",
+      "Spend the embers you brought home in the Sanctum. When you return, see how far those upgrades take you. The Hollow Prior waits on wave six. You can also open Maps and head straight to Thornwood or Wreckfall.",
+    ],
+    tips: [
+      "On a phone, steer with your left thumb and drag the Cast button with your right. Tap Focus for a closer view.",
+      "On desktop, press P to pause and release the mouse. Switch back to fullscreen before you resume.",
+      "Need a break? Choose Save & Leave at a blessing screen. Use the same browser and device to continue.",
+    ],
+  },
+  {
     slug: "core-sweep-launch",
     title: "Your first shift at Project HELIOS",
     category: "Web releases",

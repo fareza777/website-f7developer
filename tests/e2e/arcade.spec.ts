@@ -165,6 +165,27 @@ test.describe("WebGL player", () => {
         path: `artifacts/played-${game.slug}-${testInfo.project.name}.jpg`,
         scale: "css",
       });
+      if (game.slug === "vesperrift") {
+        const hud = frame.locator("#hud");
+        const locked = () =>
+          frame
+            .locator("#view")
+            .evaluate((el) => el.ownerDocument.pointerLockElement === el);
+        await expect(hud).toBeVisible();
+        await expect(frame.locator("#zone")).toContainText("Wave 01");
+        if (mobile) {
+          await frame.locator("#pad-swap").tap();
+          await expect.poll(locked).toBe(false);
+        } else {
+          await expect.poll(locked).toBe(true);
+          await page.keyboard.press("q");
+        }
+        await expect(frame.locator("#arm")).toHaveText("Frost Choir");
+        if (mobile) await frame.locator("#pad-pause").tap();
+        else await page.keyboard.press("p");
+        await expect(frame.locator("[data-do=resume]")).toBeVisible();
+        await expect.poll(locked).toBe(false);
+      }
       if (!mobile && game.slug === "mutant-meltdown") {
         await page.keyboard.press("p");
         await expect(frame.locator("#panel.pause")).toBeVisible();
@@ -183,6 +204,15 @@ test.describe("WebGL player", () => {
           .getByRole("button", { name: "Fullscreen", exact: true })
           .click();
         await expect(page.locator(".player")).toHaveClass(/expanded/);
+        if (game.slug === "vesperrift") {
+          const resume = frame.locator("[data-do=resume]");
+          if (mobile) await resume.tap();
+          else await resume.click();
+          await expect(frame.locator("#hud")).toBeVisible();
+          if (mobile) await frame.locator("#pad-pause").tap();
+          else await page.keyboard.press("p");
+          await expect(resume).toBeVisible();
+        }
         await page
           .getByRole("button", { name: "Exit fullscreen", exact: true })
           .click();

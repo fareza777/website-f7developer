@@ -200,15 +200,21 @@ test("Latest Updates connects four browser guides to the right games", async ({
   const latest = page.locator("#latest-updates");
   const stories = latest.locator(".update-link");
   await expect(stories).toHaveCount(4);
-  const slugs = ["core-sweep", "volt-core", "mutant-meltdown", "flareguard"];
+  const slugs = [
+    "vesperrift",
+    "core-sweep",
+    "volt-core",
+    "mutant-meltdown",
+    "flareguard",
+  ];
   const hrefs = slugs.map((slug) => `/updates/${slug}-launch/`);
   expect(
     await stories.evaluateAll((links) =>
       links.map((a) => a.getAttribute("href")),
     ),
-  ).toEqual(hrefs);
+  ).toEqual(hrefs.slice(0, 4));
   await stories.first().click();
-  await expect(page).toHaveURL(/\/updates\/core-sweep-launch\/$/);
+  await expect(page).toHaveURL(/\/updates\/vesperrift-launch\/$/);
   for (const [i, slug] of slugs.entries()) {
     if (i > 0) await page.goto(hrefs[i]);
     const guide = page.locator(".release-page");
@@ -227,9 +233,9 @@ test("Latest Updates connects four browser guides to the right games", async ({
     );
   }
   await page.getByRole("link", { name: "All updates", exact: true }).click();
-  await expect(page.locator(".update-card")).toHaveCount(8);
+  await expect(page.locator(".update-card")).toHaveCount(9);
   await page.getByRole("button", { name: "Web releases" }).click();
-  await expect(page.locator(".update-card")).toHaveCount(4);
+  await expect(page.locator(".update-card")).toHaveCount(5);
   await page
     .getByRole("searchbox", { name: "Search updates" })
     .fill("tower defense");

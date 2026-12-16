@@ -18,7 +18,13 @@ export function checkPublishedRoutes(root) {
   const home = readFileSync(join(root, "index.html"), "utf8");
   const archive = readFileSync(join(root, "updates/index.html"), "utf8");
   const sitemap = readFileSync(join(root, "sitemap.xml"), "utf8");
-  const launches = ["core-sweep", "volt-core", "mutant-meltdown", "flareguard"];
+  const launches = [
+    "core-sweep",
+    "volt-core",
+    "mutant-meltdown",
+    "flareguard",
+    "vesperrift",
+  ];
   const games = [
     ...launches,
     "tornado-scale-3d",
