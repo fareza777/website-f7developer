@@ -30,6 +30,24 @@ export function updateName(update: Update) {
 
 export const updates: Update[] = [
   {
+    slug: "stormbound-rescue-launch",
+    title: "Your first rescue on the Storm Coast",
+    category: "Web releases",
+    date: "2026-12-16",
+    game: subject(webGames, "stormbound-rescue"),
+    summary:
+      "Two rafts are drifting off the Storm Coast. Take the helm in Stormbound Rescue and bring them home through the waves.",
+    paragraphs: [
+      "Look for the first plume of red smoke just ahead of your bow. Line up with the SOS marker and close to within 21 meters. The winch hooks the raft automatically. Once it’s in tow, turn in a wide arc toward the second flare to keep the line from snapping.",
+      "After the second pickup, follow the green marker to the harbor. An amber crate on the way can repair your hull and earn you a third star. Back in port, visit the Shipyard to prepare for the next of 18 rescues across six regions.",
+    ],
+    tips: [
+      "Hold W or push the left stick forward to get moving. Use A and D or tilt the stick to steer.",
+      "Press Q or tap PING when a raft is just out of reach. Sonar briefly extends your winch range and restores some boost.",
+      "Follow the wave warning to turn your bow into the swell. Hold Space or the lightning bolt to climb the crest.",
+    ],
+  },
+  {
     slug: "vesperrift-launch",
     title: "When to leave the Cloister",
     category: "Web releases",

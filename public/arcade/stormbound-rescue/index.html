@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+  <meta name="theme-color" content="#061522">
+  <meta name="description" content="Command a rescue boat in a raging storm. Find rafts, tow survivors through rogue waves and bring them to the lighthouse.">
+  <title>Stormbound Rescue</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48'%3E%3Ccircle cx='24' cy='24' r='17' fill='%230c2032' stroke='%23ff6b21' stroke-width='10'/%3E%3C/svg%3E">
+  <script type="module" crossorigin src="./assets/index-CCO7kbtA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DrNIFYoI.css">
+</head>
+<body>
+  <canvas id="ocean" tabindex="0" role="application" aria-label="Stormbound Rescue. W or Up to sail. A and D to steer. Space to boost. Esc to pause."></canvas>
+  <main id="helm" hidden>
+    <div id="shade"></div>
+    <div id="mission">
+      <div class="flag" data-icon="rescue"></div>
+      <div class="order">
+        <div id="region"></div>
+        <div id="objective"></div>
+        <div id="clockRow"><span data-icon="clock"></span><span id="clock"></span><span id="inTow"></span></div>
+      </div>
+    </div>
+    <canvas id="compass" width="900" height="138"></canvas>
+    <div id="actions">
+      <div id="money"><span data-icon="coin"></span><span id="balance"></span><span id="unbanked"></span></div>
+      <button class="iconBtn" id="charts" data-icon="compass" title="Missions (C)" aria-label="Missions"></button>
+      <button class="iconBtn" id="sound" title="Sound (M)" aria-label="Toggle sound"></button>
+      <button class="iconBtn" id="pause" data-icon="pause" title="Pause (Esc)" aria-label="Pause"></button>
+    </div>
+    <div id="waypoint">
+      <div id="pinLabel"></div><div class="diamond"><span id="pinIcon"></span></div><i></i>
+    </div>
+    <div id="wave"><span data-icon="wave"></span><div><b id="waveTitle"></b><small id="waveTip"></small></div></div>
+    <div id="toast" role="status"></div>
+    <div id="portside">
+      <canvas id="radar" width="400" height="400" aria-label="Radar"></canvas>
+      <div id="boatStats">
+        <div class="legend"><span data-icon="ship"></span>Hull <b id="hp">100%</b></div>
+        <div class="meter"><div id="health"></div></div>
+        <div id="towBar"></div>
+      </div>
+    </div>
+    <div id="prompt"></div>
+    <button id="scan" aria-label="Sonar pulse" title="Sonar (Q) · Extended pickup range and boost"><span data-icon="sonar"></span><b id="pulseLabel">Q</b></button>
+    <div id="chain" hidden><b id="combo"></b> CHAIN<i></i></div>
+    <div id="starboard">
+      <canvas id="speed" width="400" height="400"></canvas>
+      <div id="speedText"><strong id="velocity">0</strong><span id="unit">KNOTS</span></div>
+      <div id="jet"><span data-icon="bolt"></span><span>BOOST</span></div>
+    </div>
+    <div id="touch" hidden>
+      <div id="stick" role="group" aria-label="Throttle and steering"><i></i></div>
+      <button id="turbo" data-icon="bolt" aria-label="Boost"></button>
+      <button id="target" data-icon="target" aria-label="Change target"></button>
+    </div>
+    <div id="shock"></div>
+  </main>
+  <div id="overlay" hidden><section id="dialog" role="dialog" aria-modal="true" aria-label="Command deck"></section></div>
+  <section id="loading">
+    <img src="./assets/cover-wgLIMfsq.jpg" alt="" fetchpriority="high">
+    <div><small>MARITIME SEARCH &amp; RESCUE</small>
+      <h1>STORMBOUND <em>RESCUE</em></h1>
+      <div id="line"><i></i></div>
+      <div id="progress" role="progressbar" aria-label="Loading" aria-valuenow="0">Loading sea charts</div>
+      <div id="failure" role="alert"></div>
+      <button id="retry" hidden>Try again</button><noscript>Enable JavaScript to play.</noscript>
+    </div>
+    <script>
+      const meter=document.getElementById('progress'),retry=document.getElementById('retry')
+      retry.onclick=()=>location.reload()
+      function loadingProgress(percent){
+        meter.style.setProperty('--p', String(percent / 100))
+        meter.setAttribute('aria-valuenow',Math.floor(percent))
+        document.getElementById('line').style.setProperty('--value', percent/100)
+      }
+      function failed(){ document.documentElement.setAttribute('data-boot-error','')
+        meter.hidden=true
+        document.getElementById('failure').textContent='Unable to load. Check your connection and WebGL 2 support.'
+        retry.hidden=false
+      }
+      document.addEventListener('DOMContentLoaded',()=>{ if(!meter.dataset.started) failed() })
+      window.setTimeout(()=>{ if(!document.getElementById('loading').hidden) failed() },45000)
+    </script>
+  </section>
+</body>
+</html>

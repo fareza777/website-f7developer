@@ -19,6 +19,32 @@ export type WebGame = {
 
 export const webGames: WebGame[] = [
   {
+    slug: "stormbound-rescue",
+    name: "Stormbound Rescue",
+    title: ["Stormbound", "Rescue"],
+    genre: "Rescue • Boat simulation",
+    pitch:
+      "Take the helm in a storm. Follow red flares, tow stranded rafts and bring everyone back to the lighthouse.",
+    tip: "Steer toward the red SOS marker. Your winch catches a raft automatically within 21 meters. Use sonar to extend its reach, then follow the green marker home.",
+    controls: [
+      ["W / S", "Throttle / reverse"],
+      ["A / D", "Steer"],
+      ["Space", "Boost"],
+      ["Q / E", "Sonar / next target"],
+      ["Drag / scroll", "Look / zoom"],
+      ["R", "Reset camera"],
+      ["C", "Missions & shipyard"],
+      ["L / M", "Lightning / sound"],
+      ["P / Esc", "Pause"],
+    ],
+    touch:
+      "Push the left stick up to sail and tilt it to steer. Hold the lightning bolt to boost, tap PING for sonar and tap the crosshair to switch targets. Drag to look around or pinch to zoom.",
+    start: "#ocean",
+    ready: "body.at-helm #ocean",
+    playing: "#helm.sailing:not([hidden])",
+    loadingBar: "#progress",
+  },
+  {
     slug: "vesperrift",
     name: "Vesperrift: Demon Hunter FPS",
     title: ["Vesperrift", "Demon Hunter"],

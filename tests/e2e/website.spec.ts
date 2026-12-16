@@ -201,6 +201,7 @@ test("Latest Updates connects four browser guides to the right games", async ({
   const stories = latest.locator(".update-link");
   await expect(stories).toHaveCount(4);
   const slugs = [
+    "stormbound-rescue",
     "vesperrift",
     "core-sweep",
     "volt-core",
@@ -214,7 +215,7 @@ test("Latest Updates connects four browser guides to the right games", async ({
     ),
   ).toEqual(hrefs.slice(0, 4));
   await stories.first().click();
-  await expect(page).toHaveURL(/\/updates\/vesperrift-launch\/$/);
+  await expect(page).toHaveURL(/\/updates\/stormbound-rescue-launch\/$/);
   for (const [i, slug] of slugs.entries()) {
     if (i > 0) await page.goto(hrefs[i]);
     const guide = page.locator(".release-page");
@@ -233,9 +234,9 @@ test("Latest Updates connects four browser guides to the right games", async ({
     );
   }
   await page.getByRole("link", { name: "All updates", exact: true }).click();
-  await expect(page.locator(".update-card")).toHaveCount(9);
+  await expect(page.locator(".update-card")).toHaveCount(slugs.length + 4);
   await page.getByRole("button", { name: "Web releases" }).click();
-  await expect(page.locator(".update-card")).toHaveCount(5);
+  await expect(page.locator(".update-card")).toHaveCount(slugs.length);
   await page
     .getByRole("searchbox", { name: "Search updates" })
     .fill("tower defense");

@@ -1,0 +1,127 @@
+/* The F7 player reserves the phone's safe area outside the frame. */
+:root {
+  --left: var(--rim);
+  --right: var(--rim);
+  --top: var(--pad);
+  --bottom: var(--pad);
+}
+.touch #actions .iconBtn {
+  min-width: 42px;
+  min-height: 42px;
+}
+@media (orientation: portrait) and (max-width: 640px) and (max-height: 650px) {
+  .touch #prompt {
+    left: var(--left);
+    transform: none;
+    width: 110px;
+    max-width: 31vw;
+    padding: 5px;
+    background: #061522ca;
+    border-radius: 7px;
+    text-wrap: balance;
+    line-height: 1.22;
+  }
+}
+@media (max-width: 365px) {
+  .touch #actions {
+    gap: 3px;
+  }
+  .touch #objective {
+    font-size: 17px;
+  }
+  .touch #region {
+    font-size: 10px;
+  }
+  .touch #stick {
+    width: 102px;
+  }
+  .touch #starboard {
+    width: 84px;
+    --gauge: 84px;
+  }
+  .touch #radar {
+    width: 78px;
+  }
+}
+@media (orientation: landscape) and (max-height: 405px) {
+  :root {
+    --pad: 8px;
+    --rim: 10px;
+  }
+  .touch #stick {
+    width: clamp(78px, 31vh, 113px);
+  }
+  .touch #turbo {
+    width: clamp(56px, 21vh, 70px);
+  }
+  .touch #target,
+  .touch #scan {
+    width: 45px;
+    height: 45px;
+    right: calc(var(--right) + clamp(66px, 25vh, 82px));
+  }
+  .touch #scan {
+    bottom: calc(var(--bottom) + 58px);
+  }
+  .touch #portside {
+    top: auto;
+    left: calc(var(--left) + clamp(86px, 33vh, 120px));
+    bottom: var(--bottom);
+    align-items: center;
+    gap: 2px;
+  }
+  .touch #portside #boatStats {
+    position: static;
+    width: 82px;
+  }
+  .touch #radar {
+    order: 2;
+    width: clamp(64px, 24vh, 89px);
+  }
+  .touch #starboard {
+    --gauge: clamp(68px, 24vh, 88px);
+    width: var(--gauge);
+    bottom: calc(var(--bottom) + clamp(64px, 23vh, 78px));
+  }
+  .touch #prompt {
+    bottom: 10px;
+    max-width: 31vw;
+    font-size: 12px;
+  }
+  .touch #toast {
+    top: 28%;
+    bottom: auto;
+    max-width: 36vw;
+  }
+  .touch #wave {
+    top: 9%;
+    bottom: auto;
+    font-size: 14px;
+    width: auto;
+    padding: 4px 10px;
+  }
+}
+@media (orientation: landscape) and (max-height: 268px) {
+  .touch #actions #money,
+  .touch #jet,
+  .touch #unit,
+  .touch #compass {
+    display: none;
+  }
+  .touch #starboard {
+    bottom: 65px;
+  }
+  .touch #velocity {
+    font-size: 21px;
+  }
+  .touch #toast {
+    top: 32%;
+    font-size: 13px;
+  }
+  .touch #wave {
+    top: 4px;
+  }
+  .touch #prompt {
+    max-width: 28vw;
+  }
+}

@@ -110,7 +110,20 @@ test.describe("WebGL player", () => {
       });
       const start = frame.locator(game.start);
       await expect(page.locator("iframe")).toBeInViewport({ ratio: 0.8 });
-      if (game.slug === "sky-paws") {
+      if (game.slug === "stormbound-rescue") {
+        await expect(frame.locator("#objective")).toContainText("Rescue rafts");
+        await frame.locator("#sound").click();
+        expect(
+          await page.evaluate(() => localStorage.getItem("f7:recent")),
+        ).toBeNull();
+        if (mobile) await frame.locator("#turbo").tap();
+        else await page.keyboard.down("w");
+        await expect(frame.locator("#helm")).toHaveClass(/sailing/);
+        await expect(frame.locator("#helm")).not.toHaveAttribute("data-z", "0");
+        if (!mobile) await page.keyboard.up("w");
+        await frame.locator("#pause").click();
+        await expect(frame.locator("[data-act=resume]")).toBeVisible();
+      } else if (game.slug === "sky-paws") {
         if (mobile) {
           await expect(frame.locator("#stick")).toBeInViewport({ ratio: 0.99 });
           await frame.locator("#jump").tap();
@@ -199,17 +212,21 @@ test.describe("WebGL player", () => {
         if (await locked()) await page.keyboard.press("l");
         await expect.poll(locked).toBe(false);
       }
-      if (game === webGames[0]) {
+      if (game === webGames[0] || game.slug === "vesperrift") {
         await page
           .getByRole("button", { name: "Fullscreen", exact: true })
           .click();
         await expect(page.locator(".player")).toHaveClass(/expanded/);
-        if (game.slug === "vesperrift") {
-          const resume = frame.locator("[data-do=resume]");
+        if (game.slug === "vesperrift" || game.slug === "stormbound-rescue") {
+          const rescue = game.slug === "stormbound-rescue";
+          const resume = frame.locator(
+            rescue ? "[data-act=resume]" : "[data-do=resume]",
+          );
           if (mobile) await resume.tap();
           else await resume.click();
-          await expect(frame.locator("#hud")).toBeVisible();
-          if (mobile) await frame.locator("#pad-pause").tap();
+          await expect(frame.locator(rescue ? "#helm" : "#hud")).toBeVisible();
+          if (mobile)
+            await frame.locator(rescue ? "#pause" : "#pad-pause").tap();
           else await page.keyboard.press("p");
           await expect(resume).toBeVisible();
         }

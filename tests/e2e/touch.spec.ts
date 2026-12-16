@@ -2,6 +2,15 @@ import { test, expect, type Page } from "@playwright/test";
 import { webGames, playPath } from "../../src/lib/arcade";
 
 const controls: Record<string, string[]> = {
+  "stormbound-rescue": [
+    "stick",
+    "turbo",
+    "target",
+    "scan",
+    "charts",
+    "sound",
+    "pause",
+  ],
   vesperrift: [
     "#stick",
     "#pad-cast",
@@ -82,6 +91,7 @@ const controls: Record<string, string[]> = {
 };
 
 const menus: Record<string, [string, string]> = {
+  "stormbound-rescue": ["#pause", "[data-act=resume]"],
   vesperrift: ["#pad-pause", "[data-do=resume]"],
   "core-sweep": ["[data-do=pause]", "[data-do=resume]"],
   "volt-core": [".pausebtn", "#pause.on [data-act=resume]"],
@@ -167,11 +177,16 @@ test.describe("touch player", () => {
         });
         const frame = page.frameLocator("iframe");
         const start = frame.locator(game.start);
-        await checkControls(page, [game.start]);
-        await start.tap();
-        if (game.slug === "corebreaker-3d")
-          await expect(start).toHaveClass(/active/);
-        else await expect(start).toBeHidden();
+        if (game.slug === "stormbound-rescue") {
+          await frame.locator("#turbo").tap();
+          await expect(frame.locator("#helm")).toHaveClass(/sailing/);
+        } else {
+          await checkControls(page, [game.start]);
+          await start.tap();
+          if (game.slug === "corebreaker-3d")
+            await expect(start).toHaveClass(/active/);
+          else await expect(start).toBeHidden();
+        }
         const ids = controls[game.slug];
         const shot = async (name: string) => {
           await checkControls(page, ids);

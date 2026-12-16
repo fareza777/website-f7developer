@@ -24,6 +24,7 @@ export function checkPublishedRoutes(root) {
     "mutant-meltdown",
     "flareguard",
     "vesperrift",
+    "stormbound-rescue",
   ];
   const games = [
     ...launches,
