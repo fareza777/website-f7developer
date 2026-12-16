@@ -61,6 +61,6 @@ export function checkPublishedRoutes(root) {
   }
   for (const slug of launches)
     requireRoute(`/updates/${slug}-launch/`, archive);
-  for (const slug of ["tidynooks", "squishy-drops"])
+  for (const slug of ["tidynooks", "squishy-drops", "fix-harbor"])
     requireRoute(`/privacy/${slug}/`);
 }

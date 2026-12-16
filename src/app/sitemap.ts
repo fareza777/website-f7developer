@@ -18,6 +18,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy/",
     "/privacy/tidynooks/",
     "/privacy/squishy-drops/",
+    "/privacy/fix-harbor/",
   ];
   return [
     ...pages.map((path) => ({ url: new URL(path, siteOrigin).href })),
