@@ -21,6 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy/fix-harbor/",
     "/privacy/woolvista/",
     "/privacy/idle-blacksmith/",
+    "/privacy/galegrid/",
   ];
   return [
     ...pages.map((path) => ({ url: new URL(path, siteOrigin).href })),
