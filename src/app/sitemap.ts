@@ -22,6 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy/woolvista/",
     "/privacy/idle-blacksmith/",
     "/privacy/galegrid/",
+    "/privacy/chromafx/",
   ];
   return [
     ...pages.map((path) => ({ url: new URL(path, siteOrigin).href })),

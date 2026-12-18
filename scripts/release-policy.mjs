@@ -69,6 +69,7 @@ export function checkPublishedRoutes(root) {
     "woolvista",
     "idle-blacksmith",
     "galegrid",
+    "chromafx",
   ])
     requireRoute(`/privacy/${slug}/`);
 }
