@@ -178,6 +178,31 @@ test.describe("WebGL player", () => {
         path: `artifacts/played-${game.slug}-${testInfo.project.name}.jpg`,
         scale: "css",
       });
+      if (game.slug === "dreadbell") {
+        await expect(frame.locator("#hud")).toBeVisible();
+        expect(
+          await frame
+            .locator("#scene")
+            .evaluate((el) => !!(el as HTMLCanvasElement).getContext("webgl2")),
+        ).toBeTruthy();
+        if (!mobile) {
+          await page.keyboard.press("p");
+          await expect(frame.locator("#panel")).toContainText(
+            "Drowned Causeway",
+          );
+          await expect
+            .poll(() =>
+              frame
+                .locator("#scene")
+                .evaluate((el) => !el.ownerDocument.pointerLockElement),
+            )
+            .toBe(true);
+          await frame.getByRole("button", { name: "Resume" }).click();
+          await expect(frame.locator("#hud")).toBeVisible();
+          await page.keyboard.press("p");
+          await expect(frame.locator("#menu")).toBeVisible();
+        }
+      }
       if (game.slug === "vesperrift") {
         const hud = frame.locator("#hud");
         const locked = () =>

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0b0f12" />
+    <title>Dreadbell: Knight Action RPG</title>
+    <link rel="preload" as="image" href="./vesper.webp" />
+    <link rel="icon" href="./favicon.png" type="image/png" />
+    <script type="module" crossorigin src="./assets/index-CwjBM92a.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-BBTxQBV1.css">
+  <link rel="apple-touch-icon" href="./touch.png" />
+    <style>
+      #menu.title h1 { display:block; width:100%; max-width:82vh; background:none; line-height:0; margin:0; filter:drop-shadow(0 4px 10px #000b) }
+      #menu.title h1 img { width:100%; height:auto }
+      #menu.title .crest { display:none }
+      #menu.title .rule { margin:1.18rem auto 1.6rem }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <g id="ray">
+          <path d="M50 3l2 18-2 4-2-4Z" fill="currentColor" />
+          <path d="M50 10v13" transform="rotate(11.25 50 50)" />
+        </g>
+        <g id="rays">
+          <use href="#ray" />
+          <use href="#ray" transform="rotate(22.5 50 50)" />
+          <use href="#ray" transform="rotate(45 50 50)" />
+          <use href="#ray" transform="rotate(67.5 50 50)" />
+        </g>
+        <symbol id="seal" viewBox="0 0 100 108" stroke="currentColor" fill="none">
+          <use href="#rays" />
+          <use href="#rays" transform="rotate(90 50 50)" />
+          <use href="#rays" transform="rotate(180 50 50)" />
+          <use href="#rays" transform="rotate(270 50 50)" />
+          <circle cx="50" cy="50" r="25" />
+          <circle cx="50" cy="50" r="21" />
+          <path d="M50 3L54 43 68 48 54 52 50 105 46 52 32 48 46 43Z" fill="currentColor" />
+          <path d="m31 56 19 22 19-22-19 14Z" />
+        </symbol>
+        <symbol id="vial" viewBox="0 0 56 64" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 5h14v6H21zM23 11v10c-2 6-13 9-13 21 0 22 36 22 36 0 0-12-11-15-13-21V11Z" />
+          <path fill="#e3933b" d="M15 38q6-4 13 0t13-1c7 24-34 24-26 1Z" />
+          <path d="M17 24h22M20 20h16" />
+        </symbol>
+      </defs>
+    </svg>
+    <main>
+      <canvas id="scene" aria-label="Dreadbell game"></canvas>
+      <div id="shade"></div>
+      <div id="hud" hidden>
+        <div class="meters">
+          <svg><use href="#seal" /></svg>
+          <div>
+            <div class="gauge health"><i></i><b></b></div>
+            <div class="gauge stamina"><b></b></div>
+            <div id="level"></div>
+          </div>
+        </div>
+        <div id="quest"></div>
+        <div id="radar" hidden></div>
+        <div id="interact"></div>
+        <div id="arts"></div>
+        <div id="supplies">
+          <svg><use href="#vial" /></svg><span id="count"></span><kbd>R</kbd>
+        </div>
+        <div id="keytips"></div>
+        <div id="foe">
+          <span></span>
+          <div class="gauge"><i></i><b></b></div>
+          <div class="stance"></div>
+        </div>
+        <div id="lock"></div>
+        <div id="boss">
+          <span></span>
+          <div class="gauge"><i></i><b></b></div>
+          <div class="stance"></div>
+        </div>
+        <div id="notice"></div>
+        <div id="banner"></div>
+      </div>
+      <section id="menu" class="title">
+        <div class="ash"></div>
+        <div id="panel">
+          <svg class="crest"><use href="#seal" /></svg>
+          <h1><img src="./dreadbell.svg" alt="Dreadbell: Knight Action RPG" /></h1>
+          <div class="rule"></div>
+          <nav id="options"><div class="loading">Awakening the tide</div></nav>
+        </div>
+        <footer>
+          <span><kbd>↑</kbd> <kbd>↓</kbd> Select &nbsp; <kbd>Enter</kbd> Confirm</span
+          ><button id="sound" aria-label="Mute sound"></button>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>

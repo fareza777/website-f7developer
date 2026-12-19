@@ -14,6 +14,7 @@ For games with alternative start buttons, set `playing` to a selector that only 
 
 | Player path | Standalone distribution |
 | --- | --- |
+| /play/dreadbell/ | Dreadbell: Knight Action RPG, game revision 59bc31f. Run `node scripts/dreadbell/build.mjs "<game checkout>" "<Dreadbell-CrazyGames kit>"` with the game dependencies installed. The kit defaults to `release/Dreadbell-CrazyGames` in the checkout. Desktop WebGL 2 with keyboard and mouse, local `dreadbell.progress.1` saves and no portal SDK. |
 | /play/stormbound-rescue/ | Stormbound Rescue 2.0, 7991424. With the game's dependencies installed, run `node scripts/stormbound-rescue/build.mjs "C:\Storm Passage"` from this website. The browser build includes two texture tiers, local licenses and the original `stormbound.rescue.v1` save. The first sailing input starts the mission. |
 | /play/vesperrift/ | Vesperrift 1.2, ad68d17. Run `node scripts/vesperrift/build.mjs "D:\Witchfire Clone"` with the game's dependencies installed. The F7 build adds touch controls, skips the portal SDK, uses the player's fullscreen control and keeps the original `vesperrift.v1` browser save. |
 | /play/core-sweep/ | Core Sweep, 1a88fbe. Local storage only. Omit the dynamic CrazyGames script and ads from the platform adapter. |

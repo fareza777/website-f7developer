@@ -30,6 +30,24 @@ export function updateName(update: Update) {
 
 export const updates: Update[] = [
   {
+    slug: "dreadbell-launch",
+    title: "How to survive your first duel in Dreadbell",
+    category: "Web releases",
+    date: "2026-12-20",
+    game: subject(webGames, "dreadbell"),
+    summary:
+      "The first of six missing bells lies in King Orsain’s broken crown. Learn when to parry, when to roll and where to look for a shortcut to his castle.",
+    paragraphs: [
+      "Choose New game and follow the gold route across the causeway. Press Q to keep your opponent in view. Watch the blade as it rises. Tap the right mouse button just before it lands, then press F to hit back while the guardian is exposed.",
+      "When the ground lights up, roll through the shockwave. A close dodge restores stamina and gives your next strike more power. Once the road opens, press M to look for a side path. The dungeon hides a shortcut for knights who light both fires and defeat its warden.",
+    ],
+    tips: [
+      "A third quick strike costs stamina. Stop after two if you need room to dodge.",
+      "Heavy strikes fill the gold bar under an enemy’s health. When their stance breaks, make the next hit count.",
+      "Choose a blessing after a story duel to save your checkpoint. Return in the same browser profile to continue.",
+    ],
+  },
+  {
     slug: "sunspire-idle-rpg-launch",
     title: "Thirteen skills, seven bosses, and a frontier forge",
     category: "Web releases",

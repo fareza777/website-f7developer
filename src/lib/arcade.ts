@@ -19,6 +19,34 @@ export type WebGame = {
 
 export const webGames: WebGame[] = [
   {
+    slug: "dreadbell",
+    name: "Dreadbell: Knight Action RPG",
+    title: ["Dreadbell", "Knight Action RPG"],
+    genre: "Dark fantasy • Action RPG",
+    pitch:
+      "Six bells have fallen silent. Cross a drowned kingdom, parry its guardians and reclaim the first bell from a broken crown.",
+    tip: "Wait for the blade to fall, then tap guard. A parry leaves the guardian open for one heavy strike. Save enough stamina to roll through the next shockwave.",
+    controls: [
+      ["WASD / mouse", "Move / look"],
+      ["Shift / C", "Sprint / walk"],
+      ["Left click / J", "Quick strike"],
+      ["F / K", "Heavy strike"],
+      ["Right click / L", "Hold to guard, tap to parry"],
+      ["Space", "Roll"],
+      ["Q / middle click", "Lock on / release target"],
+      ["R / E", "Heal / interact"],
+      ["M / Tab", "Local map / world atlas"],
+      ["G / 1–3", "Skills / use an unlocked art"],
+      ["Esc / P", "Pause"],
+    ],
+    desktop:
+      "Play on a computer with a keyboard, mouse and WebGL 2. Choose New game to begin or Continue to return to your last checkpoint.",
+    pointerHint: "Press P to pause and release the cursor",
+    start: "#menu.title #options button:first-child",
+    ready: "#menu.title #options button",
+    playing: "#hud:not([hidden])",
+  },
+  {
     slug: "sunspire-idle-rpg",
     name: "Sunspire Idle RPG",
     title: ["Sunspire", "Idle RPG"],
