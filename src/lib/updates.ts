@@ -30,6 +30,24 @@ export function updateName(update: Update) {
 
 export const updates: Update[] = [
   {
+    slug: "sunspire-idle-rpg-launch",
+    title: "Thirteen skills, seven bosses, and a frontier forge",
+    category: "Web releases",
+    date: "2026-12-19",
+    game: subject(webGames, "sunspire-idle-rpg"),
+    summary:
+      "Sunspire Idle RPG is live in your browser. Mine rare veins, smith Damascus and Sun-Steel gear, trade in the bazaar, and challenge seven bosses up to Level 99.",
+    paragraphs: [
+      "Start at Sunspire Harbor with 120 GP and a bronze blade. Every skill feeds into the next: quarry ore in the cavern, smelt ingots at the foundry, cook reef catches for combat rations, and chart coastal routes in Cartography for permanent bonuses.",
+      "Seven escalating combat zones lead from Sandstone Pass to the Level 99 Sunspire Grand Sanctum. Every zone ends with a dedicated Boss that unleashes a heavy Special Attack every third strike—invest your gold wisely into Vault slots, Masterwork Tools, and Auto-Eat tiers to claim their Legendary Relics.",
+    ],
+    tips: [
+      "Check the bottom telemetry bar for live XP/hr, GP/hr, and time-to-level across every skill.",
+      "Watch the boss charge counter (0/3 to 2/3) and keep high-tier cooked food ready before challenging Zone Bosses.",
+      "Your progress autosaves locally and calculates up to 12 hours of offline progress when you return.",
+    ],
+  },
+  {
     slug: "stormbound-rescue-launch",
     title: "Your first rescue on the Storm Coast",
     category: "Web releases",

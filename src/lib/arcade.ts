@@ -19,6 +19,26 @@ export type WebGame = {
 
 export const webGames: WebGame[] = [
   {
+    slug: "sunspire-idle-rpg",
+    name: "Sunspire Idle RPG",
+    title: ["Sunspire", "Idle RPG"],
+    genre: "Idle • RPG",
+    pitch:
+      "Master 13 interconnected skills, forge Sun-Steel gear and challenge seven towering bosses across the Sunspire Frontier—with real-time telemetry and offline progress.",
+    tip: "Start by mining Copper and Tin to smelt Bronze Ingots, cook Spiced Sardines for healing, and watch each Boss Special charge bar (0/3 to 2/3) before their heavy strike lands.",
+    controls: [
+      ["Click / Tap", "Switch skills, gather, craft & fight"],
+      ["Enter", "Eat equipped food in Combat or Trading"],
+      ["Space", "Pause / resume active Combat"],
+      ["Esc", "Close open modal or guide"],
+    ],
+    touch:
+      "Tap any skill on the left rail to start mining, fishing, crafting or boss combat. Tap Eat during battle to heal, and switch Light or Dark theme from the top bar.",
+    start: "#root",
+    ready: ".game-shell",
+    directInput: true,
+  },
+  {
     slug: "stormbound-rescue",
     name: "Stormbound Rescue",
     title: ["Stormbound", "Rescue"],

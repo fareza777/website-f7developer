@@ -25,6 +25,7 @@ export function checkPublishedRoutes(root) {
     "flareguard",
     "vesperrift",
     "stormbound-rescue",
+    "sunspire-idle-rpg",
   ];
   const games = [
     ...launches,
