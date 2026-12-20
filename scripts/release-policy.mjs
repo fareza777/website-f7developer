@@ -28,6 +28,7 @@ export function checkPublishedRoutes(root) {
     "sunspire-idle-rpg",
     "dreadbell",
     "blacktide",
+    "solar-raft",
   ];
   const games = [
     ...launches,

@@ -30,6 +30,24 @@ export function updateName(update: Update) {
 
 export const updates: Update[] = [
   {
+    slug: "solar-raft-launch",
+    title: "Reach your first lighthouse in Solar Raft",
+    category: "Web releases",
+    date: "2026-12-20",
+    game: subject(webGames, "solar-raft"),
+    summary:
+      "A copper crate is drifting next to a reef. A blue barrel is within easy reach. Check your water before you decide where to cast.",
+    paragraphs: [
+      "Start with four wooden decks and a salvage hook. Aim at a floating crate and hold until the ring turns gold. Release to reel it in. Three catches finish your first contract and give you enough extra timber to start expanding.",
+      "The first lighthouse is 165 meters away. Watch for the squall warning and decide whether to steer clear or collect rain. At the crossing, open Claim upgrade to choose a longer line, a supply cache or a larger water reserve.",
+    ],
+    tips: [
+      "A bumper protects its own deck and the four cells that share an edge with it. Replace it after a strike.",
+      "Put a catch net on an outside deck where cargo drifts past. A winch helps you reach the copper crates beside the rocks.",
+      "Finish two contracts to earn the Rigger rank. Open the voyage log to change your sail color. Choose Save & return to title from the pause menu to continue in the same browser.",
+    ],
+  },
+  {
     slug: "blacktide-launch",
     title: "How to survive Hydroponics in BLACKTIDE",
     category: "Web releases",

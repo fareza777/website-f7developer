@@ -19,6 +19,29 @@ export type WebGame = {
 
 export const webGames: WebGame[] = [
   {
+    slug: "solar-raft",
+    name: "Solar Raft: Salt Horizon",
+    title: ["Solar Raft", "Salt Horizon"],
+    genre: "Survival • Raft building",
+    pitch:
+      "Cast your hook for copper, build a floating workshop and steer past reefs. Can you reach the next lighthouse before your water runs out?",
+    tip: "Hook a blue barrel for fresh water. Fit a bumper to the leading edge before you steer close to a reef for its copper crate.",
+    controls: [
+      ["WASD", "Walk on the raft"],
+      ["Hold left click", "Aim and release to cast"],
+      ["Q / E", "Steer left or right"],
+      ["B", "Open or close build mode"],
+      ["R / 1–6", "Switch tabs / choose a recipe"],
+      ["Click", "Build on a highlighted cell"],
+      ["Esc", "Close build mode or pause"],
+    ],
+    touch:
+      "Move with the left stick and hold the arrows to steer. Drag over salvage and lift when the ring turns gold. Tap Build, choose a recipe and tap a highlighted cell. Open the contract below the distance counter to claim lighthouse supplies.",
+    start: "#start",
+    ready: "#title:not([hidden]) #start",
+    playing: "#hud:not([hidden])",
+  },
+  {
     slug: "dreadbell",
     name: "Dreadbell: Knight Action RPG",
     title: ["Dreadbell", "Knight Action RPG"],

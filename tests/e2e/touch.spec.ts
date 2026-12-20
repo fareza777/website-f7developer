@@ -2,6 +2,15 @@ import { test, expect, type Page } from "@playwright/test";
 import { webGames, playPath } from "../../src/lib/arcade";
 
 const controls: Record<string, string[]> = {
+  "solar-raft": [
+    "stick",
+    "port",
+    "starboard",
+    "build",
+    "contract",
+    "settings",
+    "sound",
+  ],
   blacktide: [
     "pad-stick",
     "pad-lamp",
@@ -114,6 +123,7 @@ const controls: Record<string, string[]> = {
 };
 
 const menus: Record<string, [string, string]> = {
+  "solar-raft": ["#settings", "#actions button:first-child"],
   blacktide: ["#pad-pause", "#overlay.pause #choices button:first-child"],
   dreadbell: ["#db-pause", "#menu:not([hidden]) #options button:first-child"],
   "stormbound-rescue": ["#pause", "[data-act=resume]"],

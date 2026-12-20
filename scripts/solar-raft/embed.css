@@ -1,0 +1,55 @@
+/* The player frame reserves space for F7's own toolbar. */
+#contract {
+  min-height: 32px;
+}
+@media (max-height: 350px) and (min-aspect-ratio: 1.4) {
+  :root {
+    --pad: 7px;
+    --round: 36px;
+  }
+  #steer {
+    bottom: 56px;
+  }
+  #stick {
+    width: 72px;
+    height: 72px;
+    bottom: 10px;
+    left: 10px;
+  }
+  #notice,
+  #warn {
+    font-size: 12px;
+    padding: 3px 9px;
+  }
+  #notice {
+    top: 85px;
+  }
+  #warn {
+    top: 112px;
+  }
+  #sheet section {
+    padding: 12px 18px;
+  }
+  #sheet h2 {
+    margin-bottom: 4px;
+    font-size: 23px;
+  }
+  #body label {
+    padding: 3px 0;
+  }
+  #body p {
+    margin: 5px auto;
+  }
+  #actions {
+    margin-top: 7px;
+    gap: 6px;
+    grid-template-columns: 1fr 1fr;
+  }
+  #actions button {
+    font-size: 13px;
+    padding: 5px;
+  }
+  #actions button:only-child {
+    grid-column: span 2;
+  }
+}

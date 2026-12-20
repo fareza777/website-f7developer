@@ -205,6 +205,23 @@ test.describe("WebGL player", () => {
         path: `artifacts/played-${game.slug}-${testInfo.project.name}.jpg`,
         scale: "css",
       });
+      if (game.slug === "solar-raft") {
+        await expect(frame.locator("#hud")).toBeVisible();
+        await expect(frame.locator("#meters")).not.toHaveText("0 m");
+        await frame.locator("#build").click();
+        await frame.locator("#advanced").click();
+        await expect(frame.locator("#parts [data-k]:visible")).toHaveCount(6);
+        await frame.locator("#exitbuild").click();
+        await frame.locator("#settings").click();
+        await frame.getByRole("button", { name: /Save & return/ }).click();
+        await expect(start).toContainText("CONTINUE");
+        await page.reload();
+        await expect(page.locator("iframe")).toHaveAttribute("tabindex", "0", { timeout: 45000 });
+        await expect(start).toContainText("CONTINUE");
+        await start.click();
+        await expect(frame.locator("#hud")).toBeVisible();
+        await expect(frame.locator("#meters")).not.toHaveText("0 m");
+      }
       if (game.slug === "blacktide") {
         const canvas = frame.locator("#surface");
         await expect(frame.locator("#game")).toBeVisible();
