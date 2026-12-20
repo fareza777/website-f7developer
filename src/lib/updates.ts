@@ -38,7 +38,7 @@ export const updates: Update[] = [
     summary:
       "The first of six missing bells lies in King Orsain’s broken crown. Learn when to parry, when to roll and where to look for a shortcut to his castle.",
     paragraphs: [
-      "Choose New game and follow the gold route across the causeway. Press Q to keep your opponent in view. Watch the blade as it rises. Tap the right mouse button just before it lands, then press F to hit back while the guardian is exposed.",
+      "Choose New game and follow the gold route across the causeway. Lock on with Q or tap Lock on your phone. Watch the blade as it rises. Right-click or tap Guard just before it lands, then press F or tap Heavy while the guardian is exposed.",
       "When the ground lights up, roll through the shockwave. A close dodge restores stamina and gives your next strike more power. Once the road opens, press M to look for a side path. The dungeon hides a shortcut for knights who light both fires and defeat its warden.",
     ],
     tips: [

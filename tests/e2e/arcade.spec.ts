@@ -70,6 +70,12 @@ test.describe("WebGL player", () => {
           : { width: 1024, height: 760 },
       );
       const errors: string[] = [];
+      if (game.slug === "dreadbell" && testInfo.project.name === "desktop") {
+        // A desktop may also have a touchscreen. It should retain its mouse controls.
+        await page.addInitScript(() => {
+          Object.defineProperty(navigator, "maxTouchPoints", { value: 10 });
+        });
+      }
       page.on("request", (request) => {
         if (!baseURL || !/^https?:/.test(request.url())) return;
         const url = new URL(request.url());
@@ -109,6 +115,19 @@ test.describe("WebGL player", () => {
         timeout: 90000,
       });
       const start = frame.locator(game.start);
+      if (game.slug === "dreadbell") {
+        await expect(frame.locator("#db-pad")).toHaveCount(mobile ? 1 : 0);
+        await expect(frame.locator("#db-stick")).toHaveCount(mobile ? 1 : 0);
+        expect(
+          await frame
+            .locator("body")
+            .evaluate((el) =>
+              el.ownerDocument
+                .defaultView!.performance.getEntriesByType("resource")
+                .some((r) => /\.(glb|ogg)$|\/view-[\w-]+\.js$/.test(r.name)),
+            ),
+        ).toBe(false);
+      }
       await expect(page.locator("iframe")).toBeInViewport({ ratio: 0.8 });
       if (game.slug === "stormbound-rescue") {
         await expect(frame.locator("#objective")).toContainText("Rescue rafts");
@@ -144,6 +163,14 @@ test.describe("WebGL player", () => {
         await expect(start).toBeVisible();
         if (mobile) await start.tap();
         else await start.click();
+        if (game.slug === "dreadbell") {
+          await expect(frame.locator("#hud")).toBeVisible({ timeout: 90000 });
+          // WebGL compiles the first scene after the HUD opens.
+          await expect(frame.locator("#quest small").first()).toHaveText(
+            "The Toll Keeper",
+            { timeout: 30000 },
+          );
+        }
         if (game.slug === "corebreaker-3d")
           await expect(start).toHaveClass(/active/, { timeout: 15000 });
         else await expect(start).toBeHidden({ timeout: 15000 });

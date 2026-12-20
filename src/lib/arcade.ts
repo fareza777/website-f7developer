@@ -39,8 +39,8 @@ export const webGames: WebGame[] = [
       ["G / 1–3", "Skills / use an unlocked art"],
       ["Esc / P", "Pause"],
     ],
-    desktop:
-      "Play on a computer with a keyboard, mouse and WebGL 2. Choose New game to begin or Continue to return to your last checkpoint.",
+    touch:
+      "Drag the left stick to move and push to the rim to sprint. Swipe the scene to aim. Tap the sword to strike or hold the shield to guard. Tap the flask to heal. Use the map to travel and pause to upgrade skills.",
     pointerHint: "Press P to pause and release the cursor",
     start: "#menu.title #options button:first-child",
     ready: "#menu.title #options button",

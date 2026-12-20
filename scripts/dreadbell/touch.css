@@ -1,0 +1,430 @@
+/* Only the play surface captures gestures. Long quest lists stay scrollable. */
+html.db-touch,
+html.db-touch:has(.book) {
+  --key: clamp(41px, min(13.3vw, 14.5vh), 62px);
+  --edge: clamp(8px, 2.6vmin, 18px);
+  --small: clamp(36px, 10vmin, 49px);
+  font-size: clamp(13px, 2.8vmin, 17px);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.db-touch #scene,
+.db-touch #hud {
+  touch-action: none;
+}
+.db-touch #pad,
+.db-touch #hud button,
+.db-touch #db-stick,
+.db-touch #supplies,
+.db-touch #interact.nearby,
+.db-touch #arts div {
+  pointer-events: auto;
+  touch-action: none;
+}
+.db-touch #hud svg {
+  pointer-events: none;
+}
+.db-touch #hud .db-button,
+.db-touch #supplies,
+#db-stick {
+  position: absolute;
+  width: var(--key);
+  height: var(--key);
+  color: #fff0c8;
+  background: radial-gradient(ellipse at 38% 32%, #32302ac4, #0a111bd6 75%);
+  border: 1px solid #cda979cc;
+  border-radius: 50%;
+  padding: 0;
+  box-shadow:
+    0 2px 6px #04070999,
+    inset 0 0 0 2px #16171aaa,
+    inset 0 0 0 3px #edd2a234;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+}
+.db-touch #hud .db-button svg {
+  width: 47%;
+  height: 46%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.db-button span {
+  font: 600 clamp(8px, 2.15vmin, 10.5px)/1.15 system-ui;
+  letter-spacing: 0.018em;
+}
+.db-touch #hud .db-button.held,
+.db-touch #supplies.held,
+.db-touch #arts div:active {
+  color: white;
+  background: #703526ce;
+  border-color: #ffdf91;
+  box-shadow:
+    0 0 12px #f3b5637a,
+    inset 0 0 7px #ffba739c;
+}
+#db-stick {
+  width: calc(2.08 * var(--key));
+  height: calc(2.08 * var(--key));
+  left: calc(var(--edge) + 0.25 * var(--key));
+  bottom: calc(1.5 * var(--edge));
+  background: radial-gradient(
+    #14202a99 0 36%,
+    #0b101865 37% 65%,
+    #e6c78530 66%
+  );
+  border-color: #ddbe8988;
+}
+#db-stick:before {
+  content: "";
+  width: 12%;
+  height: 12%;
+  position: absolute;
+  top: 8%;
+  border-top: 2px solid #ffdfa5af;
+  border-left: 2px solid #ffdfa5af;
+  transform: rotate(45deg);
+}
+#db-stick i {
+  width: 42%;
+  height: 42%;
+  background: radial-gradient(ellipse at 40% 25%, #d8c3a2bf, #544533e0);
+  border: 1px solid #f7d7a1;
+  border-radius: 50%;
+  box-shadow: 0 3px 5px #0009;
+}
+#db-stick.sprinting {
+  border-color: #ffda94;
+  box-shadow: 0 0 10px #f1be5aa6;
+}
+.db-touch #hud #db-strike {
+  width: calc(1.22 * var(--key));
+  height: calc(1.22 * var(--key));
+  border-color: #ffdc91;
+  background-color: #7d3425;
+}
+.db-touch #hud #db-strike.held {
+  background: #a0482a;
+}
+#db-strike {
+  right: var(--edge);
+  bottom: var(--edge);
+}
+#db-guard {
+  right: calc(var(--edge) + 1.35 * var(--key));
+  bottom: var(--edge);
+}
+#db-heavy {
+  right: var(--edge);
+  bottom: calc(var(--edge) + 1.36 * var(--key));
+}
+#db-roll {
+  right: calc(var(--edge) + 1.3 * var(--key));
+  bottom: calc(var(--edge) + 1.3 * var(--key));
+}
+#db-lock {
+  right: calc(var(--edge) + 2.45 * var(--key));
+  bottom: calc(var(--edge) + 0.35 * var(--key));
+}
+.db-touch #hud #db-map,
+.db-touch #hud #db-pause {
+  width: var(--small);
+  height: var(--small);
+  top: var(--edge);
+  right: var(--edge);
+}
+.db-touch #hud #db-map {
+  right: calc(var(--edge) + var(--small) + 7px);
+}
+#db-map span,
+#db-pause span,
+.db-touch #supplies kbd,
+.db-touch #keytips,
+.db-touch #quest small:last-child,
+.db-touch #arts kbd,
+.db-touch footer span {
+  display: none;
+}
+.db-touch #supplies {
+  bottom: calc(1.5 * var(--edge) + 2.22 * var(--key));
+  left: var(--edge);
+  width: var(--small);
+  height: var(--small);
+  flex-direction: row;
+  gap: 1px;
+}
+.db-touch #supplies svg {
+  width: 49%;
+  height: 70%;
+}
+.db-touch #count {
+  font-size: 13px;
+}
+.db-touch .meters {
+  top: var(--edge);
+  left: var(--edge);
+}
+.db-touch .meters svg {
+  width: 30px;
+  height: 30px;
+}
+.db-touch .meters .gauge {
+  height: 7px;
+  width: min(35vw, 215px);
+}
+.db-touch #level {
+  font:
+    11px/1.1 "EB Garamond",
+    serif;
+  letter-spacing: 0;
+  margin-top: 2px;
+}
+.db-touch #quest {
+  top: calc(var(--edge) + 39px);
+  left: var(--edge);
+  text-align: left;
+  font-size: 10px;
+  max-width: 47vw;
+  line-height: 1.25;
+  letter-spacing: 0.015em;
+}
+.db-touch #quest small {
+  text-align: left;
+  font-size: 12px;
+  margin-top: 1px;
+}
+.db-touch #radar {
+  right: var(--edge);
+  top: calc(var(--edge) + var(--small) + 11px);
+  font-size: 10px;
+  max-width: 25vw;
+}
+.db-touch #radar svg {
+  width: clamp(43px, 15vmin, 78px);
+  height: clamp(43px, 15vmin, 78px);
+}
+.db-touch #arts {
+  right: auto;
+  left: calc(var(--edge) + var(--small) + 5px);
+  bottom: calc(1.5 * var(--edge) + 2.22 * var(--key));
+  gap: 4px;
+}
+.db-touch #arts div {
+  width: var(--small);
+  height: var(--small);
+}
+.db-touch #interact,
+.db-touch #notice {
+  font-size: 13px;
+  white-space: normal;
+  max-width: 56vw;
+  line-height: 1.15;
+  text-align: center;
+  padding: 5px;
+  width: max-content;
+  bottom: calc(var(--edge) + 3.2 * var(--key));
+}
+.db-touch #notice {
+  bottom: 63%;
+}
+.db-touch #interact.nearby {
+  border: 1px solid #e8cd8d;
+  background: #1a1b1ada;
+  padding: 9px 12px;
+  border-radius: 5px;
+  min-height: 36px;
+}
+.db-touch #banner {
+  top: 27%;
+  font-size: clamp(14px, 4.4vw, 27px);
+}
+.db-touch #boss {
+  top: 18%;
+  bottom: auto;
+  font-size: 12px;
+}
+.db-touch #boss .gauge {
+  width: min(55vw, 400px);
+}
+.db-touch #menu {
+  overflow: auto;
+  overscroll-behavior: contain;
+  align-items: flex-start;
+  touch-action: pan-y;
+}
+.db-touch #menu #panel {
+  margin-block: auto;
+  padding-block: 10px;
+  flex-shrink: 0;
+}
+.db-touch #menu:not(.title) footer {
+  display: none;
+}
+.db-touch #menu.title footer {
+  inset: auto 10px 9px auto;
+}
+.db-touch #sound {
+  width: 36px;
+  height: 36px;
+}
+.db-touch #menu nav {
+  gap: 2px;
+}
+.db-touch #menu nav button {
+  min-height: 36px;
+  font-size: 14px;
+  padding: 5px 8px;
+}
+.db-touch #menu:not(.title) .crest {
+  display: none;
+}
+.db-touch #menu:not(.title) h2 {
+  font-size: 1.5rem;
+}
+.db-touch #menu:not(.title) .rule {
+  margin: 10px 0;
+}
+.db-touch #panel p {
+  line-height: 1.25;
+}
+.db-touch #menu .rule {
+  margin: 13px auto;
+}
+.db-touch #menu.book nav {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  background: #0e151af7;
+  gap: 2px;
+  padding: 3px 0;
+  flex-wrap: wrap;
+}
+.db-touch #menu.book nav button {
+  padding-inline: 8px;
+  font-size: 12px;
+  flex: 1;
+}
+.db-touch #menu.book .folio {
+  height: auto;
+  align-items: stretch;
+}
+.db-touch .chart,
+.db-touch .local-chart {
+  min-height: 235px;
+}
+.db-touch .map-target,
+.db-touch .excursions button {
+  min-height: 35px;
+}
+.db-touch #panel .entries {
+  box-sizing: border-box;
+  padding: 8px;
+}
+.db-touch .bookhead {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.db-touch .pin {
+  font-size: 10px;
+}
+@media (orientation: portrait) {
+  .db-touch #menu.title {
+    background-position: 72% center;
+  }
+  .db-touch #menu.title #panel {
+    padding: 30vh 0 0;
+    width: 94%;
+    margin-inline: auto;
+  }
+  .db-touch #menu.title:before {
+    background: linear-gradient(transparent 14%, #04080ea8 45%, #04080efc);
+  }
+  .db-touch #menu.title nav {
+    width: 75%;
+  }
+  .db-touch #menu.title nav button {
+    min-height: 41px;
+  }
+  .db-touch .folio,
+  .db-touch .branches {
+    flex-direction: column;
+    gap: 7px;
+  }
+  .db-touch .entries,
+  .db-touch .branches section {
+    width: 100%;
+    flex: auto;
+  }
+  .db-touch .book #panel {
+    width: 95vw;
+  }
+  .db-touch .local-chart,
+  .db-touch .chart {
+    flex: none;
+    width: 100%;
+    height: clamp(235px, 40vh, 380px);
+  }
+  .db-touch .grid {
+    grid-template-columns: 1fr;
+  }
+  .db-touch #menu.book .bookhead h2 {
+    font-size: 1.15rem;
+  }
+}
+@media (orientation: landscape) {
+  .db-touch #hud #interact {
+    bottom: 6px;
+    max-width: 38vw;
+  }
+  .db-touch #notice {
+    bottom: 19%;
+  }
+  .db-touch #boss {
+    top: 4px;
+  }
+  .db-touch #boss .gauge {
+    width: 37vw;
+  }
+  .db-touch #banner {
+    top: 26%;
+    font-size: clamp(14px, 4.2vh, 26px);
+  }
+  .db-touch #menu:not(.title):not(.book) nav {
+    grid-template-columns: repeat(2, 1fr);
+    min-width: 62vw;
+  }
+  .db-touch #menu:not(.title):not(.book) nav button:only-child {
+    grid-column: 1/-1;
+  }
+}
+@media (max-height: 330px) {
+  .db-touch #menu.title #panel {
+    padding-block: 5px;
+  }
+  .db-touch #menu.title h1 {
+    max-width: 53vh;
+  }
+  .db-touch #menu.title .rule {
+    margin: 5px auto;
+  }
+  .db-touch #menu.title nav button {
+    min-height: 32px;
+    font-size: 13px;
+    padding: 3px;
+  }
+  .db-touch #radar {
+    font-size: 0;
+  }
+  .db-touch #hud #interact {
+    max-width: 32vw;
+    left: 46%;
+  }
+  .db-touch #quest {
+    font-size: 9px;
+  }
+}

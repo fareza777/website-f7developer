@@ -2,6 +2,17 @@ import { test, expect, type Page } from "@playwright/test";
 import { webGames, playPath } from "../../src/lib/arcade";
 
 const controls: Record<string, string[]> = {
+  dreadbell: [
+    "db-stick",
+    "db-guard",
+    "db-strike",
+    "db-heavy",
+    "db-roll",
+    "db-lock",
+    "db-pause",
+    "db-map",
+    "supplies",
+  ],
   "stormbound-rescue": [
     "stick",
     "turbo",
@@ -91,6 +102,7 @@ const controls: Record<string, string[]> = {
 };
 
 const menus: Record<string, [string, string]> = {
+  dreadbell: ["#db-pause", "#menu:not([hidden]) #options button:first-child"],
   "stormbound-rescue": ["#pause", "[data-act=resume]"],
   vesperrift: ["#pad-pause", "[data-do=resume]"],
   "core-sweep": ["[data-do=pause]", "[data-do=resume]"],
@@ -188,6 +200,8 @@ test.describe("touch player", () => {
           else await expect(start).toBeHidden();
         }
         const ids = controls[game.slug];
+        if (game.slug === "dreadbell")
+          await expect(frame.locator("#hud")).toBeVisible({ timeout: 90000 });
         const shot = async (name: string) => {
           await checkControls(page, ids);
           await page.screenshot({

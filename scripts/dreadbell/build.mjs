@@ -5,6 +5,8 @@ import { createRequire } from "node:module";
 import { join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import sharp from "sharp";
+import { compactAssets } from "./compact.mjs";
+import { adapt } from "./web.mjs";
 
 if (!process.argv[2]) throw Error("Pass the game checkout directory");
 const root = realpathSync(process.argv[2]);
@@ -39,6 +41,9 @@ await build({
   root,
   base: "./",
   configFile: false,
+  resolve: {
+    alias: { "f7-dreadbell-touch": join(site, "scripts/dreadbell/touch.js") },
+  },
   build: { outDir, copyPublicDir: false, emptyOutDir: false },
   plugins: [
     {
@@ -56,12 +61,8 @@ await build({
             code.slice(save),
           ].join("\n");
         }
-        if (id === source + "/main.js") {
-          return code.replace(
-            "function failure(text) {",
-            "function failure(text) { document.documentElement.dataset.bootError = 'true';",
-          );
-        }
+        if (id.startsWith(source + "/"))
+          return adapt(id.slice(source.length + 1), code);
       },
       transformIndexHtml(html) {
         // Keep the source markup and the freshly hashed JS/CSS references.
@@ -96,13 +97,12 @@ await build({
 const assets = join(root, "public");
 cpSync(assets, outDir, {
   recursive: true,
-  filter: (file) => file !== join(assets, "vesper.webp"),
+  filter: (file) => !/\.(webp|jpg|glb)$/.test(file),
 });
 for (const file of ["dreadbell.svg", "favicon.png", "touch.png"]) {
   writeFileSync(join(outDir, file), art[file]);
 }
-// Use the new title painting at the URL referenced by the game stylesheet.
-writeFileSync(join(outDir, "vesper.webp"), art["dreadbell.webp"]);
+await compactAssets(assets, outDir, art["dreadbell.webp"]);
 const images = join(site, "public/images/arcade");
 await sharp(join(kit, "01-Covers/landscape-1920x1080.jpg"))
   .resize(864, 486)
