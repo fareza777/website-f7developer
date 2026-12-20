@@ -17,6 +17,18 @@
 /arcade/dreadbell/audio/*
   Cache-Control: public, max-age=86400
 
+/arcade/blacktide/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/arcade/blacktide/suit/*
+  Cache-Control: public, max-age=86400
+
+/arcade/blacktide/alien/*
+  Cache-Control: public, max-age=86400
+
+/arcade/blacktide/plant/*
+  Cache-Control: public, max-age=86400
+
 /arcade/stormbound-rescue/assets/*
   Cache-Control: public, max-age=31536000, immutable
 

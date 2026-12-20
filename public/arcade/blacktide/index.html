@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#05090a">
+<title>BLACKTIDE • ICV Vesper</title>
+<link rel="icon" href="./mark.svg">
+  <script type="module" crossorigin src="./assets/index-BEFg-SSx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Bf08MNTP.css">
+</head>
+<body>
+<canvas id="surface" aria-label="ICV Vesper, third-person game"></canvas>
+<div id="game" hidden>
+  <div id="threat"></div>
+  <div id="task"><div id="sector"></div><div id="objective"></div><div id="navigator">Q  Route &nbsp; Tab  Map &nbsp; J  Journal &nbsp; I  Gear</div></div>
+  <div id="time"></div>
+  <div id="save" hidden>Checkpoint saved</div>
+  <div id="reticle"><i></i><i></i><i></i><i></i><b></b><span></span></div>
+  <svg id="hit" viewBox="0 0 36 36" aria-hidden="true">
+    <path d="M5 5l7 7m19-7-7 7M5 31l7-7m19 7-7-7" stroke="currentColor" stroke-width="2" fill="none"/>
+  </svg>
+  <div id="focus"><i></i><span id="pin"></span></div>
+  <div id="defend" hidden><i></i><span id="defendText"></span></div>
+  <div id="action"></div>
+  <div id="notice"></div>
+  <div id="fps" hidden></div>
+  <div id="tutorial"></div>
+  <div id="meter">
+    <div class="bottom vitals"><span id="armor"></span><span id="evade"></span></div>
+    <div class="energy">
+      <svg viewBox="0 0 62 32" aria-hidden="true"><path d="M2 15h11L26 3h22v7H31L17 23H2Zm16 14h15l12-12h15v-5H42L29 24h-6zM49 3h10v7H49Z"/></svg>
+      <strong id="cells">10</strong><span id="pack"></span>
+    </div>
+    <div class="cool"><i id="charge"></i></div>
+    <div class="bottom"><span id="med"></span><span id="pulse"></span></div>
+  </div>
+</div>
+<div id="cinema" hidden><div id="podLine"></div><span>Space &nbsp; / &nbsp; Skip</span></div>
+<div id="cut" hidden>
+  <div id="cutName"></div><div id="cutLine"></div>
+  <small>Space &nbsp; / &nbsp; Skip</small>
+</div>
+<div id="overlay" hidden>
+  <div id="letterhead"><svg width="40" height="30" viewBox="0 0 40 30" aria-hidden="true"><path fill="currentColor" d="M0 2h9l11 19L31 2h9L24 29h-8zm13 0h14l-7 12Z"/></svg><span>VESPER<br><small>INDUSTRIAL</small></span></div>
+  <main id="menu">
+    <div id="titlemark">
+      <svg viewBox="0 0 765 110" role="img" aria-label="Blacktide">
+        <defs>
+          <linearGradient id="tide" x1="0" x2="0" y1="0" y2="1">
+            <stop stop-color="#fcfff7"/><stop offset=".56" stop-color="#d1ded8"/><stop offset="1" stop-color="#94a9a5"/>
+          </linearGradient>
+          <filter id="grit"><feTurbulence baseFrequency=".31 .66" numOctaves="3" stitchTiles="stitch" seed="8" result="a"/><feColorMatrix type="saturate" values="0"/><feComposite in2="SourceGraphic" operator="atop"/><feBlend in2="SourceGraphic" mode="multiply"/></filter>
+          <g id="type" fill="url(#tide)" fill-rule="evenodd">
+            <path d="M4 4H54L69 19V45L60 54L71 65V90L56 105H4ZM22 21V46H48L51 43V25L47 21ZM22 62V88H48L53 83V67L48 62Z"/>
+            <path d="M96 4H115V88H156V105H96Z"/>
+            <path d="M166 105L201 4H220L255 105H235L210 29L186 105ZM210 63L217 83H203Z"/>
+            <path d="M285 4H321L337 20V36H318V26L313 21H292L286 27V82L292 88H313L318 83V73H337V89L321 105H285L267 87V22Z"/>
+            <path d="M362 4H381V105H362ZM384 52L416 4H438L403 53L441 105H418Z"/>
+            <path d="M453 4H525V21H498V105H479V21H453Z"/>
+            <path d="M548 4H567V105H548Z"/>
+            <path d="M595 4H643L662 23V86L643 105H595ZM614 21V88H635L643 80V29L635 21Z"/>
+            <path d="M689 4H759V21H708V46H748V62H708V88H759V105H689Z"/>
+          </g>
+        </defs>
+        <use href="#type"/><use href="#type" filter="url(#grit)" opacity=".48"/>
+      </svg>
+    </div>
+    <div id="caption"></div>
+    <h1 id="heading"></h1>
+    <div id="copy"></div>
+    <div id="choices"></div>
+  </main>
+  <div id="footer"><span id="footleft"></span><span id="footright"></span></div>
+</div>
+<div id="loading"><div><img src="./mark.svg" alt=""><b>VESPER &nbsp; / &nbsp; RESCUE DIVISION</b><div class="track"><i></i></div><span id="loadingtext">INITIALIZING VISOR</span></div></div>
+</body>
+</html>

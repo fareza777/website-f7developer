@@ -30,6 +30,7 @@ export function checkPublishedRoutes(root) {
   ];
   const games = [
     ...launches,
+    "blacktide",
     "tornado-scale-3d",
     "corebreaker-3d",
     "harvest-pit-3d",

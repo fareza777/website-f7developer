@@ -205,6 +205,19 @@ test.describe("WebGL player", () => {
         path: `artifacts/played-${game.slug}-${testInfo.project.name}.jpg`,
         scale: "css",
       });
+      if (game.slug === "blacktide") {
+        const canvas = frame.locator("#surface");
+        await expect(frame.locator("#game")).toBeVisible();
+        if (!mobile) {
+          await page.keyboard.press("p");
+          await expect(frame.locator("#overlay.pause")).toBeVisible();
+        }
+        await expect
+          .poll(() =>
+            canvas.evaluate((el) => !el.ownerDocument.pointerLockElement),
+          )
+          .toBe(true);
+      }
       if (game.slug === "dreadbell") {
         await expect(frame.locator("#hud")).toBeVisible();
         expect(
