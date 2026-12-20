@@ -74,6 +74,7 @@ export function checkPublishedRoutes(root) {
     "galegrid",
     "chromafx",
     "bastion-core",
+    "mecha-forge",
   ])
     requireRoute(`/privacy/${slug}/`);
 }
