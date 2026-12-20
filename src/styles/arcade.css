@@ -135,6 +135,9 @@ html:has(#web-games:target) {
 .spot-art img[data-game="mutant-meltdown"] {
   object-position: 91% 50%;
 }
+.spot-art img[data-game="abyssal-reel"] {
+  object-position: 95% 50%;
+}
 .spot-art img[data-game="volt-core"] {
   object-position: 84% 50%;
 }

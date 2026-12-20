@@ -19,6 +19,28 @@ export type WebGame = {
 
 export const webGames: WebGame[] = [
   {
+    slug: "abyssal-reel",
+    name: "Abyssal Reel: Submarine Salvage",
+    title: ["Abyssal Reel", "Submarine Salvage"],
+    genre: "Exploration • Salvage",
+    pitch:
+      "Pilot a yellow submarine through sunken ruins. Reel in 105 relics, unlock five vaults and take your next hull down to 5,000 meters.",
+    tip: "Hold the magnet to lift your first chest. It sells automatically. Buy a stronger winch, then look for the Galleon Key and Brass Compass to open the vault at 132 m.",
+    controls: [
+      ["WASD / arrows", "Steer, dive and ascend"],
+      ["Space / click", "Launch the magnet and recover a relic"],
+      ["E", "Ping sonar"],
+      ["R", "Winch up to the mothership"],
+      ["Tab", "Open the dock at the surface"],
+      ["I", "Open the museum and track a find"],
+      ["Esc / M", "Pause or resume / toggle sound"],
+    ],
+    touch:
+      "Steer with the left stick. Tap Sonar to expose hidden signals. Hold Magnet for the first chest. On a tension reel, hold to move the band right and release to move it left. Tap Winch up to return with your cargo.",
+    start: "#play",
+    playing: "#hud:not([hidden])",
+  },
+  {
     slug: "tidefall",
     name: "Tidefall: Mech Shooter",
     title: ["Tidefall", "Mech Shooter"],

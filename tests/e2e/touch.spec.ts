@@ -2,6 +2,15 @@ import { test, expect, type Page } from "@playwright/test";
 import { webGames, playPath } from "../../src/lib/arcade";
 
 const controls: Record<string, string[]> = {
+  "abyssal-reel": [
+    "joystick",
+    "[data-action=fire]",
+    "[data-action=sonar]",
+    "[data-action=return]",
+    "#leftBtns [data-action=index]",
+    ".tools [data-action=pause]",
+    ".tools [data-action=audio]",
+  ],
   "solar-raft": [
     "stick",
     "port",
@@ -123,6 +132,10 @@ const controls: Record<string, string[]> = {
 };
 
 const menus: Record<string, [string, string]> = {
+  "abyssal-reel": [
+    ".tools [data-action=pause]",
+    ".pause .stack [data-action=close]",
+  ],
   "solar-raft": ["#settings", "#actions button:first-child"],
   blacktide: ["#pad-pause", "#overlay.pause #choices button:first-child"],
   dreadbell: ["#db-pause", "#menu:not([hidden]) #options button:first-child"],

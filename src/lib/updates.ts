@@ -30,6 +30,24 @@ export function updateName(update: Update) {
 
 export const updates: Update[] = [
   {
+    slug: "abyssal-reel-launch",
+    title: "Open the Sunken Galleon in Abyssal Reel",
+    category: "Web releases",
+    date: "2026-12-20",
+    game: subject(webGames, "abyssal-reel"),
+    summary:
+      "A vault sits just above your first depth limit. Find a brass compass and a key to open it with the starter submarine.",
+    paragraphs: [
+      "Hold the magnet over the chest below your submarine. The mothership sells it for 95 credits, exactly enough for the first Magnet Winch upgrade. Pick Dive to return to the shallows.",
+      "Head right for the Galleon Key at 55 m, then left for the Brass Compass at 68 m. Open the museum and select Track relic if you miss one. With both finds logged, descend on the left to the Sunken Galleon at 132 m. Fire the magnet and follow the diamond through three lifts.",
+    ],
+    tips: [
+      "Hold to move the band right and release to slide it left. Keep the diamond inside the band as each link engages.",
+      "If the hold is full, winch up and sell. The museum remembers both finds even after you sell them.",
+      "Use sonar near the 150 m limit to look for hidden relics. New finds count toward collection bonuses and every recovery earns materials for your next hull.",
+    ],
+  },
+  {
     slug: "tidefall-launch",
     title: "Outrun Goliath on Blackwater Pier in Tidefall",
     category: "Web releases",

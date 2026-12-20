@@ -27,8 +27,8 @@ Open http://127.0.0.1:4177. Set `PORT` to change the preview port.
 ## Pages and content
 
 - Home, Games, Products, Studio, Updates, and Contact
-- Seventeen playable browser games, twenty Google Play games and eleven Android app pages
-- Eleven web game launch guides, four Android release notes, website privacy, and a custom 404
+- Eighteen playable browser games, twenty Google Play games and eleven Android app pages
+- Twelve web game launch guides, four Android release notes, website privacy, and a custom 404
 - Search and category filters, direct category links, keyboard-friendly mobile navigation, and screenshot lightboxes
 
 Browser games live in `src/lib/arcade.ts`. See [Adding a browser game](docs/WEB-GAMES.md) for the distribution format, artwork and release checks. The search dialog covers both browser and Android games. Favorites and recent plays stay in the browser.

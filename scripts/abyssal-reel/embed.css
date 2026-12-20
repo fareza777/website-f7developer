@@ -1,0 +1,46 @@
+/* F7 places the title bar and fullscreen control outside the game frame. */
+@media (orientation: portrait) and (max-width: 620px) and (max-height: 690px) {
+  .touch .depth {
+    top: 57px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    white-space: nowrap;
+    padding: 0.25em 0.8em;
+  }
+  .touch .depth .track {
+    display: none;
+  }
+  .touch #hint {
+    top: 27%;
+    bottom: auto;
+    width: max-content;
+    max-width: 94vw;
+    font-size: 12px;
+    padding: 0.48em 0.78em;
+  }
+  .touch #tide {
+    top: 47px;
+    font-size: 12px;
+  }
+  .touch #reel {
+    top: 20%;
+    bottom: auto;
+    font-size: 12px;
+    padding: 0.63em 0.85em;
+  }
+  .touch #hud:has(#reel:not([hidden])) #tide {
+    display: none;
+  }
+}
+@media (max-height: 330px) and (orientation: landscape) {
+  .touch #hint {
+    font-size: 11px;
+    max-width: 30vw;
+    bottom: 3vh;
+  }
+  .touch .depth {
+    min-width: 9em;
+  }
+}

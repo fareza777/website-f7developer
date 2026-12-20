@@ -205,6 +205,22 @@ test.describe("WebGL player", () => {
         path: `artifacts/played-${game.slug}-${testInfo.project.name}.jpg`,
         scale: "css",
       });
+      if (game.slug === "abyssal-reel") {
+        await expect(frame.locator("#hud")).toBeVisible();
+        await expect(frame.locator("#targetName")).toContainText("Chest");
+        await expect(frame.locator(".reward:visible")).toHaveCount(0);
+        await frame.locator("[data-action=fire]").focus();
+        await page.keyboard.down("Space");
+        try {
+          await expect(frame.locator(".dock .wallet")).toContainText("95");
+        } finally {
+          await page.keyboard.up("Space");
+        }
+        await frame.locator("[data-action=buy-1]").click();
+        await expect(frame.locator("[data-action=buy-1]")).toContainText(
+          "Lv 1",
+        );
+      }
       if (game.slug === "tidefall") {
         await expect(frame.locator("#name")).toHaveText("Blackwater Pier");
         if (mobile) {
