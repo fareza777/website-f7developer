@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy/idle-blacksmith/",
     "/privacy/galegrid/",
     "/privacy/chromafx/",
+    "/privacy/bastion-core/",
   ];
   return [
     ...pages.map((path) => ({ url: new URL(path, siteOrigin).href })),

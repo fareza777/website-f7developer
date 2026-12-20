@@ -72,6 +72,7 @@ export function checkPublishedRoutes(root) {
     "idle-blacksmith",
     "galegrid",
     "chromafx",
+    "bastion-core",
   ])
     requireRoute(`/privacy/${slug}/`);
 }
