@@ -2,6 +2,18 @@ import { test, expect, type Page } from "@playwright/test";
 import { webGames, playPath } from "../../src/lib/arcade";
 
 const controls: Record<string, string[]> = {
+  blacktide: [
+    "pad-stick",
+    "pad-lamp",
+    "pad-route",
+    "pad-heal",
+    "pad-pause",
+    "pad-aim",
+    "pad-fire",
+    "pad-evade",
+    "pad-pulse",
+    "pad-reload",
+  ],
   dreadbell: [
     "db-stick",
     "db-guard",
@@ -102,6 +114,7 @@ const controls: Record<string, string[]> = {
 };
 
 const menus: Record<string, [string, string]> = {
+  blacktide: ["#pad-pause", "#overlay.pause #choices button:first-child"],
   dreadbell: ["#db-pause", "#menu:not([hidden]) #options button:first-child"],
   "stormbound-rescue": ["#pause", "[data-act=resume]"],
   vesperrift: ["#pad-pause", "[data-do=resume]"],

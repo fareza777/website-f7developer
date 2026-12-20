@@ -208,7 +208,15 @@ test.describe("WebGL player", () => {
       if (game.slug === "blacktide") {
         const canvas = frame.locator("#surface");
         await expect(frame.locator("#game")).toBeVisible();
-        if (!mobile) {
+        if (mobile) {
+          await frame.locator("#pad-aim").tap();
+          await expect(frame.locator("#pad-aim")).toHaveAttribute("aria-pressed", "true");
+          await frame.locator("#pad-fire").tap();
+          await expect(frame.locator("#cells")).toHaveText("09");
+          await frame.locator("#pad-pause").tap();
+          await expect(frame.locator("#overlay.pause")).toBeVisible();
+        } else {
+          await expect(frame.locator("#pad")).toHaveCount(0);
           await page.keyboard.press("p");
           await expect(frame.locator("#overlay.pause")).toBeVisible();
         }

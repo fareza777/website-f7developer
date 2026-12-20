@@ -73,7 +73,7 @@ export const webGames: WebGame[] = [
     genre: "Sci-fi • Survival horror",
     pitch:
       "Your sister is calling from two places at once. Board the Vesper, track down her signal and get the survivors off the ship before it loses pressure.",
-    tip: "Press Q to trace your route. The lights down your spine show your health. When a creature closes in, press Space to push it back and reload. Expect sudden sounds and flashing lights.",
+    tip: "The lights down your spine show your health. Use Repulse to push a creature back while you reload. Expect sudden sounds and flashing lights.",
     controls: [
       ["WASD / mouse", "Move / look"],
       ["Shift / V", "Sprint / evade"],
@@ -86,8 +86,8 @@ export const webGames: WebGame[] = [
       ["I", "Equipment and crafting"],
       ["P / Esc", "Pause"],
     ],
-    desktop:
-      "Use a keyboard and mouse on a computer with WebGPU or WebGL 2. The lightweight edition downloads about 7 MB and saves checkpoints in this browser.",
+    touch:
+      "Drag the left stick to move and push to the top edge to sprint. Swipe to look, tap Aim and hold Fire to shoot. Tap Pulse to push creatures back. Route shows the way. Tap a prompt to interact or pause to open your map, journal and equipment.",
     pointerHint: "Press P to pause and release the cursor",
     start: "#overlay.title #choices button:first-child",
     ready: "body:has(#loading[hidden]) #overlay.title #choices button",

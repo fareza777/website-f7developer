@@ -30,6 +30,24 @@ export function updateName(update: Update) {
 
 export const updates: Update[] = [
   {
+    slug: "blacktide-launch",
+    title: "How to survive Hydroponics in BLACKTIDE",
+    category: "Web releases",
+    date: "2026-12-20",
+    game: subject(webGames, "blacktide"),
+    summary:
+      "Two signals aboard the Vesper carry your sister’s voice. Follow the first into Hydroponics, where a single dose of serum could save a stranger.",
+    paragraphs: [
+      "BLACKTIDE is now playable with a touchscreen or a keyboard and mouse. Choose New game to board the Vesper as Ayu, a rescue engineer. Tap Route or press Q to find the lift to Hydroponics. Drain the west irrigation line, then head east to the gene bank.",
+      "At the gene bank, look at the gaps between peaks on each trace. Two samples repeat at perfect intervals. Pick the one with a changing rhythm. Before you start the north inoculator, reload and check the lights on Ayu’s spine. You’ll need to stay close to the console for twelve seconds.",
+    ],
+    tips: [
+      "On a phone, turn sideways for a wider view. Drag the left stick to move, swipe to look and slide your thumb on Fire to track a moving target.",
+      "When a creature gets too close, tap Pulse or press Space. Use the time it takes to recover to reload.",
+      "Open Mission journal from the pause menu or press J. Track One last dose to find the patient in west quarantine. Your choice at the cold store is saved in this browser.",
+    ],
+  },
+  {
     slug: "dreadbell-launch",
     title: "How to survive your first duel in Dreadbell",
     category: "Web releases",

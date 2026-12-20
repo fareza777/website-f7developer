@@ -27,10 +27,10 @@ export function checkPublishedRoutes(root) {
     "stormbound-rescue",
     "sunspire-idle-rpg",
     "dreadbell",
+    "blacktide",
   ];
   const games = [
     ...launches,
-    "blacktide",
     "tornado-scale-3d",
     "corebreaker-3d",
     "harvest-pit-3d",
