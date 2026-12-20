@@ -121,7 +121,10 @@ const edits = {
       "antialias: true,",
       "antialias: !document.documentElement.classList.contains('db-touch'),",
     ],
-    ["powerPreference: 'high-performance'", "powerPreference: 'default'"],
+    [
+      "powerPreference: 'high-performance'",
+      "powerPreference: document.documentElement.classList.contains('db-touch') ? 'default' : 'high-performance'",
+    ],
     [
       "const scale = Math.min(devicePixelRatio, [960, 1440, 2160][q] / w)",
       `const phone = document.documentElement.classList.contains('db-touch')
