@@ -47,8 +47,15 @@ test("shared likes, independent bookmarks and ranking across two browsers", asyn
     "true",
   );
   await expect(page.locator(".like-summary")).toContainText("2 likes");
-  await expect(page.locator(".like-summary")).toContainText(game.name);
+  await expect(page.locator(".like-summary")).toContainText(
+    `Latest like · ${game.name.split(":")[0]} ·`,
+  );
   await expect(card.locator(".game-rank")).toHaveText("#01");
+  if (game.desktop) {
+    const device = await card.locator(".desktop-badge").boundingBox();
+    const rank = await card.locator(".game-rank").boundingBox();
+    expect(device!.y + device!.height).toBeLessThanOrEqual(rank!.y);
+  }
   await card
     .locator("img")
     .evaluate((image: HTMLImageElement) => image.decode());

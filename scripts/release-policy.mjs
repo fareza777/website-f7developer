@@ -29,6 +29,7 @@ export function checkPublishedRoutes(root) {
     "dreadbell",
     "blacktide",
     "solar-raft",
+    "tidefall",
   ];
   const games = [
     ...launches,

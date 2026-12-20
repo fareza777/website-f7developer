@@ -30,6 +30,24 @@ export function updateName(update: Update) {
 
 export const updates: Update[] = [
   {
+    slug: "tidefall-launch",
+    title: "Outrun Goliath on Blackwater Pier in Tidefall",
+    category: "Web releases",
+    date: "2026-12-20",
+    game: subject(webGames, "tidefall"),
+    summary:
+      "The harbor says the evacuation is over. Ferry Six is still calling for help, and a siege walker stands between you and the hangar.",
+    paragraphs: [
+      "Choose Blackwater Pier to begin the six-mission campaign. You land with a carbine and four Warden mechs on patrol. Press Q to lock on and duck behind cargo to recover between bursts. Follow the blue marker up to Harbor Control and press E to check the passenger list.",
+      "When Goliath breaks through, hold Shift and W to sprint across the service bridge. The span can carry eight tons. Keep moving until your boots hit solid ground, then follow the runway lights to Bay 09. Press E to climb into Manta and take the fight to the east span.",
+    ],
+    tips: [
+      "Tap X to face forward if you lose the route. Hold C for a look behind you during the chase.",
+      "In Manta, use Shift to boost sideways when a laser locks on. Press Space to launch missiles while your cannons reload.",
+      "For a separate battle, select Iron Tempest from the main menu. Survive nine waves and turn three coastal guns against the battleship Monarch.",
+    ],
+  },
+  {
     slug: "solar-raft-launch",
     title: "Reach your first lighthouse in Solar Raft",
     category: "Web releases",

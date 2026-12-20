@@ -19,6 +19,34 @@ export type WebGame = {
 
 export const webGames: WebGame[] = [
   {
+    slug: "tidefall",
+    name: "Tidefall: Mech Shooter",
+    title: ["Tidefall", "Mech Shooter"],
+    genre: "Sci-fi • FPS",
+    pitch:
+      "A ferry with 43 passengers is missing from the records. Outrun a siege walker on foot, then pilot a 48-ton mech to bring them home.",
+    tip: "Start at Blackwater Pier for the campaign. To go straight into mech combat, choose Iron Tempest and watch for the red circles that mark incoming shells.",
+    controls: [
+      ["W / S, Enter", "Choose a mission and deploy"],
+      ["WASD / mouse", "Move / look"],
+      ["Left / right click", "Fire / aim"],
+      ["Q / X", "Toggle target lock / face forward"],
+      ["E", "Interact or board Manta"],
+      ["R", "Reload or retry after defeat"],
+      ["Shift", "Sprint on foot or boost in Manta"],
+      ["Space", "Skip the intro or fire missiles"],
+      ["Hold C", "Look back or check the ferry"],
+      ["Tab / M", "Pause and open settings / mute"],
+    ],
+    desktop:
+      "Use a keyboard and mouse in a desktop browser with WebGL 2. Press Tab during a mission to pause and release the mouse.",
+    pointerHint: "Press Tab to pause and release the cursor",
+    start: "#missions .mission:first-child",
+    ready: "body:has(#boot[hidden]) #front .mission:first-child",
+    loadingBar: "#load",
+    playing: "#intro:not([hidden]), #hud:not([hidden])",
+  },
+  {
     slug: "solar-raft",
     name: "Solar Raft: Salt Horizon",
     title: ["Solar Raft", "Salt Horizon"],

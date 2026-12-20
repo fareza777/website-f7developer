@@ -2,6 +2,21 @@
 /images/arcade/*
   Cache-Control: public, max-age=86400
 
+/arcade/tidefall/assets/*
+  Cache-Control: public, max-age=86400
+
+/arcade/tidefall/art/*
+  Cache-Control: public, max-age=86400
+
+/arcade/tidefall/models/*
+  Cache-Control: public, max-age=86400
+
+/arcade/tidefall/sfx/*
+  Cache-Control: public, max-age=86400
+
+/arcade/tidefall/vo/*
+  Cache-Control: public, max-age=86400
+
 /arcade/solar-raft/assets/*
   Cache-Control: public, max-age=86400
 

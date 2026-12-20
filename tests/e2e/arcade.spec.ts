@@ -205,6 +205,32 @@ test.describe("WebGL player", () => {
         path: `artifacts/played-${game.slug}-${testInfo.project.name}.jpg`,
         scale: "css",
       });
+      if (game.slug === "tidefall") {
+        await expect(frame.locator("#name")).toHaveText("Blackwater Pier");
+        if (mobile) {
+          expect(
+            await frame
+              .locator("#frame")
+              .evaluate((el) => el.ownerDocument.pointerLockElement === null),
+          ).toBe(true);
+        } else {
+          const locked = () =>
+            frame
+              .locator("#frame")
+              .evaluate((el) => el.ownerDocument.pointerLockElement === el);
+          await expect.poll(locked).toBe(true);
+          await page.keyboard.press("Space");
+          await expect(frame.locator("#hud")).toBeVisible();
+          await page.keyboard.press("Tab");
+          await expect(frame.locator("#title")).toHaveText("Paused");
+          await expect.poll(locked).toBe(false);
+          await frame.locator("#quit").click();
+          await frame.locator("#missions .special").click();
+          await expect(frame.locator("#name")).toHaveText("Iron Tempest");
+          await page.keyboard.press("Tab");
+          await expect.poll(locked).toBe(false);
+        }
+      }
       if (game.slug === "solar-raft") {
         await expect(frame.locator("#hud")).toBeVisible();
         await expect(frame.locator("#meters")).not.toHaveText("0 m");
