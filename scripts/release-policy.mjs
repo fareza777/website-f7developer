@@ -78,6 +78,7 @@ export function checkPublishedRoutes(root) {
     "chromafx",
     "bastion-core",
     "mecha-forge",
+    "skygate",
   ])
     requireRoute(`/privacy/${slug}/`);
 }
