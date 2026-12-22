@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy/bastion-core/",
     "/privacy/mecha-forge/",
     "/privacy/skygate/",
+    "/privacy/iron-keep/",
   ];
   return [
     ...pages.map((path) => ({ url: new URL(path, siteOrigin).href })),

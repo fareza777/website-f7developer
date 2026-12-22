@@ -79,6 +79,7 @@ export function checkPublishedRoutes(root) {
     "bastion-core",
     "mecha-forge",
     "skygate",
+    "iron-keep",
   ])
     requireRoute(`/privacy/${slug}/`);
 }
