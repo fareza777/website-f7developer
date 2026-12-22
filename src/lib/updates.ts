@@ -30,6 +30,24 @@ export function updateName(update: Update) {
 
 export const updates: Update[] = [
   {
+    slug: "baggage-x-launch",
+    title: "Sort your first two flights in Baggage X",
+    category: "Web releases",
+    date: "2026-12-23",
+    game: subject(webGames, "baggage-x"),
+    summary:
+      "Two planes are waiting at Hub 08. Learn when to switch gates, how to spot a leaking battery and when to send a full cart.",
+    paragraphs: [
+      "Choose Open Gates and watch the first suitcase pass through the scanner. Match its letter to gate A or B. Tap the matching card or press 1 or 2 to open the gate. Once the bag turns, close the gate if the next tag has a different letter.",
+      "When the scanner flags a leaking battery, tap Reject or press Space before the bag reaches the orange arm. If you flag a safe bag by mistake, choose Keep It while it’s still within reach. From wave four onward, the scanner stops highlighting hazards. Look for the small leak beside the battery terminals.",
+    ],
+    tips: [
+      "A bag that passes a closed gate comes around again. Let it loop if you miss the turn.",
+      "Tap Dispatch or press E as soon as a cart fills up. An early departure earns a bonus.",
+      "Complete the three goals in each wave to earn stars. Open the airport list to see how many more you need to move on from Hub 08.",
+    ],
+  },
+  {
     slug: "abyssal-reel-launch",
     title: "Open the Sunken Galleon in Abyssal Reel",
     category: "Web releases",

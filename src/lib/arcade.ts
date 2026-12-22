@@ -19,6 +19,29 @@ export type WebGame = {
 
 export const webGames: WebGame[] = [
   {
+    slug: "baggage-x",
+    name: "Baggage X: Airport Cargo Hub",
+    title: ["Baggage X", "Airport Cargo Hub"],
+    genre: "Simulation • Time management",
+    pitch:
+      "Is that a camera or a leaking battery? Read the X-ray, sort bags for four flights at once and get every cart to its plane on time.",
+    tip: "Open the gate that matches the next bag’s letter. Close it as soon as the bag turns so the next flight’s luggage can pass.",
+    controls: [
+      ["1–4 / click", "Open or close a gate"],
+      ["Space / right click", "Reject the scanned bag or undo the decision"],
+      ["E", "Dispatch a full cart"],
+      ["R", "Use the airport’s special control"],
+      ["Q / U", "Toggle zoom or open upgrades"],
+      ["A / C", "View airports or career missions"],
+      ["M", "Toggle sound"],
+    ],
+    touch:
+      "Tap Open Gates to start. Tap a gate card to open or close it. Tap Reject to pull a dangerous bag off the belt, or Keep It to undo. When a cart is full, tap Dispatch.",
+    start: ".start",
+    ready: "#hud.idle .start",
+    playing: "#hud:not(.idle) .console",
+  },
+  {
     slug: "abyssal-reel",
     name: "Abyssal Reel: Submarine Salvage",
     title: ["Abyssal Reel", "Submarine Salvage"],

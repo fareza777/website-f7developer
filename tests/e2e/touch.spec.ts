@@ -2,6 +2,14 @@ import { test, expect, type Page } from "@playwright/test";
 import { webGames, playPath } from "../../src/lib/arcade";
 
 const controls: Record<string, string[]> = {
+  "baggage-x": [
+    ".gate:nth-child(1) .switch",
+    ".gate:nth-child(2) .switch",
+    ".reject",
+    ".shop-open",
+    ".zoom",
+    ".mute",
+  ],
   "abyssal-reel": [
     "joystick",
     "[data-action=fire]",
@@ -132,6 +140,7 @@ const controls: Record<string, string[]> = {
 };
 
 const menus: Record<string, [string, string]> = {
+  "baggage-x": [".shop-open", ".shop:has(.buy) header .close"],
   "abyssal-reel": [
     ".tools [data-action=pause]",
     ".pause .stack [data-action=close]",

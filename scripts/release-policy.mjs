@@ -31,6 +31,7 @@ export function checkPublishedRoutes(root) {
     "solar-raft",
     "tidefall",
     "abyssal-reel",
+    "baggage-x",
   ];
   const games = [
     ...launches,

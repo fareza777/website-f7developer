@@ -14,6 +14,7 @@ For games with alternative start buttons, set `playing` to a selector that only 
 
 | Player path | Standalone distribution |
 | --- | --- |
+| /play/baggage-x/ | Baggage X: Airport Cargo Hub. Run `npm run build` in the game project, then `node scripts/baggage-x/import.mjs "<game checkout>"` from the website. The import uses the standalone dist, the landscape cover and the text-free F7 banner. WebGPU or WebGL 2, keyboard, mouse and touch, local `baggage-x.v1` saves and free boosts without a portal SDK. |
 | /play/abyssal-reel/ | Abyssal Reel: Submarine Salvage 2.0. Run `node scripts/abyssal-reel/build.mjs "<game checkout>"` with game dependencies and marketing assets installed. WebGL 2, keyboard, mouse and touch, local `abyssal-reel-v1` progress, no portal SDK or ads. |
 | /play/tidefall/ | Tidefall: Mech Shooter, revision 3d1e9cc. Install the game dependencies and extract its `releases/Tidefall-Mech-Shooter-HTML5.zip` to a separate folder. Run `node scripts/tidefall/build.mjs "<game checkout>" "<extracted folder>"` to reuse the compressed assets with the F7 player. WebGL 2, desktop keyboard and mouse, local `tidefall.*` saves, English voices and effects, no portal SDK. F7 handles fullscreen. |
 | /play/solar-raft/ | Solar Raft: Salt Horizon 2.0, revision da29ed9. Run `node scripts/solar-raft/build.mjs "D:\Solar Raft Survival"` with game dependencies installed. An optional second argument imports new panoramic artwork. F7 uses WebGPU or WebGL 2, keyboard and touch, local `solar-raft.v1` saves and no portal SDK. |

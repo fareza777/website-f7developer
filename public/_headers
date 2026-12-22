@@ -2,6 +2,9 @@
 /images/arcade/*
   Cache-Control: public, max-age=86400
 
+/arcade/baggage-x/assets/*
+  Cache-Control: public, max-age=86400
+
 /arcade/abyssal-reel/assets/*
   Cache-Control: public, max-age=86400
 

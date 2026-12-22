@@ -205,6 +205,24 @@ test.describe("WebGL player", () => {
         path: `artifacts/played-${game.slug}-${testInfo.project.name}.jpg`,
         scale: "css",
       });
+      if (game.slug === "baggage-x") {
+        const gate = frame.locator(".gate .switch").first();
+        await expect(frame.locator(".wave b")).toHaveText("Wave 1");
+        await expect(frame.locator(".reject")).toBeVisible();
+        const initial = await gate.getAttribute("aria-pressed");
+        if (mobile) await gate.tap();
+        else await page.keyboard.press("1");
+        await expect(gate).toHaveAttribute(
+          "aria-pressed",
+          String(initial !== "true"),
+        );
+        await expect
+          .poll(
+            () => page.evaluate(() => localStorage.getItem("baggage-x.v1")),
+            { timeout: 25000 },
+          )
+          .toBeTruthy();
+      }
       if (game.slug === "abyssal-reel") {
         await expect(frame.locator("#hud")).toBeVisible();
         await expect(frame.locator("#targetName")).toContainText("Chest");

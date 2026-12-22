@@ -138,6 +138,9 @@ html:has(#web-games:target) {
 .spot-art img[data-game="abyssal-reel"] {
   object-position: 95% 50%;
 }
+.spot-art img[data-game="baggage-x"] {
+  object-position: 83% 50%;
+}
 .spot-art img[data-game="volt-core"] {
   object-position: 84% 50%;
 }
