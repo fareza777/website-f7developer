@@ -81,6 +81,7 @@ export function checkPublishedRoutes(root) {
     "mecha-forge",
     "skygate",
     "iron-keep",
+    "wild-waters",
   ])
     requireRoute(`/privacy/${slug}/`);
 }
