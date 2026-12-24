@@ -30,6 +30,24 @@ export function updateName(update: Update) {
 
 export const updates: Update[] = [
   {
+    slug: "packflow-launch",
+    title: "Send your first Express Air parcel in PackFlow",
+    category: "Web releases",
+    date: "2026-12-24",
+    game: subject(webGames, "packflow"),
+    summary:
+      "A blue electronics box is waiting on rack A-01. Get it to the right van, then take a pallet jack out to Bay A.",
+    paragraphs: [
+      "Choose Start Shift and follow the orange marker to A-01. Tap the task button at the rack to pick up the electronics box. Carry it back to the bench and select S. When the view moves over the table, drag the box between the open flaps and let go.",
+      "Your first order already has its protective sleeve. Fold the short flaps, close the long ones and pull the tape across the whole seam. Stamp the label and scan its barcode. Send the parcel to the belt and choose Express Air. The first delivery earns $65.",
+    ],
+    tips: [
+      "Choose Inspect to turn a damaged item around and replace it before packing.",
+      "Open the map and select Pallet jack. Collect a pallet at Bay A and carry it to Restock to add four units to each rack.",
+      "For a bigger job, pick Box truck. Reverse into C1, load the center bay first and drive to C2. The parcel timer pauses while you drive.",
+    ],
+  },
+  {
     slug: "grime-and-gleam-3d-launch",
     title: "Restore 25 antiques and curate your Museum Showroom in Grime & Gleam 3D",
     category: "Web releases",

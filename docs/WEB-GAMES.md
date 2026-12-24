@@ -14,6 +14,7 @@ For games with alternative start buttons, set `playing` to a selector that only 
 
 | Player path | Standalone distribution |
 | --- | --- |
+| /play/packflow/ | PackFlow: Express Warehouse. Run `node scripts/packflow/build.mjs "<game checkout>"` with the game dependencies installed. The F7 build uses WebGPU with a WebGL 2 fallback, keyboard, mouse, touch and local `packflow_v1` saves. Portal SDKs and ads are excluded. The cover comes from the landscape store art and the banner uses the text-free F7 panorama. |
 | /play/grime-and-gleam-3d/ | Grime & Gleam 3D: Relic Restoration v2.0. Run `npm run build` in the game project, then `node scripts/grime-and-gleam-3d/import.mjs "<game checkout>"` from the website. Strips the portal SDK, serves ad-free instant boosts, WebGL 2, keyboard, mouse and touch, 25 procedural 3D relics, 6 tools + fan angles, 3D Museum Showroom, and local `grime_and_gleam_3d_v1` saves. |
 | /play/baggage-x/ | Baggage X: Airport Cargo Hub. Run `npm run build` in the game project, then `node scripts/baggage-x/import.mjs "<game checkout>"` from the website. The import uses the standalone dist, the landscape cover and the text-free F7 banner. WebGPU or WebGL 2, keyboard, mouse and touch, local `baggage-x.v1` saves and free boosts without a portal SDK. |
 | /play/abyssal-reel/ | Abyssal Reel: Submarine Salvage 2.0. Run `node scripts/abyssal-reel/build.mjs "<game checkout>"` with game dependencies and marketing assets installed. WebGL 2, keyboard, mouse and touch, local `abyssal-reel-v1` progress, no portal SDK or ads. |

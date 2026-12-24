@@ -33,6 +33,7 @@ export function checkPublishedRoutes(root) {
     "abyssal-reel",
     "baggage-x",
     "grime-and-gleam-3d",
+    "packflow",
   ];
   const games = [
     ...launches,

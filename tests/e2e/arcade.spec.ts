@@ -205,6 +205,17 @@ test.describe("WebGL player", () => {
         path: `artifacts/played-${game.slug}-${testInfo.project.name}.jpg`,
         scale: "css",
       });
+      if (game.slug === "packflow") {
+        await expect(frame.locator("#ticket")).toContainText("Electronics Box");
+        const task = frame.locator("[data-do=action]");
+        if (mobile) await task.tap();
+        else await page.keyboard.press("Space");
+        await expect(task).toContainText("Take Electronics Box", { timeout: 15000 });
+        if (mobile) await task.tap();
+        else await page.keyboard.press("Space");
+        await expect(task).toContainText("Carry to pack station");
+        await expect.poll(() => page.evaluate(() => JSON.parse(localStorage.getItem("packflow_v1") ?? "{}").stage)).toBe("place");
+      }
       if (game.slug === "grime-and-gleam-3d") {
         await expect(frame.locator("#hud")).toBeVisible();
         await expect(frame.locator("#btn-fan-angle")).toHaveText("25°");

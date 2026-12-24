@@ -19,6 +19,30 @@ export type WebGame = {
 
 export const webGames: WebGame[] = [
   {
+    slug: "packflow",
+    name: "PackFlow: Express Warehouse",
+    title: ["PackFlow", "Express Warehouse"],
+    genre: "Simulation • Logistics",
+    pitch:
+      "Fold the box, pull the tape and scan the label. Can you get eight parcels onto the right vans before your first shift ends?",
+    tip: "Your first order goes to Express Air. Take the blue box from A-01, pack it in a small carton and swipe across the seam. The cyan chute is on the right.",
+    controls: [
+      ["WASD / drag", "Walk or drive / look around"],
+      ["Space / click", "Follow the current task or operate a vehicle"],
+      ["1–3", "Choose a carton, chute or truck bay"],
+      ["I / drag", "Inspect and rotate an item"],
+      ["M / B", "Open the operations hub / change the layout"],
+      ["E / V", "Open supplies or exit a vehicle / visit the crane yard"],
+      ["C / Q / R", "Switch camera / retract or extend the boom"],
+      ["Esc", "Pause or resume"],
+    ],
+    touch:
+      "Tap Start Shift, then Go to rack. Tap the task to pick up the item and carry it back. Drag it into the carton, tap to fold the flaps and swipe along the tape guide. Open the map to switch vehicles.",
+    start: "[data-do=start]",
+    ready: "#hud [data-do=start]",
+    playing: "body.playing.running",
+  },
+  {
     slug: "grime-and-gleam-3d",
     name: "Grime & Gleam 3D: Relic Restoration",
     title: ["Grime & Gleam 3D", "Relic Restoration"],

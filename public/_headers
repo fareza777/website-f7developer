@@ -2,6 +2,9 @@
 /images/arcade/*
   Cache-Control: public, max-age=86400
 
+/arcade/packflow/assets/*
+  Cache-Control: public, max-age=86400
+
 /arcade/grime-and-gleam-3d/assets/*
   Cache-Control: public, max-age=31536000, immutable
 

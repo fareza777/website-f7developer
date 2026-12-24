@@ -141,6 +141,9 @@ html:has(#web-games:target) {
 .spot-art img[data-game="baggage-x"] {
   object-position: 83% 50%;
 }
+.spot-art img[data-game="packflow"] {
+  object-position: 82% 50%;
+}
 .spot-art img[data-game="grime-and-gleam-3d"] {
   object-position: 86% 50%;
 }
@@ -232,6 +235,11 @@ html:has(#web-games:target) {
 .spot-content h1 span {
   display: block;
   color: var(--accent);
+}
+.spot-content h1[aria-label^="PackFlow"] span {
+  margin-top: 0.12em;
+  font-size: 0.7em;
+  text-shadow: 0 2px 12px #050913aa;
 }
 .spot-content h1.long-title {
   font-size: clamp(60px, 5.65vw, 98px);

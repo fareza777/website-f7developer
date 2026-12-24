@@ -2,6 +2,16 @@ import { test, expect, type Page } from "@playwright/test";
 import { webGames, playPath } from "../../src/lib/arcade";
 
 const controls: Record<string, string[]> = {
+  packflow: [
+    "#stick",
+    "[data-do=action]",
+    "[data-do=tablet]",
+    "[data-do=sound]",
+    "[data-do=pause]",
+    "[data-do=build]",
+    "[data-do=supply]",
+    "[data-do=crane]",
+  ],
   "grime-and-gleam-3d": [
     "#btn-rot-left",
     "#btn-rot-right",
@@ -148,6 +158,7 @@ const controls: Record<string, string[]> = {
 };
 
 const menus: Record<string, [string, string]> = {
+  packflow: ["[data-do=tablet]", ".hub [data-do=close]"],
   "grime-and-gleam-3d": ["#btn-shop", "#btn-close-shop"],
   "baggage-x": [".shop-open", ".shop:has(.buy) header .close"],
   "abyssal-reel": [

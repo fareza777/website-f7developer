@@ -1,0 +1,20 @@
+// Vite replaces PackFlow's portal module with this local-only adapter for F7.
+import { decode, type Save } from "./sim.ts";
+const key = "packflow_v1";
+export class PortalBridge {
+  ads = false;
+  paused = () => {};
+  local() {
+    try { return decode(localStorage.getItem(key)); } catch { return undefined; }
+  }
+  save(state: Save) {
+    state.stamp = Date.now();
+    try { localStorage.setItem(key, JSON.stringify(state)); } catch { /* Storage may be disabled. */ }
+  }
+  async init() { return undefined; }
+  ready() {}
+  gameplay() {}
+  happytime() {}
+  async flush() {}
+  async reward() { return false; }
+}
