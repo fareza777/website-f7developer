@@ -19,6 +19,29 @@ export type WebGame = {
 
 export const webGames: WebGame[] = [
   {
+    slug: "grime-and-gleam-3d",
+    name: "Grime & Gleam 3D: Relic Restoration",
+    title: ["Grime & Gleam 3D", "Relic Restoration"],
+    genre: "Simulation • Restoration",
+    pitch:
+      "Blast away caked mud, strip peeling paint, shatter 3D barnacles and restore 25 handcrafted antiques for your own 3D Museum Showroom.",
+    tip: "Press F or tap the fan badge to switch between 40° Wide, 25° Standard and 0° Pinpoint jets. Use Active Foam or Stripper Gel on tough rust and paint, then tap Radar when a spot hides in a crevice.",
+    controls: [
+      ["Left drag", "Spray active restoration tool"],
+      ["Right drag / A–D", "Rotate the hydraulic turntable"],
+      ["1–6", "Switch Water, Foam, Stripper, Turbo, Laser & Polish"],
+      ["F", "Cycle nozzle fan angle (25° / 40° Wide / 0° Pinpoint)"],
+      ["Q / R", "Trigger Dirt Radar / toggle auto-rotate"],
+      ["V / Scroll", "Change camera elevation or zoom"],
+      ["M / Esc", "Mute foley audio / open settings"],
+    ],
+    touch:
+      "Tap Start Workshop to begin. Drag with one finger to spray the relic, or drag with two fingers to rotate the turntable. Tap 25° to switch fan angles, tap any of the 6 tools at the bottom, and tap Radar to highlight remaining specks.",
+    start: "#btn-play",
+    ready: "#title-screen:not(.hidden) #btn-play",
+    playing: "#hud:not(.hidden)",
+  },
+  {
     slug: "baggage-x",
     name: "Baggage X: Airport Cargo Hub",
     title: ["Baggage X", "Airport Cargo Hub"],

@@ -32,6 +32,7 @@ export function checkPublishedRoutes(root) {
     "tidefall",
     "abyssal-reel",
     "baggage-x",
+    "grime-and-gleam-3d",
   ];
   const games = [
     ...launches,

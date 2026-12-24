@@ -205,6 +205,24 @@ test.describe("WebGL player", () => {
         path: `artifacts/played-${game.slug}-${testInfo.project.name}.jpg`,
         scale: "css",
       });
+      if (game.slug === "grime-and-gleam-3d") {
+        await expect(frame.locator("#hud")).toBeVisible();
+        await expect(frame.locator("#btn-fan-angle")).toHaveText("25°");
+        await expect(frame.locator(".tool-btn")).toHaveCount(6);
+        const fan = frame.locator("#btn-fan-angle");
+        if (mobile) await fan.tap();
+        else await page.keyboard.press("f");
+        await expect(fan).toHaveText("40°");
+        await expect
+          .poll(
+            () =>
+              page.evaluate(() =>
+                localStorage.getItem("grime_and_gleam_3d_v1"),
+              ),
+            { timeout: 25000 },
+          )
+          .toBeTruthy();
+      }
       if (game.slug === "baggage-x") {
         const gate = frame.locator(".gate .switch").first();
         await expect(frame.locator(".wave b")).toHaveText("Wave 1");

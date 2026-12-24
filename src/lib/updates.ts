@@ -30,6 +30,24 @@ export function updateName(update: Update) {
 
 export const updates: Update[] = [
   {
+    slug: "grime-and-gleam-3d-launch",
+    title: "Restore 25 antiques and curate your Museum Showroom in Grime & Gleam 3D",
+    category: "Web releases",
+    date: "2026-12-24",
+    game: subject(webGames, "grime-and-gleam-3d"),
+    summary:
+      "Step into an atmospheric restoration workshop with 25 multi-part 3D relics, 6 specialized tools, shattering 3D barnacle crust, and a live 3D Before/After comparison slider.",
+    paragraphs: [
+      "Click anywhere on the title screen to drop straight onto the hydraulic turntable with your first Harbor Brass Lantern. Hold and drag to strip away thick mud and reveal gleaming brass underneath, then rotate 360 degrees with right-drag, A/D, or two fingers on mobile to clear the back.",
+      "As you progress across five tiers—from Courtyard Workshop and Maritime Salvage to Industrial Garage and Grand Architectural Relics—unlock Stripper Gel for peeling paint and engine grease, Turbo Rotary and Thermal Rust Laser for shattering physical 3D crust chunks, custom Gold Leaf and Emerald finishes, and your interactive 3D Museum Showroom.",
+    ],
+    tips: [
+      "Press F or tap the 25° badge to toggle 40° Wide for fast mud clearing and 0° Pinpoint for shattering 3D barnacles and conserving water in Eco-Water mode.",
+      "Tap Before/After at the end of a contract to drag a live 3D split curtain across your freshly restored antique.",
+      "Visit Relics to replay completed antiques in Rush Time Trial (Bronze/Silver/Gold medals), Eco-Water Precision (2.2x payout), or Zen Endless Vault orders.",
+    ],
+  },
+  {
     slug: "baggage-x-launch",
     title: "Sort your first two flights in Baggage X",
     category: "Web releases",
