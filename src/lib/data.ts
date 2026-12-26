@@ -49,6 +49,48 @@ export const products: Product[] = [
     screenshots: 3,
   },
   {
+    slug: "pactborne",
+    name: "Pactborne RPG",
+    subtitle: "Monster-Collecting JRPG",
+    category: "Games",
+    genre: "Role Playing",
+    packageId: "com.fajar.pactborne",
+    description:
+      "Befriend defeated monsters in a turn-based pixel JRPG about keeping promises.",
+    story:
+      "Twenty years after Queen Morvaine shattered the Oathstone, Kael becomes the first Pactborne in a generation. Weaken Wilds, form new Pacts, and build a team across six hand-crafted chapters.",
+    features: [
+      "55 monsters to discover, level, evolve, and assign skills",
+      "Visible turn timeline, six elements, Stagger, statuses, and multi-phase bosses",
+      "Six chapters with 6 main quests and 16 side quests",
+      "Portrait one-thumb play, offline progress, autosave, and three manual slots",
+    ],
+    updated: "2026-12-26",
+    screenshots: 3,
+  },
+  {
+    slug: "volt-core",
+    name: "VOLT CORE",
+    subtitle: "Roguelite Shooter",
+    category: "Games",
+    genre: "Action",
+    packageId: "com.f7developer.voltcore",
+    description:
+      "90s-anime cyberpunk bullet-hell roguelite: dodge, overclock, and shut down the rogue core.",
+    story:
+      "Nine neon sectors below the surface, one rogue AI at the bottom, and a plasma storm in between. Roll through incoming fire, trigger Volt Counters, extract your Core Shards, or descend deeper for a bigger payout.",
+    features: [
+      "Perfect-dodge Volt Counter bullet-hell combat",
+      "Core Descent and Overdrive Blitz across nine procedural sectors",
+      "Three suits, six permanent Armory upgrade tracks, and cybernetic implants",
+      "Offline play with optional rewarded ads and one-time ad removal",
+    ],
+    updated: "2026-12-26",
+    screenshots: 3,
+    screenshotWidth: 720,
+    screenshotHeight: 405,
+  },
+  {
     slug: "swordbound",
     name: "Swordbound",
     subtitle: "Idle Swordsman RPG",

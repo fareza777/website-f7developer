@@ -126,9 +126,9 @@ test("catalogue filters combine with search, support empty states, and use offic
   page,
 }) => {
   await page.goto("/games/");
-  await expect(page.locator(".game-card")).toHaveCount(20);
+  await expect(page.locator(".game-card")).toHaveCount(22);
   await page.getByRole("button", { name: "Role Playing", exact: true }).click();
-  await expect(page.locator(".game-card")).toHaveCount(12);
+  await expect(page.locator(".game-card")).toHaveCount(13);
   await page.getByRole("searchbox", { name: "Search games" }).fill("AEON");
   await expect(page.locator(".game-card")).toHaveCount(1);
   await page.getByRole("searchbox").fill("not-a-real-title");
@@ -136,7 +136,7 @@ test("catalogue filters combine with search, support empty states, and use offic
     page.getByRole("heading", { name: "No matches this time." }),
   ).toBeVisible();
   await page.getByRole("button", { name: "Clear filters" }).click();
-  await expect(page.locator(".game-card")).toHaveCount(20);
+  await expect(page.locator(".game-card")).toHaveCount(22);
   await page
     .getByRole("link", { name: "Discover Shardfall", exact: true })
     .click();
@@ -179,13 +179,13 @@ test("product category deep links and release filters work", async ({
   ]);
   await page.getByRole("button", { name: "Games", exact: true }).click();
   await page.reload();
-  await expect(page.locator(".game-card")).toHaveCount(20);
+  await expect(page.locator(".game-card")).toHaveCount(22);
   await expect(page.locator(".app-card")).toHaveCount(0);
   await page
     .getByRole("navigation", { name: "Footer navigation" })
     .getByRole("link", { name: "Products", exact: true })
     .click();
-  await expect(page.locator(".game-card")).toHaveCount(20);
+  await expect(page.locator(".game-card")).toHaveCount(22);
   await expect(page.locator(".app-card")).toHaveCount(11);
   await page.goto("/updates/");
   await page.getByRole("button", { name: "App updates", exact: true }).click();
@@ -377,7 +377,7 @@ test("product catalogues are available before JavaScript loads", async ({
   });
   const page = await context.newPage();
   await page.goto("/games/");
-  await expect(page.locator(".game-card")).toHaveCount(20);
+  await expect(page.locator(".game-card")).toHaveCount(22);
   await page.goto("/products/");
   await expect(page.locator(".app-card")).toHaveCount(11);
   await expect(page.locator(".catalog-group > h2")).toHaveText([

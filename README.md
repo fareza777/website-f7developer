@@ -27,7 +27,7 @@ Open http://127.0.0.1:4177. Set `PORT` to change the preview port.
 ## Pages and content
 
 - Home, Games, Products, Studio, Updates, and Contact
-- Twenty-two playable browser games, twenty Google Play games and eleven Android app pages
+- Twenty-two playable browser games, twenty-two Google Play games and eleven Android app pages
 - Sixteen web game launch guides, four Android release notes, website privacy, and a custom 404
 - Search and category filters, direct category links, keyboard-friendly mobile navigation, and screenshot lightboxes
 

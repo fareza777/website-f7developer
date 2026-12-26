@@ -17,8 +17,24 @@ import {
   formatDate,
 } from "@/lib/data";
 
+const pixelPickedBadges: Record<string, { id: string; path: string }> = {
+  oathfire: {
+    id: "2gNWbZmxQQj",
+    path: "oathfire-rpg-chapter-1",
+  },
+  pactborne: {
+    id: "1cbhKw4PVFQ",
+    path: "pactborne-rpg",
+  },
+  "volt-core": {
+    id: "7Gs0iEUS468",
+    path: "volt-core-roguelite-shooter",
+  },
+};
+
 export function ProductDetail({ product }: { product: Product }) {
   const isGame = product.category === "Games";
+  const pixelPickedBadge = pixelPickedBadges[product.slug];
   const related = products
     .filter((p) => p.category === product.category && p.slug !== product.slug)
     .slice(0, 3);
@@ -56,16 +72,16 @@ export function ProductDetail({ product }: { product: Product }) {
             <AndroidLogoIcon size={18} />
             Available on Android
           </span>
-          {product.slug === "oathfire" && (
+          {pixelPickedBadge && (
             <a
               className="pixelpicked-badge"
-              href="https://pixelpicked.com/game/2gNWbZmxQQj/oathfire-rpg-chapter-1"
+              href={`https://pixelpicked.com/game/${pixelPickedBadge.id}/${pixelPickedBadge.path}`}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Approved on PixelPicked"
             >
               <img
-                src="https://api.pixelpicked.com/api/badges/2gNWbZmxQQj/live.png?theme=dark"
+                src={`https://api.pixelpicked.com/api/badges/${pixelPickedBadge.id}/live.png?theme=dark`}
                 width="250"
                 height="54"
                 alt="Approved on PixelPicked"
