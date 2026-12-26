@@ -30,6 +30,24 @@ export function updateName(update: Update) {
 
 export const updates: Update[] = [
   {
+    slug: "craneport-launch",
+    title: "Load your first ship in Craneport",
+    category: "Web releases",
+    date: "2026-12-26",
+    game: subject(webGames, "craneport"),
+    summary:
+      "Three containers need a spot on Pacific Star. A fourth is coming ashore. Move all 100 tons before the ship leaves Terminal 4.",
+    paragraphs: [
+      "Choose Operate Crane. The spreader starts above a red container in lane 02. Hold E or drag the hoist slider down until the corners turn green. Press Space or tap Latch, then choose Auto-align to carry the box over the trucks to the center bay.",
+      "Lower the container gently and release it. Place one blue machinery container at each end of the ship. Each weighs 32 tons, so the two loads balance. Follow the gold corners back to the teal import and bring it ashore to the waiting flatbed.",
+    ],
+    tips: [
+      "The white ring on the map tracks the hook. Switch to Overhead to judge the gap between rows.",
+      "Finish on time with the bow and stern within 12 tons of each other for a 30% bonus.",
+      "Your first 100 tons unlock level 5. Buy refrigerated racks in Upgrades to take cold chain contracts.",
+    ],
+  },
+  {
     slug: "packflow-launch",
     title: "Send your first Express Air parcel in PackFlow",
     category: "Web releases",

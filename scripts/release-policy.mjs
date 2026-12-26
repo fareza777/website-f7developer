@@ -34,6 +34,7 @@ export function checkPublishedRoutes(root) {
     "baggage-x",
     "grime-and-gleam-3d",
     "packflow",
+    "craneport",
   ];
   const games = [
     ...launches,

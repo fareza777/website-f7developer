@@ -1,0 +1,16 @@
+// F7 runs without an advertising SDK. Boosts are free in the standalone game.
+export class PortalBridge {
+  mode = 'web'
+  connect() {}
+  loaded() { document.documentElement.dataset.craneReady = '1' }
+  gameplay() {}
+  happytime() {}
+  local() {
+    try { return read(localStorage.getItem(key)) } catch { return fresh() }
+  }
+  save(account: Account) {
+    account.stamp = Date.now()
+    try { localStorage.setItem(key, JSON.stringify(account)) } catch {}
+  }
+  async reward() { return true }
+}

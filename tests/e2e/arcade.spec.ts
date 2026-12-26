@@ -205,6 +205,47 @@ test.describe("WebGL player", () => {
         path: `artifacts/played-${game.slug}-${testInfo.project.name}.jpg`,
         scale: "css",
       });
+      if (game.slug === "craneport") {
+        await expect(frame.locator("#ship")).toHaveText("Pacific Star");
+        await expect(frame.locator("#count")).toHaveText("0 / 4");
+        await frame.locator("#camera").click();
+        await expect(frame.locator("#mode")).toHaveText("Overhead");
+        await frame.locator("#pause").click();
+        await expect(frame.locator("#resume")).toBeVisible();
+        await frame.locator("#resume").click();
+        if (!mobile) {
+          // Work the first export and check that the earnings survive a new visit.
+          const lower = async () => {
+            await page.keyboard.down("e");
+            try {
+              await expect(frame.locator("#lock")).toHaveClass(/ready/, {
+                timeout: 15000,
+              });
+            } finally {
+              await page.keyboard.up("e");
+            }
+            await page.keyboard.press("Space");
+          };
+          await lower();
+          await expect(frame.locator("#lock")).toContainText("Release");
+          await frame.locator("#align").click();
+          await expect(frame.locator("#align")).toContainText("Stop");
+          await expect(frame.locator("#align")).toContainText("Auto-align", {
+            timeout: 30000,
+          });
+          await lower();
+          await expect(frame.locator("#count")).toHaveText("1 / 4");
+          const cash = frame.locator("#cash");
+          await expect(cash).not.toHaveText("$0");
+          const earned = await cash.innerText();
+          await page.reload();
+          await expect(page.locator("iframe")).toHaveAttribute("tabindex", "0", {
+            timeout: 30000,
+          });
+          await start.click();
+          await expect(cash).toHaveText(earned);
+        }
+      }
       if (game.slug === "packflow") {
         await expect(frame.locator("#ticket")).toContainText("Electronics Box");
         const task = frame.locator("[data-do=action]");

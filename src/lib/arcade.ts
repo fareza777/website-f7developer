@@ -19,6 +19,30 @@ export type WebGame = {
 
 export const webGames: WebGame[] = [
   {
+    slug: "craneport",
+    name: "Craneport: Container Terminal",
+    title: ["Craneport", "Container Terminal"],
+    genre: "Simulation • Logistics",
+    pitch:
+      "Swing a 32-ton container over the water and set it down on a moving deck. Can you balance the ship before departure?",
+    tip: "Start over the red container. Lower the spreader until the corners turn green, latch the box, then use Auto-align to lift it clear of the trucks and travel to the ship.",
+    controls: [
+      ["A / D", "Move the crane along the quay"],
+      ["W / S", "Move the trolley toward the ship or yard"],
+      ["Q / E", "Raise or lower the spreader"],
+      ["Space", "Latch or release the container"],
+      ["F", "Start or cancel automatic positioning"],
+      ["C", "Cycle through six cameras"],
+      ["Wheel / drag", "Zoom / turn the camera in Free orbit"],
+      ["Esc / P", "Pause the shift"],
+    ],
+    touch:
+      "Tap Operate Crane. Drag the left joystick to move and slide the hoist on the right to lower or lift. Tap Latch or Release when the corners turn green. Use Auto-align to reach the next target.",
+    start: "#operate",
+    ready: "html[data-crane-ready] #operate",
+    playing: "body.working #hud",
+  },
+  {
     slug: "packflow",
     name: "PackFlow: Express Warehouse",
     title: ["PackFlow", "Express Warehouse"],

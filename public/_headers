@@ -2,6 +2,9 @@
 /images/arcade/*
   Cache-Control: public, max-age=86400
 
+/arcade/craneport/assets/*
+  Cache-Control: public, max-age=86400
+
 /arcade/packflow/assets/*
   Cache-Control: public, max-age=86400
 
