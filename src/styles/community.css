@@ -744,6 +744,71 @@
     padding-inline: 8px;
   }
 }
+@media (max-width: 384px) {
+  .player-tools h1 span {
+    display: none;
+  }
+}
+/* Low phone viewports need room for both the play controls and the reel. */
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) {
+  .spot-inner {
+    min-height: clamp(218px, 100svh - 56px, 410px);
+    padding-block: 18px 24px;
+  }
+  .spot-content {
+    margin: 0;
+    width: min(61vw, 390px);
+  }
+  .spot-content h1.long-title {
+    font-size: clamp(32px, 10.5vh, 56px);
+  }
+  .spot-kicker {
+    margin-bottom: 12px;
+  }
+  .game-details {
+    margin-top: 12px;
+  }
+  .spot-actions {
+    gap: 7px;
+    max-width: 362px;
+  }
+  .spot-actions .play-now,
+  .spot-actions .guide-open {
+    padding-inline: 4px;
+    min-width: 0;
+    font-size: 14px;
+    gap: 5px;
+  }
+  .spot-actions .game-like {
+    height: 45px;
+    min-width: 54px;
+    padding-inline: 8px;
+    font-size: 14px;
+    gap: 4px;
+  }
+  .spot-controls {
+    width: auto;
+    bottom: 16px;
+    padding: 4px;
+  }
+  .spot-controls .feature-reel {
+    display: none;
+  }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-height: 540px) and (max-width: 610px) {
+  .spot-actions .guide-open svg {
+    display: none;
+  }
+}
+@media (pointer: coarse) and (orientation: landscape) and (max-width: 530px) {
+  .spot-actions .play-now svg {
+    display: none;
+  }
+  .spot-actions .play-now,
+  .spot-actions .guide-open {
+    font-size: 13px;
+  }
+}
 @media (pointer: coarse), (max-width: 767px) {
   .player .player-tools .game-like {
     height: 40px;

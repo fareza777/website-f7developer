@@ -2,6 +2,18 @@ import { test, expect, type Page } from "@playwright/test";
 import { webGames, playPath } from "../../src/lib/arcade";
 
 const controls: Record<string, string[]> = {
+  coldchain: [
+    "#wheel",
+    "#fork-slider",
+    "[data-hold=KeyW]",
+    "[data-hold=KeyS]",
+    "[data-hold=align]",
+    "[data-hold=door]",
+    "[data-hold=view]",
+    ".toolbar [data-action=pause]",
+    ".toolbar [data-action=shop]",
+    ".toolbar [data-action=sound]",
+  ],
   craneport: [
     "#joystick",
     "#hoist",
@@ -170,6 +182,7 @@ const controls: Record<string, string[]> = {
 };
 
 const menus: Record<string, [string, string]> = {
+  coldchain: ["[data-action=pause]", ".modal-actions [data-action=back]"],
   craneport: ["#pause", "#resume"],
   packflow: ["[data-do=tablet]", ".hub [data-do=close]"],
   "grime-and-gleam-3d": ["#btn-shop", "#btn-close-shop"],
@@ -248,6 +261,25 @@ async function checkControls(page: Page, ids: string[]) {
     )
     .toEqual([]);
 }
+
+test("landscape phones can launch the featured game and read its controls", async ({
+  page,
+}, info) => {
+  test.skip(info.project.name !== "mobile", "Touch input only");
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  for (const [width, height] of [[568, 274], [800, 360], [932, 430]]) {
+    await page.setViewportSize({ width, height });
+    for (const selector of [".play-now", ".guide-open", ".game-like", ".favorite"]) {
+      const button = page.locator(".spot-actions " + selector);
+      await expect(button).toBeInViewport({ ratio: 0.99 });
+      expect(await button.evaluate((el) => el.scrollWidth - el.clientWidth))
+        .toBeLessThanOrEqual(1);
+    }
+  }
+  await page.locator(".spot-actions .guide-open").tap();
+  await expect(page.getByRole("dialog")).toContainText(webGames[0].tip);
+});
 
 test.describe("touch player", () => {
   test.use({ deviceScaleFactor: 1 });

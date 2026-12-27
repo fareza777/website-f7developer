@@ -17,6 +17,8 @@ import { Like } from "./likes";
 export function Player({ game }: { game: WebGame }) {
   const player = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
+  const wasExpanded = useRef(false);
+  const titleEnd = game.name.indexOf(":");
   const [expanded, setExpanded] = useState(false);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">(
     "loading",
@@ -159,6 +161,18 @@ export function Player({ game }: { game: WebGame }) {
     };
   }, [status]);
 
+  useEffect(() => {
+    const exiting = wasExpanded.current && !expanded;
+    wasExpanded.current = expanded;
+    if (!exiting || !window.matchMedia("(pointer: coarse)").matches) return;
+    // A phone can restore a scroll offset from its previous orientation when
+    // the native fullscreen surface closes. Keep the controls in view.
+    const id = requestAnimationFrame(() => {
+      player.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+    return () => cancelAnimationFrame(id);
+  }, [expanded]);
+
   async function fullscreen() {
     if (expanded) {
       try {
@@ -252,7 +266,10 @@ export function Player({ game }: { game: WebGame }) {
         >
           <ArrowLeftIcon size={22} weight="bold" />
         </a>
-        <h1>{game.name}</h1>
+        <h1 aria-label={game.name}>
+          {titleEnd < 0 ? game.name : game.name.slice(0, titleEnd)}
+          {titleEnd >= 0 && <span>{game.name.slice(titleEnd)}</span>}
+        </h1>
         {game.pointerHint && (
           <span className="pointer-hint">{game.pointerHint}</span>
         )}

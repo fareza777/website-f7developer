@@ -141,6 +141,7 @@ html:has(#web-games:target) {
 .spot-art img[data-game="baggage-x"] {
   object-position: 83% 50%;
 }
+.spot-art img[data-game="coldchain"],
 .spot-art img[data-game="craneport"],
 .spot-art img[data-game="packflow"] {
   object-position: 82% 50%;
@@ -236,6 +237,11 @@ html:has(#web-games:target) {
 .spot-content h1 span {
   display: block;
   color: var(--accent);
+}
+.spot-content h1[aria-label^="ColdChain"] span {
+  margin-top: 0.21em;
+  font-size: 0.55em;
+  text-shadow: 0 2px 12px #050913aa;
 }
 .spot-content h1[aria-label^="Craneport"] span,
 .spot-content h1[aria-label^="PackFlow"] span {

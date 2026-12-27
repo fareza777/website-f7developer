@@ -1,0 +1,29 @@
+/* F7 provides the fullscreen control outside the game frame. */
+.f7-frame .toolbar .fullscreen {
+  display: none;
+}
+
+.f7-frame.touch .toolbar .tile {
+  min-height: 36px;
+}
+.f7-frame.touch .toolbar .mini,
+.f7-frame.touch .toolbar .shop {
+  min-width: 34px;
+  min-height: 34px;
+}
+
+@media (max-width: 390px) {
+  .f7-frame.touch [data-phase="play"] .cash {
+    display: none;
+  }
+}
+
+/* The player toolbar can make a portrait phone shorter than 550px. */
+@media (orientation: portrait) and (max-height: 550px) {
+  .f7-frame.touch .lift-pad {
+    right: var(--right);
+  }
+  .f7-frame #touch .defrost {
+    bottom: var(--bottom);
+  }
+}

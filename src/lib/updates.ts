@@ -30,6 +30,24 @@ export function updateName(update: Update) {
 
 export const updates: Update[] = [
   {
+    slug: "coldchain-launch",
+    title: "Keep your first pallet frozen in ColdChain",
+    category: "Web releases",
+    date: "2026-12-27",
+    game: subject(webGames, "coldchain"),
+    summary:
+      "One blue pallet, two trips through the freezer door. Take the wheel of an electric forklift and deliver your first vaccine shipment without spoilage.",
+    paragraphs: [
+      "Choose Start Shift and drive straight toward the blue pallet at A1. Your forks start at the right height. When the prompt turns green, press Space or tap Align to pick up the load. Back away from the trailer before turning. The rear wheels steer, so the tail swings out.",
+      "Follow the marker through the mist into freezer 01. Place the pallet on the lowest shelf at −20°C. There’s just one order on this shift, so you can pick it straight back up for dispatch. Check behind you, reverse into the aisle and bring the pallet to the van at B2.",
+    ],
+    tips: [
+      "Hold C or the rear-view button to see where the back wheels will take you.",
+      "Press F or tap the defrost button near a bay to open the shutter and cool the room faster.",
+      "On your second shift, the green produce goes on the middle shelf. Raise the forks with E or drag the slider to the yellow mark.",
+    ],
+  },
+  {
     slug: "craneport-launch",
     title: "Load your first ship in Craneport",
     category: "Web releases",

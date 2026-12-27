@@ -205,6 +205,39 @@ test.describe("WebGL player", () => {
         path: `artifacts/played-${game.slug}-${testInfo.project.name}.jpg`,
         scale: "css",
       });
+      if (game.slug === "coldchain") {
+        await expect(frame.locator("#route")).toContainText("Dock A1");
+        await expect(frame.locator(".toolbar .fullscreen")).toBeHidden();
+        // Drive straight up to the reefer. The forks start at pallet height.
+        if (mobile) {
+          await frame.locator("[data-hold=KeyW]").hover();
+          await page.mouse.down();
+        } else await page.keyboard.down("w");
+        try {
+          await expect(frame.locator("#hint")).toHaveClass(/good/, {
+            timeout: 25000,
+          });
+        } finally {
+          if (mobile) await page.mouse.up();
+          else await page.keyboard.up("w");
+        }
+        if (mobile) await frame.locator("[data-hold=align]").tap();
+        else await page.keyboard.press("Space");
+        const route = frame.locator("#route");
+        await expect(route).toContainText("Deep freeze 01", { timeout: 15000 });
+        await expect(frame.locator("#thermal")).toBeVisible();
+        await frame.locator("[data-action=pause]").click();
+        await expect(frame.locator(".save-status")).toContainText("Local save");
+        await page.reload();
+        await expect(page.locator("iframe")).toHaveAttribute("tabindex", "0", {
+          timeout: 90000,
+        });
+        await expect(start).toContainText("RESUME SHIFT");
+        if (mobile) await start.tap();
+        else await start.click();
+        await expect(route).toContainText("Deep freeze 01");
+        await expect(frame.locator("#pallet-name")).toHaveText("Medical vaccines");
+      }
       if (game.slug === "craneport") {
         await expect(frame.locator("#ship")).toHaveText("Pacific Star");
         await expect(frame.locator("#count")).toHaveText("0 / 4");

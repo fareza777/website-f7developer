@@ -19,6 +19,32 @@ export type WebGame = {
 
 export const webGames: WebGame[] = [
   {
+    slug: "coldchain",
+    name: "ColdChain: Arctic Logistics Depot",
+    title: ["ColdChain", "Arctic Logistics Depot"],
+    genre: "Simulation • Logistics",
+    pitch:
+      "Slide your forks under a pallet of vaccines. Can you get it into the −20°C freezer and back out to the van before it warms up?",
+    tip: "Drive straight to the blue pallet at A1. When the prompt turns green, press Space or tap Align. Reverse into the aisle and follow the blue marker to freezer 01.",
+    controls: [
+      ["W / S", "Drive forward or reverse"],
+      ["A / D", "Steer the rear wheels"],
+      ["Shift", "Brake"],
+      ["Q / E", "Lower or raise the forks"],
+      ["Space", "Align and transfer a pallet"],
+      ["F", "Open and defrost the nearest bay"],
+      ["Hold C / drag", "Look behind / orbit the camera"],
+      ["U / M", "Upgrades / sound"],
+      ["Esc / P", "Pause or resume"],
+    ],
+    touch:
+      "Turn the wheel on the left and hold a pedal to drive. Slide the fork control to the yellow mark and tap Align when the prompt turns green. Hold the rear-view button to check the aisle as you reverse.",
+    start: "#start",
+    // A saved, completed shift opens its report with the start button hidden.
+    ready: "body.loaded[data-phase] #world",
+    playing: "body[data-phase=play]:not(.covered) #play",
+  },
+  {
     slug: "craneport",
     name: "Craneport: Container Terminal",
     title: ["Craneport", "Container Terminal"],
