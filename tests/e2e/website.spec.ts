@@ -201,6 +201,7 @@ test("Latest Updates connects four browser guides to the right games", async ({
   const stories = latest.locator(".update-link");
   await expect(stories).toHaveCount(4);
   const slugs = [
+    "mawtide",
     "coldchain",
     "craneport",
     "packflow",
@@ -226,7 +227,7 @@ test("Latest Updates connects four browser guides to the right games", async ({
     ),
   ).toEqual(hrefs.slice(0, 4));
   await stories.first().click();
-  await expect(page).toHaveURL(/\/updates\/coldchain-launch\/$/);
+  await expect(page).toHaveURL(/\/updates\/mawtide-launch\/$/);
   for (const [i, slug] of slugs.entries()) {
     if (i > 0) await page.goto(hrefs[i]);
     const guide = page.locator(".release-page");

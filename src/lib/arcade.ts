@@ -19,6 +19,31 @@ export type WebGame = {
 
 export const webGames: WebGame[] = [
   {
+    slug: "mawtide",
+    name: "Mawtide: Fish Evolution",
+    title: ["Mawtide", "Fish Evolution"],
+    genre: "Survival • Adventure",
+    pitch:
+      "Start as a tiny fish in a sea full of hungry jaws. Circle a shoal to make a whirlpool, then mix shark and eel DNA to hunt with lightning.",
+    tip: "Hold the left mouse button or drag on the left side of the screen to swim. Loop around a school of shrimp and cross your own trail to pull them into a whirlpool.",
+    controls: [
+      ["Hold left click", "Swim and bite"],
+      ["Aim up / down", "Rise or dive"],
+      ["WASD / arrows", "Swim and steer"],
+      ["Right drag", "Look around"],
+      ["Space / Shift", "Bite / dash"],
+      ["Q", "Send a sonar pulse"],
+      ["E / R", "Use your main or hybrid power"],
+      ["F / C", "Open Reef Lens / change camera"],
+      ["Esc / P", "Pause or resume"],
+    ],
+    touch:
+      "Drag on the left to swim. Swipe up or down on the right to change depth. Tap the jaws to bite, the arrows to dash or the sonar button to find your next meal.",
+    start: ".home .start .primary",
+    ready: ".home .start .primary",
+    playing: "#hud [data-go=pause]",
+  },
+  {
     slug: "coldchain",
     name: "ColdChain: Arctic Logistics Depot",
     title: ["ColdChain", "Arctic Logistics Depot"],

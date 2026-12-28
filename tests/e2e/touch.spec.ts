@@ -2,6 +2,13 @@ import { test, expect, type Page } from "@playwright/test";
 import { webGames, playPath } from "../../src/lib/arcade";
 
 const controls: Record<string, string[]> = {
+  mawtide: [
+    "[data-go=pause]",
+    "[data-key=sonar]",
+    "[data-key=dash]",
+    "[data-key=skill]",
+    "[data-key=bite]",
+  ],
   coldchain: [
     "#wheel",
     "#fork-slider",
@@ -182,6 +189,7 @@ const controls: Record<string, string[]> = {
 };
 
 const menus: Record<string, [string, string]> = {
+  mawtide: ["[data-go=pause]", "[data-go=resume]"],
   coldchain: ["[data-action=pause]", ".modal-actions [data-action=back]"],
   craneport: ["#pause", "#resume"],
   packflow: ["[data-do=tablet]", ".hub [data-do=close]"],

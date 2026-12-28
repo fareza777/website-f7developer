@@ -1,0 +1,11 @@
+/* Leave a clear tap target between the jaws and both powers in the F7 player. */
+.touch .act.skill {
+  right: 7.1rem;
+}
+.touch .act.alt {
+  right: 12.9rem;
+}
+.touch .stop {
+  min-width: 34px;
+  min-height: 34px;
+}

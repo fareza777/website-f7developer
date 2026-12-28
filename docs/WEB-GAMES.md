@@ -14,6 +14,7 @@ For games with alternative start buttons, set `playing` to a selector that only 
 
 | Player path | Standalone distribution |
 | --- | --- |
+| /play/mawtide/ | Mawtide: Fish Evolution 2.0.2. Run `node scripts/mawtide/import.mjs "<game checkout>"` with the standalone `release/Web/` distribution and `release/Press/` artwork. WebGL 2, keyboard, mouse and touch. Local `mawtide:v1` and `mawtide:spare` saves. No portal SDK or ads. |
 | /play/coldchain/ | ColdChain: Arctic Logistics Depot 1.0. Run `node scripts/coldchain/build.mjs "<game checkout>"` after installing dependencies in both repositories. The game checkout includes `docs/media/coldchain-cover.jpg` and `docs/media/coldchain-wide.png`. WebGPU with WebGL 2 fallback, keyboard, mouse and touch, local `coldchain.facility04.v1` saves. No portal SDKs or ads. |
 | /play/craneport/ | Craneport: Container Terminal 1.5.0. Run `node scripts/craneport/build.mjs "<game checkout>"` with the game dependencies installed, the landscape cover in `Craneport-Media/01-CrazyGames/` and the panorama in `studio/masters/f7-wide.png`. WebGPU with WebGL 2 fallback, keyboard, mouse and touch, local `craneport4_v1` saves and free boosts. No portal SDK or ads. |
 | /play/packflow/ | PackFlow: Express Warehouse. Run `node scripts/packflow/build.mjs "<game checkout>"` with the game dependencies installed. The F7 build uses WebGPU with a WebGL 2 fallback, keyboard, mouse, touch and local `packflow_v1` saves. Portal SDKs and ads are excluded. The cover comes from the landscape store art and the banner uses the text-free F7 panorama. |

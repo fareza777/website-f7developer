@@ -30,6 +30,24 @@ export function updateName(update: Update) {
 
 export const updates: Update[] = [
   {
+    slug: "mawtide-launch",
+    title: "Catch a whole shoal in Mawtide",
+    category: "Web releases",
+    date: "2026-12-28",
+    game: subject(webGames, "mawtide"),
+    summary:
+      "One shrimp makes a snack. A whole school can fuel your first evolution. Learn how to close a whirlpool and plan your next form.",
+    paragraphs: [
+      "Choose Play and look for shrimp near the reef. Hold the left mouse button to swim and bite. Point just above the middle of the screen to rise or below it to dive. On a phone, drag with your left thumb to swim and swipe with your right to aim.",
+      "When you spot a school, swim past one edge and turn in a wide circle. Keep the shrimp inside the loop. Cross your own trail before it fades and the whirlpool will pull your catch together. Swim through the middle for a mouthful.",
+    ],
+    tips: [
+      "Send a sonar pulse with Q or tap the sonar button when you lose sight of prey.",
+      "Open the Codex and pin a form to track its DNA. Try combining shark and eel DNA to unlock Thunderjaw and chain lightning between targets.",
+      "Save a dash for the guardian. Slip past its attack, then turn back to bite when the shield drops.",
+    ],
+  },
+  {
     slug: "coldchain-launch",
     title: "Keep your first pallet frozen in ColdChain",
     category: "Web releases",

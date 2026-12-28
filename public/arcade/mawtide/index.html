@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#031828">
+<title>Mawtide: Fish Evolution</title>
+<meta name="description" content="Start as a tiny fish in a 3D ocean. Hunt for DNA, unlock 86 playable forms, explore nine seas and protect your reef across 72 expeditions.">
+<meta property="og:title" content="Mawtide: Fish Evolution">
+<meta property="og:description" content="Eat your way up the food chain. Mix shark and eel DNA, cast whirlpools and raise hatchlings in your own reef.">
+<link rel="icon" href="assets/fin.svg" type="image/svg+xml">
+<link rel="icon" sizes="64x64" href="assets/icon-64.png" type="image/png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/icon-180.png">
+<link rel="preload" as="image" href="assets/hunt.webp">
+<link rel="preload" as="image" href="assets/title.webp">
+<link rel="stylesheet" href="game.css">
+
+<link rel="stylesheet" href="embed.css">
+</head>
+<body>
+<main id="game">
+<canvas id="sea" aria-label="Mawtide"></canvas>
+<div id="backdrop"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<section id="hud"></section>
+<section id="ui"><div class="boot"><img src="assets/title.webp" alt="Mawtide"><i></i></div></section>
+<div id="toast" role="status"></div>
+</main>
+<noscript>Enable JavaScript to play Mawtide.</noscript>
+<script src="game.js" onerror="document.documentElement.dataset.bootError=1"></script>
+</body>
+</html>

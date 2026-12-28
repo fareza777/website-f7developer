@@ -205,6 +205,21 @@ test.describe("WebGL player", () => {
         path: `artifacts/played-${game.slug}-${testInfo.project.name}.jpg`,
         scale: "css",
       });
+      if (game.slug === "mawtide") {
+        await expect(frame.locator("#hud [data-key=bite]")).toBeVisible();
+        await frame.locator("[data-go=pause]").click();
+        await expect(frame.locator("[data-go=resume]")).toBeVisible();
+        await expect
+          .poll(() => page.evaluate(() => localStorage.getItem("mawtide:v1")))
+          .toBeTruthy();
+        await page.reload();
+        await expect(page.locator("iframe")).toHaveAttribute("tabindex", "0", {
+          timeout: 45000,
+        });
+        await expect(start).toHaveText("Continue");
+        await start.click();
+        await expect(frame.locator("#hud [data-key=bite]")).toBeVisible();
+      }
       if (game.slug === "coldchain") {
         await expect(frame.locator("#route")).toContainText("Dock A1");
         await expect(frame.locator(".toolbar .fullscreen")).toBeHidden();

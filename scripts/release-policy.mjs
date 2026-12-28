@@ -36,6 +36,7 @@ export function checkPublishedRoutes(root) {
     "packflow",
     "craneport",
     "coldchain",
+    "mawtide",
   ];
   const games = [
     ...launches,
