@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { webGames, playPath } from "../../src/lib/arcade";
 
 const controls: Record<string, string[]> = {
+  crushyard: ["#stick", "#raise", "#lower", "#mag", "#ram", "#action", "#settings"],
   mawtide: [
     "[data-go=pause]",
     "[data-key=sonar]",
@@ -189,6 +190,7 @@ const controls: Record<string, string[]> = {
 };
 
 const menus: Record<string, [string, string]> = {
+  crushyard: ["#settings", "#close"],
   mawtide: ["[data-go=pause]", "[data-go=resume]"],
   coldchain: ["[data-action=pause]", ".modal-actions [data-action=back]"],
   craneport: ["#pause", "#resume"],

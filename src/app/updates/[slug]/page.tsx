@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { GamePreview } from "@/components/arcade/game-preview";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
@@ -102,6 +103,13 @@ export default async function UpdatePage({
             {update.paragraphs.map((p) => (
               <p key={p}>{p}</p>
             ))}
+            {web && update.preview && (
+              <GamePreview
+                slug={update.game.slug}
+                title={update.game.name}
+                cover={cover(update.game)}
+              />
+            )}
             {!web && (
               <StoreNotes
                 product={update.product}

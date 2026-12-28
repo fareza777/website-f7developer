@@ -262,6 +262,59 @@
   color: #c5c9d4;
   line-height: 1.8;
 }
+.release-preview {
+  margin: 26px auto 0;
+}
+.release-preview button,
+.release-preview img,
+.release-preview video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius);
+}
+.release-preview button {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: var(--surface);
+  cursor: pointer;
+}
+.release-preview button span {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 99px;
+  background: #0b101de8;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+}
+.release-preview button:hover span,
+.release-preview button:focus-visible span {
+  background: #fff;
+  color: #0b101d;
+}
+.release-preview figcaption {
+  color: #c5c9d4;
+  font-size: 14px;
+  margin-top: 8px;
+}
+@media (max-width: 560px) {
+  .release-preview {
+    max-width: min(360px, 50svh);
+  }
+  .release-preview button,
+  .release-preview img,
+  .release-preview video {
+    aspect-ratio: 2 / 3;
+  }
+}
 .release-tips {
   align-self: start;
   padding: 24px 28px;

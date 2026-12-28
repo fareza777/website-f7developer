@@ -2,6 +2,9 @@
 /images/arcade/*
   Cache-Control: public, max-age=86400
 
+/arcade/crushyard/assets/*
+  Cache-Control: public, max-age=86400
+
 /arcade/mawtide/assets/*
   Cache-Control: public, max-age=86400
 

@@ -201,6 +201,7 @@ test("Latest Updates connects four browser guides to the right games", async ({
   const stories = latest.locator(".update-link");
   await expect(stories).toHaveCount(4);
   const slugs = [
+    "crushyard",
     "mawtide",
     "coldchain",
     "craneport",
@@ -227,7 +228,7 @@ test("Latest Updates connects four browser guides to the right games", async ({
     ),
   ).toEqual(hrefs.slice(0, 4));
   await stories.first().click();
-  await expect(page).toHaveURL(/\/updates\/mawtide-launch\/$/);
+  await expect(page).toHaveURL(/\/updates\/crushyard-launch\/$/);
   for (const [i, slug] of slugs.entries()) {
     if (i > 0) await page.goto(hrefs[i]);
     const guide = page.locator(".release-page");
@@ -240,10 +241,13 @@ test("Latest Updates connects four browser guides to the right games", async ({
       "naturalWidth",
       1980,
     );
-    await expect(page.locator("meta[property='og:image']")).toHaveAttribute(
-      "content",
-      new RegExp(`/${slug}\\.webp$`),
-    );
+    const image = await page
+      .locator("meta[property='og:image']")
+      .getAttribute("content");
+    const url = new URL(image!, page.url());
+    expect(url.pathname).toBe(`/images/arcade/${slug}.webp`);
+    const version = webGames.find((game) => game.slug === slug)?.artworkVersion;
+    expect(url.searchParams.get("v")).toBe(version ?? null);
   }
   await page.getByRole("link", { name: "All updates", exact: true }).click();
   await expect(page.locator(".update-card")).toHaveCount(slugs.length + 4);

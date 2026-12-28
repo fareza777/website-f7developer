@@ -37,6 +37,7 @@ export function checkPublishedRoutes(root) {
     "craneport",
     "coldchain",
     "mawtide",
+    "crushyard",
   ];
   const games = [
     ...launches,

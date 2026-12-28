@@ -8,7 +8,12 @@ export type Update = {
   summary: string;
   paragraphs: string[];
 } & (
-  | { category: "Web releases"; game: WebGame; tips: string[] }
+  | {
+      category: "Web releases";
+      game: WebGame;
+      tips: string[];
+      preview?: boolean;
+    }
   | {
       category: "Game updates" | "App updates";
       product: Product;
@@ -29,6 +34,25 @@ export function updateName(update: Update) {
 }
 
 export const updates: Update[] = [
+  {
+    slug: "crushyard-launch",
+    title: "Make your first sale in Crushyard",
+    category: "Web releases",
+    date: "2026-12-28",
+    game: subject(webGames, "crushyard"),
+    preview: true,
+    summary:
+      "That rusty red sedan is worth more than it looks. Land it squarely in the press, time the squeeze and watch the first five ingots roll out.",
+    paragraphs: [
+      "Choose Start Crushing to lift the sedan. Once the magnet clears the ground, choose Move to Crusher. The crane carries the car over the press and drops it between the steel jaws.",
+      "Choose Crush Now and watch the pressure gauge. Hit Lock Pressure as the needle enters the green band for a 15% bonus. Follow the cube along the belt to the furnace. When the five ingots reach the truck, open your balance to see what the load earned.",
+    ],
+    tips: [
+      "Before lifting the next wreck, salvage its radiator, wheels or catalytic converter. Each part adds 20% of the vehicle’s base value.",
+      "For a 10% precision bonus, steady the swinging load and release it manually within 39 cm of the center.",
+      "Upgrade the magnet and press to handle heavier vehicles. At the final plant, you can ship 15 ingots by rail or wait for a full warehouse of 60 to earn a bigger bonus.",
+    ],
+  },
   {
     slug: "mawtide-launch",
     title: "Catch a whole shoal in Mawtide",
@@ -103,7 +127,8 @@ export const updates: Update[] = [
   },
   {
     slug: "grime-and-gleam-3d-launch",
-    title: "Restore 25 antiques and curate your Museum Showroom in Grime & Gleam 3D",
+    title:
+      "Restore 25 antiques and curate your Museum Showroom in Grime & Gleam 3D",
     category: "Web releases",
     date: "2026-12-24",
     game: subject(webGames, "grime-and-gleam-3d"),

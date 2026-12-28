@@ -20,6 +20,31 @@ export type WebGame = {
 
 export const webGames: WebGame[] = [
   {
+    slug: "crushyard",
+    name: "CRUSHYARD: Scrap & Recycle Inc.",
+    title: ["Crushyard", "Scrap & Recycle"],
+    genre: "Simulation • Management",
+    pitch:
+      "Swing an old sedan into a 500-ton press and turn it into five ingots. Build up your yard until the magnet can lift a 40-ton bulldozer.",
+    tip: "Choose Start Crushing to pick up the sedan. Follow the yellow button to move it into the press. Choose Crush Now, then lock the pressure in the green zone for a 15% bonus.",
+    controls: [
+      ["Enter / click", "Follow the yellow action button"],
+      ["WASD / arrows", "Move the crane"],
+      ["Shift", "Slow the crane for fine adjustments"],
+      ["Q / E", "Raise or lower the magnet"],
+      ["Space", "Grab or release a vehicle"],
+      ["F", "Start the press, then lock the pressure"],
+      ["Tab", "Switch tools or open upgrades"],
+      ["U / C / V / G", "Upgrades, contracts, vehicles or plant"],
+      ["Esc", "Go back or open settings"],
+    ],
+    touch:
+      "Tap Start Crushing. Follow the yellow button for a guided lift or steer with the left stick. Tap the arrows to change height and the magnet to release. Tap the press again when the needle reaches green.",
+    start: "#hud.boot #action",
+    ready: "#hud.boot #action",
+    playing: "#hud:not(.boot)[data-inspect]",
+  },
+  {
     slug: "mawtide",
     artworkVersion: "2.1.0",
     name: "Mawtide: Fish Evolution",

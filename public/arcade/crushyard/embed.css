@@ -1,0 +1,10 @@
+/* Leave enough space for the last letter of Contracts on narrow phones. */
+@media (max-aspect-ratio: 0.93) and (max-width: 460px) {
+  #job {
+    width: 56px;
+  }
+  #job:not(:has(b)) span {
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+}
