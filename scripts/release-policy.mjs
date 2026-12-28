@@ -87,6 +87,7 @@ export function checkPublishedRoutes(root) {
     "skygate",
     "iron-keep",
     "wild-waters",
+    "roast-and-pour",
   ])
     requireRoute(`/privacy/${slug}/`);
 }

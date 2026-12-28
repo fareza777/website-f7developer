@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy/skygate/",
     "/privacy/iron-keep/",
     "/privacy/wild-waters/",
+    "/privacy/roast-and-pour/",
   ];
   return [
     ...pages.map((path) => ({ url: new URL(path, siteOrigin).href })),
