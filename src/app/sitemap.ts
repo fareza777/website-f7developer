@@ -29,6 +29,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy/iron-keep/",
     "/privacy/wild-waters/",
     "/privacy/roast-and-pour/",
+    "/privacy/abyssal-rig/",
   ];
   return [
     ...pages.map((path) => ({ url: new URL(path, siteOrigin).href })),

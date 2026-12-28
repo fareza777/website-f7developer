@@ -88,6 +88,7 @@ export function checkPublishedRoutes(root) {
     "iron-keep",
     "wild-waters",
     "roast-and-pour",
+    "abyssal-rig",
   ])
     requireRoute(`/privacy/${slug}/`);
 }
