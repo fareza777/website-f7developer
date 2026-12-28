@@ -30,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy/wild-waters/",
     "/privacy/roast-and-pour/",
     "/privacy/abyssal-rig/",
+    "/privacy/fitform-3d/",
   ];
   return [
     ...pages.map((path) => ({ url: new URL(path, siteOrigin).href })),

@@ -90,6 +90,7 @@ export function checkPublishedRoutes(root) {
     "wild-waters",
     "roast-and-pour",
     "abyssal-rig",
+    "fitform-3d",
   ])
     requireRoute(`/privacy/${slug}/`);
 }
