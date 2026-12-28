@@ -65,6 +65,17 @@ export function Player({ game }: { game: WebGame }) {
     const events = new AbortController();
     function played() {
       recordPlay(game.slug);
+      // Tapping Play can scroll the phone page while the game menu closes.
+      // Realign once on entry so the pause and fullscreen buttons stay visible.
+      if (
+        game.slug === "mawtide" &&
+        window.matchMedia("(pointer: coarse)").matches
+      ) {
+        player.current?.scrollIntoView({
+          block: "nearest",
+          behavior: "instant",
+        });
+      }
       events.abort();
     }
     const interval = window.setInterval(() => {

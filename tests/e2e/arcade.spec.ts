@@ -165,6 +165,9 @@ test.describe("WebGL player", () => {
           await expect(frame.locator("[data-volume=ambience]")).toHaveCount(1);
           await expect(frame.locator("[data-volume=effects]")).toHaveCount(1);
           await expect(frame.locator("[data-volume=music]")).toHaveCount(0);
+          await expect(frame.locator("#ui")).toContainText(
+            "MAWTIDE " + game.artworkVersion,
+          );
           await frame.locator("[data-go=back]").first().click();
         }
         await expect(start).toBeVisible();

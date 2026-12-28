@@ -312,6 +312,12 @@ test.describe("touch player", () => {
           await expect(frame.locator("#helm")).toHaveClass(/sailing/);
         } else {
           await checkControls(page, [game.start]);
+          if (game.slug === "mawtide") {
+            // Start a dive with the button visible but the player bar scrolled away.
+            await page.evaluate(() =>
+              window.scrollTo({ top: 120, behavior: "instant" }),
+            );
+          }
           await start.tap();
           if (game.slug === "corebreaker-3d")
             await expect(start).toHaveClass(/active/);
