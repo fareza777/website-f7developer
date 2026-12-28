@@ -1,5 +1,6 @@
 export type WebGame = {
   slug: string;
+  artworkVersion?: string;
   name: string;
   title: [string, string];
   genre: string;
@@ -20,6 +21,7 @@ export type WebGame = {
 export const webGames: WebGame[] = [
   {
     slug: "mawtide",
+    artworkVersion: "2.1.0",
     name: "Mawtide: Fish Evolution",
     title: ["Mawtide", "Fish Evolution"],
     genre: "Survival • Adventure",
@@ -565,6 +567,8 @@ export const webGames: WebGame[] = [
 ];
 
 export const playPath = (game: WebGame) => `/play/${game.slug}/`;
-export const cover = (game: WebGame) => `/images/arcade/${game.slug}.webp`;
-export const panorama = (game: WebGame) =>
-  `/images/arcade/${game.slug}-wide.webp`;
+const artwork = (game: WebGame, suffix: string) =>
+  `/images/arcade/${game.slug}${suffix}.webp` +
+  (game.artworkVersion ? `?v=${game.artworkVersion}` : "");
+export const cover = (game: WebGame) => artwork(game, "");
+export const panorama = (game: WebGame) => artwork(game, "-wide");

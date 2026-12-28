@@ -160,6 +160,13 @@ test.describe("WebGL player", () => {
             await page.evaluate(() => localStorage.getItem("f7:recent")),
           ).toBeNull();
         }
+        if (game.slug === "mawtide") {
+          await frame.locator("[data-go=settings]").click();
+          await expect(frame.locator("[data-volume=ambience]")).toHaveCount(1);
+          await expect(frame.locator("[data-volume=effects]")).toHaveCount(1);
+          await expect(frame.locator("[data-volume=music]")).toHaveCount(0);
+          await frame.locator("[data-go=back]").first().click();
+        }
         await expect(start).toBeVisible();
         if (mobile) await start.tap();
         else await start.click();

@@ -18,6 +18,14 @@ if (
   throw new Error("Expected the independent web build without a portal SDK.");
 }
 
+if (!/^\d+\.\d+\.\d+$/.test(version))
+  throw new Error("Invalid release number.");
+// Old players can have cached textures from the previous release for 24 hours.
+const stamp = (text) =>
+  text.replace(
+    /assets\/[a-z0-9-]+\.(?:webp|png|svg)\b|game\.(?:css|js)\b/g,
+    (url) => url + "?v=" + version,
+  );
 const files = new Map();
 files.set(
   "index.html",
@@ -49,6 +57,8 @@ for (const file of ["game.css", "assets/licenses.txt"]) {
   files.set(file, readFileSync(join(web, file)));
 }
 for (const item of readdirSync(join(web, "assets"), { withFileTypes: true })) {
+  if (item.name.endsWith(".mp3") && item.name !== "chomp.mp3")
+    throw new Error("Unexpected audio track: " + item.name);
   if (
     item.isFile() &&
     /^[\w.-]+\.(?:webp|png|svg|woff2|mp3)$/.test(item.name)
@@ -58,6 +68,11 @@ for (const item of readdirSync(join(web, "assets"), { withFileTypes: true })) {
   }
 }
 
+if (!files.has("assets/chomp.mp3") || game.includes("createOscillator"))
+  throw new Error("Expected the foley-only release.");
+for (const file of ["index.html", "game.css", "game.js"]) {
+  files.set(file, stamp(files.get(file).toString()));
+}
 const press = join(release, "Press");
 const cover = await sharp(
   join(press, "Covers", "Mawtide-Landscape-1920x1080.jpg"),
@@ -65,11 +80,11 @@ const cover = await sharp(
   .resize(1200, 675)
   .webp({ quality: 89 })
   .toBuffer();
-// Keep the fry and the shrimp together in the shallow spotlight frame.
+// Frame the tail and the sunlit passage above it.
 const wide = await sharp(
   join(press, "Clean", "Mawtide-Evolution-1920x1080.jpg"),
 )
-  .extract({ left: 0, top: 298, width: 1920, height: 698 })
+  .extract({ left: 0, top: 135, width: 1920, height: 698 })
   .resize(1980, 720)
   .webp({ quality: 89 })
   .toBuffer();
