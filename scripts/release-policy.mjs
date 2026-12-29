@@ -91,6 +91,7 @@ export function checkPublishedRoutes(root) {
     "roast-and-pour",
     "abyssal-rig",
     "fitform-3d",
+    "clearroll",
   ])
     requireRoute(`/privacy/${slug}/`);
 }
