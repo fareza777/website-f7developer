@@ -49,6 +49,26 @@ export const products: Product[] = [
     screenshots: 3,
   },
   {
+    slug: "helios-drift",
+    name: "Helios Drift",
+    subtitle: "Idle Space RPG",
+    category: "Games",
+    genre: "Role Playing",
+    packageId: "com.f7developer.helios_drift",
+    description:
+      "Idle space RPG: mine asteroids, build a fleet, hunt bosses offline.",
+    story:
+      "Command the void. Your fleet keeps mining, refining, and fighting while you are away: send drones into the asteroid belt, build a flagship, master 40 skills, and push sector by sector toward zone bosses.",
+    features: [
+      "True idle progression with offline earnings and no energy gates",
+      "40 skills across Industry, Combat, and Navigation",
+      "Multiple ship classes, equipment slots, and fleet roles",
+      "Free to play offline, with optional ads and one-time ad removal",
+    ],
+    updated: "2026-12-29",
+    screenshots: 3,
+  },
+  {
     slug: "pactborne",
     name: "Pactborne RPG",
     subtitle: "Monster-Collecting JRPG",
