@@ -32,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/privacy/abyssal-rig/",
     "/privacy/fitform-3d/",
     "/privacy/clearroll/",
+    "/privacy/vistral/",
   ];
   return [
     ...pages.map((path) => ({ url: new URL(path, siteOrigin).href })),

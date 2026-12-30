@@ -92,6 +92,7 @@ export function checkPublishedRoutes(root) {
     "abyssal-rig",
     "fitform-3d",
     "clearroll",
+    "vistral",
   ])
     requireRoute(`/privacy/${slug}/`);
 }
