@@ -69,6 +69,26 @@ export const products: Product[] = [
     screenshots: 3,
   },
   {
+    slug: "tidy-nooks",
+    name: "Tidy Nooks",
+    subtitle: "Room Sort Puzzle",
+    category: "Games",
+    genre: "Puzzle",
+    packageId: "com.f7developer.tidynooks",
+    description:
+      "Find hidden objects, sort cozy rooms, and uncover three new puzzles each day.",
+    story:
+      "Every room starts as a small mess with something waiting underneath. Explore 12 illustrated places, sort 150 objects across 360 levels, and slide between the messy and tidy views after each win.",
+    features: [
+      "Four puzzle modes: Twin, Focus, Trio, and Slim",
+      "Daily trips with three new puzzles, weekly goals, and basket colors",
+      "Hints and undo with no timers or lives",
+      "Offline portrait play, three-star replays, and light or dark themes",
+    ],
+    updated: "2027-01-01",
+    screenshots: 3,
+  },
+  {
     slug: "pactborne",
     name: "Pactborne RPG",
     subtitle: "Monster-Collecting JRPG",

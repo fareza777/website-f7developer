@@ -38,12 +38,12 @@ export const metadata = {
 
 export default function Home() {
   const featured = [
+    "tidy-nooks",
     "helios-drift",
     "pactborne",
     "volt-core",
     "dawnbound",
     "shardfall",
-    "shadow-depths",
   ].flatMap((slug) => games.filter((g) => g.slug === slug));
   return (
     <>
